@@ -373,47 +373,85 @@ function SiteFooter() {
     <footer className="mt-6 grid grid-cols-1 items-stretch gap-3 sm:gap-4 md:grid-cols-3">
       {/* 左：AG 官方队标 + 液态玻璃 */}
       <section
-        className="ag-footer-qr ag-footer-side ag-rise relative order-1 flex h-full min-h-[360px] md:min-h-[450px] xl:min-h-[490px] flex-col items-center justify-center gap-3 overflow-hidden rounded-[var(--radius)] px-4 py-5 text-center"
+        className="ag-footer-qr ag-footer-side ag-footer-fill ag-rise relative order-1 flex h-full min-h-[360px] md:min-h-[450px] xl:min-h-[490px] flex-col items-center justify-center gap-4 overflow-hidden rounded-[var(--radius)] px-4 py-6 text-center"
         style={{ animationDelay: "240ms" }}
         aria-label="成都AG超玩会"
       >
-        <span className="ag-liquid-drop left-[10%] top-[12%] h-5 w-5" style={{ animationDelay: "0s" }} aria-hidden />
-        <span className="ag-liquid-drop right-[12%] top-[20%] h-3.5 w-3.5" style={{ animationDelay: "1.1s" }} aria-hidden />
-        <span className="ag-liquid-drop bottom-[16%] left-[16%] h-3 w-3" style={{ animationDelay: "2s" }} aria-hidden />
-        <span className="ag-liquid-drop bottom-[24%] right-[9%] h-6 w-6" style={{ animationDelay: "0.6s" }} aria-hidden />
-        <div className="ag-liquid-orb relative flex h-32 w-32 shrink-0 items-center justify-center rounded-full sm:h-36 sm:w-36 xl:h-44 xl:w-44">
+        {/* 填满整卡的装饰层：大队标水印 + 同心光环 + 星点爱心，
+            像第三张整框铺满，不再留大片空白。 */}
+        <img
+          src={logoAg}
+          alt=""
+          aria-hidden
+          className="pointer-events-none absolute -bottom-10 -right-12 w-[78%] rotate-[-10deg] opacity-[0.08]"
+          loading="lazy"
+        />
+        <span className="ag-footer-ring left-1/2 top-[38%] aspect-square w-[112%] -translate-x-1/2 -translate-y-1/2" aria-hidden />
+        <span className="ag-footer-ring ag-footer-ring-dashed left-1/2 top-[38%] aspect-square w-[92%] -translate-x-1/2 -translate-y-1/2" aria-hidden />
+        <span className="ag-liquid-drop left-[7%] top-[8%] h-9 w-9" style={{ animationDelay: "0s" }} aria-hidden />
+        <span className="ag-liquid-drop right-[8%] top-[14%] h-6 w-6" style={{ animationDelay: "1.1s" }} aria-hidden />
+        <span className="ag-liquid-drop bottom-[12%] left-[9%] h-6 w-6" style={{ animationDelay: "2s" }} aria-hidden />
+        <span className="ag-liquid-drop bottom-[20%] right-[6%] h-10 w-10" style={{ animationDelay: "0.6s" }} aria-hidden />
+        <span className="ag-liquid-drop left-[16%] top-[34%] h-4 w-4" style={{ animationDelay: "1.6s" }} aria-hidden />
+        <span className="ag-liquid-drop right-[15%] top-[42%] h-4 w-4" style={{ animationDelay: "2.4s" }} aria-hidden />
+        <span className="ag-footer-sparkle left-[12%] top-[24%] text-[18px] text-[rgba(245,197,24,0.95)]" aria-hidden>✦</span>
+        <span className="ag-footer-sparkle right-[13%] top-[30%] text-[14px] text-[rgba(255,120,150,0.95)]" style={{ animationDelay: "0.9s" }} aria-hidden>✦</span>
+        <span className="ag-footer-sparkle bottom-[30%] left-[7%] text-[13px] text-[rgba(255,120,150,0.9)]" style={{ animationDelay: "1.7s" }} aria-hidden>✦</span>
+        <span className="ag-float-heart left-[18%] bottom-[26%] text-[16px]" style={{ animationDelay: "0.4s" }} aria-hidden>♥</span>
+        <span className="ag-float-heart right-[17%] bottom-[32%] text-[13px]" style={{ animationDelay: "2.2s" }} aria-hidden>♥</span>
+        <div className="ag-liquid-orb relative z-10 flex aspect-square w-[min(80%,316px)] shrink-0 items-center justify-center rounded-full">
           <img
             src={logoAg}
             alt="成都AG超玩会官方队标"
-            className="relative h-[62%] w-[62%] object-contain drop-shadow-[0_6px_14px_rgba(180,20,45,0.35)]"
+            className="relative h-[70%] w-[70%] object-contain drop-shadow-[0_10px_22px_rgba(180,20,45,0.4)]"
             loading="lazy"
           />
         </div>
-        <div className="relative min-w-0">
-          <p className="text-lg font-black leading-tight xl:text-[22px]">成都AG超玩会</p>
-          <p className="mt-1.5 text-[13px] font-semibold leading-snug text-[var(--dim)]">
+        <div className="relative z-10 min-w-0">
+          <p className="text-[26px] font-black leading-tight xl:text-[30px]">成都AG超玩会</p>
+          <p className="mt-2 text-[15px] font-bold leading-snug text-[var(--dim)] xl:text-base">
             心怀荣耀，勇往直前
           </p>
-          <p className="mt-2 text-[11px] font-black tracking-[0.32em] text-[var(--accent)]">
+          <p className="mt-2.5 text-[12px] font-black tracking-[0.36em] text-[var(--accent)]">
             ALL GAMERS
           </p>
+          <div className="mt-3.5 flex flex-wrap items-center justify-center gap-2">
+            <span className="ag-footer-chip">2027 KPL春季赛</span>
+            <span className="ag-footer-chip">第一组</span>
+          </div>
         </div>
       </section>
       {/* 中：二维码 + 网址 */}
       <section
-        className="ag-footer-qr ag-rise order-2 flex h-full min-h-[360px] md:min-h-[450px] xl:min-h-[490px] w-full flex-col items-center justify-center rounded-[var(--radius)] px-5 py-5 text-center"
+        className="ag-footer-qr ag-footer-qr-fill ag-rise relative order-2 flex h-full min-h-[360px] md:min-h-[450px] xl:min-h-[490px] w-full flex-col items-center justify-center overflow-hidden rounded-[var(--radius)] px-4 py-6 text-center"
         style={{ animationDelay: "300ms" }}
       >
+        {/* 粉色光环 + 星点爱心填满二维码四周，码本身放大到近满宽。 */}
+        <span className="ag-footer-ring left-1/2 top-[42%] aspect-square w-[118%] -translate-x-1/2 -translate-y-1/2" aria-hidden />
+        <span className="ag-footer-ring ag-footer-ring-dashed left-1/2 top-[42%] aspect-square w-[98%] -translate-x-1/2 -translate-y-1/2" aria-hidden />
+        <span className="ag-liquid-drop left-[6%] top-[7%] h-8 w-8" style={{ animationDelay: "0.3s" }} aria-hidden />
+        <span className="ag-liquid-drop right-[7%] top-[11%] h-6 w-6" style={{ animationDelay: "1.4s" }} aria-hidden />
+        <span className="ag-liquid-drop bottom-[10%] left-[8%] h-6 w-6" style={{ animationDelay: "2.1s" }} aria-hidden />
+        <span className="ag-liquid-drop bottom-[16%] right-[6%] h-9 w-9" style={{ animationDelay: "0.9s" }} aria-hidden />
+        <span className="ag-footer-sparkle left-[11%] top-[22%] text-[17px] text-[rgba(245,197,24,0.95)]" aria-hidden>✦</span>
+        <span className="ag-footer-sparkle right-[11%] top-[26%] text-[14px] text-[rgba(255,110,145,0.95)]" style={{ animationDelay: "1.1s" }} aria-hidden>✦</span>
+        <span className="ag-float-heart left-[14%] bottom-[24%] text-[16px]" style={{ animationDelay: "0.8s" }} aria-hidden>♥</span>
+        <span className="ag-float-heart right-[14%] bottom-[30%] text-[13px]" style={{ animationDelay: "2.6s" }} aria-hidden>♥</span>
+        <p className="relative z-10 mb-4 flex items-center gap-2.5 text-[15px] leading-none" aria-hidden>
+          <span className="text-[rgba(255,110,145,0.95)]">♥</span>
+          <span className="text-[rgba(245,197,24,0.95)]">✦</span>
+          <span className="text-[rgba(255,110,145,0.95)]">♥</span>
+        </p>
         <a
           href="https://ag-matchday.cn/"
           target="_blank"
           rel="noreferrer"
           aria-label="AG Matchday 网站二维码，扫码或点按打开 ag-matchday.cn"
-          className="relative block rounded-[14px] bg-white p-2 shadow-[0_10px_28px_-12px_rgba(120,40,55,0.45)]"
+          className="relative z-10 block w-[min(84%,340px)] rounded-[22px] bg-white p-3 shadow-[0_18px_40px_-14px_rgba(160,30,70,0.55)] ring-1 ring-[rgba(255,170,190,0.65)]"
         >
           <svg
             viewBox={`-2 -2 ${QR_SIZE + 4} ${QR_SIZE + 4}`}
-            className="block h-[168px] w-[168px] xl:h-[200px] xl:w-[200px]"
+            className="block aspect-square h-auto w-full"
             aria-hidden
           >
             <rect x="-2" y="-2" width={QR_SIZE + 4} height={QR_SIZE + 4} fill="#ffffff" />
@@ -424,14 +462,14 @@ function SiteFooter() {
             src={aYinQrLogo}
             alt=""
             aria-hidden
-            className="absolute left-1/2 top-1/2 h-[40px] w-[40px] -translate-x-1/2 -translate-y-1/2 rounded-[11px] object-cover ring-[3px] ring-white"
+            className="absolute left-1/2 top-1/2 aspect-square w-[20%] -translate-x-1/2 -translate-y-1/2 rounded-[22%] object-cover ring-4 ring-white"
           />
         </a>
         <a
           href="https://ag-matchday.cn/"
           target="_blank"
           rel="noreferrer"
-          className="mt-4 text-lg font-black leading-tight tracking-wide text-[var(--text)] underline decoration-[rgba(230,0,35,0.35)] decoration-2 underline-offset-4 xl:text-xl"
+          className="ag-footer-url relative z-10 mt-5 rounded-full px-6 py-2.5 text-xl font-black leading-tight tracking-wide xl:text-2xl"
         >
           ag-matchday.cn
         </a>

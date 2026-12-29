@@ -491,3 +491,16 @@ at 23:45. This supersedes the match-day standings gate above.
   ag-matchday.cn 同步更新。
 - 追加：二维码码点改粉红色 #d61c4e（参考阿银红贝雷帽/粉色调，
   白底对比度约 5.2:1 保证可扫），重新推送 main + gh-pages。
+
+### 页脚前两张填满 + 推送（2026-12-29 晚 edit）
+- 用户：前面两张填充一下像第三张一样太空了，并推送；随便加装饰或放大图片。
+- 左卡（AG）：液态玻璃球放大到 min(80%,316px)、队标占球 70%，标题/口号/
+  ALL GAMERS 放大，加「2027 KPL春季赛」「第一组」标签；整卡铺红金光晕
+  （.ag-footer-fill，深浅两套）+ 大队标水印 + 同心光环/虚线金环 +
+  更多更大的玻璃水滴、星点、飘心。
+- 中卡（二维码）：码放大到 min(84%,340px)（原 168/200px），中心阿银图
+  按 20% 比例放大，网址改大号胶囊牌；整卡铺粉金光晕
+  （.ag-footer-qr-fill）+ 光环 + 水滴星点飘心 + 码上方 ♥✦♥。
+  粉红码点 #d61c4e 与白底不变，扫码对比度不受影响。
+- 按用户要求推送：源码（App.tsx / theme.css / DATA-PLAN.md）推 main，
+  单文件静态站（AG_SINGLE_FILE=1）推 gh-pages，ag-matchday.cn 同步。

@@ -2074,6 +2074,76 @@ button.ag-soft-chip:enabled:hover {
     linear-gradient(160deg, rgba(255, 255, 255, 0.18), rgba(255, 150, 170, 0.10));
   border-color: rgba(255, 220, 228, 0.3);
 }
+
+/* 页脚前两张卡填满：红金/粉色光晕铺满整卡 + 同心光环，
+   和第三张整框场景图一样不再留大片空白。 */
+.ag-footer-fill {
+  background:
+    radial-gradient(340px 220px at 12% 0%, rgba(255, 120, 145, 0.38), transparent 68%),
+    radial-gradient(360px 240px at 96% 104%, rgba(245, 197, 24, 0.32), transparent 68%),
+    radial-gradient(300px 300px at 50% 38%, rgba(255, 205, 214, 0.45), transparent 70%),
+    radial-gradient(220px 90px at 8% -20%, rgba(255, 255, 255, 0.9), transparent 70%),
+    linear-gradient(165deg, rgba(255, 243, 238, 0.92) 0%, rgba(255, 231, 233, 0.88) 52%, rgba(255, 240, 224, 0.9) 100%);
+}
+:root[data-theme="dark"] .ag-footer-fill {
+  background:
+    radial-gradient(340px 220px at 12% 0%, rgba(255, 43, 71, 0.34), transparent 68%),
+    radial-gradient(360px 240px at 96% 104%, rgba(245, 197, 24, 0.24), transparent 68%),
+    radial-gradient(300px 300px at 50% 38%, rgba(255, 110, 145, 0.22), transparent 70%),
+    linear-gradient(165deg, rgba(58, 32, 44, 0.92) 0%, rgba(46, 24, 36, 0.9) 52%, rgba(40, 26, 30, 0.92) 100%);
+}
+.ag-footer-qr-fill {
+  background:
+    radial-gradient(340px 220px at 88% 0%, rgba(255, 140, 170, 0.42), transparent 68%),
+    radial-gradient(360px 240px at 4% 104%, rgba(245, 197, 24, 0.30), transparent 68%),
+    radial-gradient(320px 320px at 50% 42%, rgba(255, 190, 205, 0.5), transparent 70%),
+    radial-gradient(220px 90px at 8% -20%, rgba(255, 255, 255, 0.9), transparent 70%),
+    linear-gradient(195deg, rgba(255, 240, 243, 0.92) 0%, rgba(255, 228, 235, 0.88) 52%, rgba(255, 242, 226, 0.9) 100%);
+}
+:root[data-theme="dark"] .ag-footer-qr-fill {
+  background:
+    radial-gradient(340px 220px at 88% 0%, rgba(255, 80, 120, 0.36), transparent 68%),
+    radial-gradient(360px 240px at 4% 104%, rgba(245, 197, 24, 0.22), transparent 68%),
+    radial-gradient(320px 320px at 50% 42%, rgba(255, 110, 145, 0.24), transparent 70%),
+    linear-gradient(195deg, rgba(60, 30, 44, 0.92) 0%, rgba(48, 24, 38, 0.9) 52%, rgba(42, 28, 30, 0.92) 100%);
+}
+.ag-footer-ring {
+  position: absolute;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(230, 0, 35, 0.16);
+  box-shadow: inset 0 0 60px rgba(255, 150, 170, 0.18);
+  pointer-events: none;
+}
+.ag-footer-ring-dashed {
+  border-style: dashed;
+  border-color: rgba(220, 160, 20, 0.38);
+  box-shadow: none;
+}
+:root[data-theme="dark"] .ag-footer-ring {
+  border-color: rgba(255, 140, 165, 0.22);
+  box-shadow: inset 0 0 60px rgba(255, 80, 120, 0.16);
+}
+:root[data-theme="dark"] .ag-footer-ring-dashed {
+  border-color: rgba(245, 197, 24, 0.32);
+}
+.ag-footer-url {
+  color: #a8001a;
+  background: rgba(255, 252, 250, 0.85);
+  border: 1px solid rgba(255, 170, 190, 0.7);
+  box-shadow: 0 8px 22px -10px rgba(160, 30, 70, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(6px);
+  text-decoration: underline;
+  text-decoration-color: rgba(214, 28, 78, 0.4);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+:root[data-theme="dark"] .ag-footer-url {
+  color: #ffd9e0;
+  background: rgba(70, 34, 48, 0.85);
+  border-color: rgba(255, 170, 190, 0.35);
+  text-decoration-color: rgba(255, 140, 165, 0.5);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ag-footer-sparkle,
   .ag-footer-mascot,
