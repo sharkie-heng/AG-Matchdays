@@ -477,3 +477,7 @@ at 23:45. This supersedes the match-day standings gate above.
 - 用户确认「可以了，你看着推GitHub最终上线」：源码全量快照推
   main，单文件静态站（AG_SINGLE_FILE=1）推 gh-pages，
   ag-matchday.cn 上线最新版。
+- 推送结果：main cb07ecf（71 文件全量快照），gh-pages 4b641f8
+  （单文件 index.html 2.0MB + CNAME + .nojekyll）。ag-matchday.cn
+  已部署并实测与本地构建逐字节一致（sha256 d14a0ab6…），页脚含
+  GitHub：sharkie-heng / 微信：Sharkie_Heng，名言与 wh12334 均无。
