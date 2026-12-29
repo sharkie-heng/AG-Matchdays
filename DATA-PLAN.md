@@ -407,3 +407,10 @@ at 23:45. This supersedes the match-day standings gate above.
 - 还差用户：仓库 Settings→Pages Source 选 GitHub Actions；域名
   DNS 加四条 A 记录（185.199.108–111.153）或 CNAME 到
   wh12334.github.io；Pages 里填 Custom domain 并开 Enforce HTTPS。
+- 推送结果（2026-12-29）：main 已推（3c0e513 → d438a3a）。
+  .github/workflows/deploy-pages.yml 被 GitHub App 权限拒绝
+  （403 Resource not accessible by integration，App 无 workflows
+  权限），工作流全文已写入 README 供用户在网页手动建一次；
+  同时整站单文件版（AG_SINGLE_FILE=1，图片/字体内嵌，1.68MB）
+  已推 gh-pages 分支（ce3ca23，含 CNAME），用户在 Settings→Pages
+  选 Deploy from a branch / gh-pages 即可上线，不依赖 Actions。
