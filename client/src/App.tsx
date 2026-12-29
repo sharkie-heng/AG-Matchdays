@@ -198,8 +198,8 @@ export function App() {
   // 安排的战队图标跟着每秒被重绘，iPad 上看着就鬼畜抖动；秒级
   // 倒计时收进 NextMatch 自己里面跳，不再牵动下面的图标。
   const now = useNow(60_000);
-  // 鲨银小屋（页脚三张卡）展开/收起，默认展开；菜单点它先展开再滚过去。
-  const [footerOpen, setFooterOpen] = useState(true);
+  // 鲨银小屋（页脚三张卡）展开/收起，默认收起；菜单点它先展开再滚过去。
+  const [footerOpen, setFooterOpen] = useState(false);
   const openSharkYin = () => {
     setFooterOpen(true);
     requestAnimationFrame(() =>
