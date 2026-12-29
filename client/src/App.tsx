@@ -839,7 +839,7 @@ function MatchSection({
 }: {
   title: string;
   count: number;
-  /** 奶白淡红柔和半透明，与「全部赛程」同一套磨砂奶玻璃底。 */
+  /** 相关比赛：每场一张液态玻璃卡（同每日赛果/赛程安排），行间留空隙。 */
   soft?: boolean;
   children: ReactNode;
 }) {
@@ -849,7 +849,7 @@ function MatchSection({
       <ul
         className={`${
           soft
-            ? "ag-schedule-list overflow-hidden rounded-[var(--radius)] shadow-[var(--shadow-sm)]"
+            ? "space-y-2.5 sm:space-y-3"
             : "overflow-hidden rounded-[var(--radius)] shadow-[var(--shadow-sm)] ring-1 ring-[var(--border)]"
         }`}
       >
@@ -1146,7 +1146,7 @@ function MatchRow({
   match: Match;
   now: number;
   divider: boolean;
-  /** 奶白淡红柔和版（相关比赛）：底色透出容器磨砂奶玻璃，队色只淡淡晕一层。 */
+  /** 液态玻璃版（相关比赛）：独立玻璃卡，队色晕染上叠镜面光泽。 */
   soft?: boolean;
 }) {
   const parts = dateParts(match.startsAt);
@@ -1173,19 +1173,22 @@ function MatchRow({
   return (
     <li
       className={`ag-row relative flex items-center gap-2.5 py-3.5 pl-3 pr-2.5 text-[var(--text)] sm:gap-4 sm:pl-5 sm:pr-4 ${
-        divider ? (soft ? "border-t border-[rgba(233,185,195,0.38)]" : "border-t border-[var(--border)]") : ""
+        soft ? "ag-related-row overflow-hidden" : divider ? "border-t border-[var(--border)]" : ""
       }`}
       style={{
         "--chip-a": opp.primary,
         "--chip-b": opp.accent,
+        "--related-a": opp.primary,
         background: soft
-          ? // 奶白淡红柔和打底，但底色按对手战队队色加深一档：每行晕出
-            // 各自的队色（主色铺底 + 辅色角落光晕），一眼能分出是哪支队，
-            // 又不铺实底、仍透出容器的磨砂奶玻璃。
+          ? // 液态玻璃卡（同每日赛果/赛程安排）：镜面光泽叠在对手
+            // 队色晕染上（主色铺底 + 辅色角落光晕），最底一层半透明
+            // 奶白玻璃底，背后模糊由 .ag-related-row 提供。
             [
+              "var(--related-sheen)",
               `radial-gradient(340px 160px at 102% -10%, ${opp.accent}38, transparent 62%)`,
               `radial-gradient(280px 150px at -4% 110%, rgba(255,183,197,0.22), transparent 65%)`,
               `linear-gradient(100deg, color-mix(in srgb, ${opp.primary} 16%, transparent) 0%, color-mix(in srgb, ${opp.primary} 8%, transparent) 55%, color-mix(in srgb, ${opp.accent} 12%, transparent) 100%)`,
+              "var(--related-base)",
             ].join(", ")
           : // Team color as a translucent wash over the surface, not a solid fill.
             [

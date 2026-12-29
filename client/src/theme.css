@@ -1274,6 +1274,57 @@ button.ag-soft-chip:enabled:hover {
   mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   mask-composite: exclude;
 }
+/* 相关比赛每行：跟每日赛果/赛程安排同一套液态玻璃——每场一张
+   独立卡片，半透明奶白底 + 背后模糊、顶缘折射高光、左右镜面
+   亮斑（--related-sheen，由行内 background 叠在队色晕染之上）、
+   对手队色细描边、内圈折射亮边（::before 同 .ag-league-row）。 */
+.ag-related-row {
+  --related-sheen:
+    radial-gradient(180px 70px at 8% -12%, rgba(255, 255, 255, 0.85), transparent 70%),
+    radial-gradient(180px 70px at 92% -12%, rgba(255, 255, 255, 0.7), transparent 70%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0) 42%),
+    linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.22) 48%, transparent 64%);
+  --related-base: linear-gradient(180deg, rgba(255, 253, 249, 0.86) 0%, rgba(255, 250, 243, 0.76) 55%, rgba(255, 247, 239, 0.70) 100%);
+  border: 1px solid color-mix(in srgb, var(--related-a, #e60023) 30%, rgba(255, 255, 255, 0.85));
+  border-radius: 20px;
+  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  backdrop-filter: blur(18px) saturate(1.5);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.45),
+    inset 1px 0 0 rgba(255, 255, 255, 0.35),
+    inset -1px 0 0 rgba(255, 255, 255, 0.35),
+    inset 0 12px 22px -16px rgba(255, 255, 255, 0.9),
+    inset 0 -14px 24px -18px color-mix(in srgb, var(--related-a, #e60023) 26%, transparent),
+    0 10px 26px -14px rgba(150, 90, 85, 0.42),
+    0 2px 8px -4px rgba(150, 90, 85, 0.22);
+}
+.ag-related-row::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  padding: 1px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.18) 34%, rgba(255, 255, 255, 0.05) 62%, rgba(255, 255, 255, 0.38));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+@media (prefers-color-scheme: dark) {
+  .ag-related-row {
+    --related-sheen:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0) 40%),
+      linear-gradient(105deg, transparent 28%, rgba(255, 255, 255, 0.06) 47%, transparent 64%);
+    --related-base: linear-gradient(180deg, rgba(255, 240, 238, 0.16) 0%, rgba(255, 235, 235, 0.10) 52%, rgba(255, 232, 232, 0.08) 100%);
+    border-color: color-mix(in srgb, var(--related-a, #e60023) 48%, rgba(255, 255, 255, 0.35));
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.10),
+      0 14px 28px -16px rgba(0, 0, 0, 0.7);
+  }
+}
 /* 不给行加 hover filter：iPad 触摸滚动时 hover 在行间跳，
    整行（含两队图标）反复套滤镜重绘，就是鬼畜抖动。 */
 /* AG 的比赛：状态牌照常写未开始，区别只留一点——左右队色比
