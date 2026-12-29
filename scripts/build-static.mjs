@@ -1,7 +1,7 @@
 // GitHub Pages 静态构建：把同一套 React 前端打成纯静态文件到
 // dist-static/（index.html + assets/ + CNAME + favicon.png）。
 // 与 Muse 面板版共用 client/src/App.tsx 等源码，区别只有入口
-// （main.static.tsx，无宿主/widget）和数据层（浏览器直连 KPL
+// （static/main.tsx，无宿主/widget）和数据层（浏览器直连 KPL
 // 官网接口实时拉取，见 client/src/kpl.ts）。
 //
 // 所有资源引用都是相对路径（./assets/...），所以同一份产物既能
@@ -34,7 +34,7 @@ const spaceSdkShim = {
   name: "space-sdk-shim",
   setup(build) {
     build.onResolve({ filter: /^@hatch\/space-sdk\/client$/ }, () => ({
-      path: join(root, "client/src/static/space-sdk-client.ts"),
+      path: join(root, "static/space-sdk-client.ts"),
     }));
   },
 };
@@ -54,7 +54,7 @@ const inlineImages = {
 };
 
 const result = await Bun.build({
-  entrypoints: [join(root, "client/src/main.static.tsx")],
+  entrypoints: [join(root, "static/main.tsx")],
   outdir: join(outdir, "assets"),
   target: "browser",
   minify: true,

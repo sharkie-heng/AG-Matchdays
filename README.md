@@ -12,7 +12,7 @@
 - **GitHub Pages 静态站**（ag-matchday.cn）：浏览器直连 KPL 官网
   接口实时拉取——该接口回显任意 Origin 并允许跨域（2026-12-29
   实测），不需要中转或定时抓取。数据层在 `client/src/kpl.ts`，
-  入口 `client/src/main.static.tsx`，构建 `scripts/build-static.mjs`
+  入口 `static/main.tsx`，构建 `scripts/build-static.mjs`
   产出 `dist-static/`（相对路径，挂子路径或绑域名根目录都行），
   `.github/workflows/deploy-pages.yml` 在 push 到 main 时自动部署。
 - **Muse 面板版**：服务端 actions（`server/`）拉接口、缓存并算
@@ -132,5 +132,6 @@ jobs:
   整套样式，`src/teams.tsx` 各战队队色、口号与官方队标映射，
   `src/kpl.ts` 浏览器直连数据层，`src/data.ts` 数据入口）
 - `server/`、`drizzle/`、`space.json` — Muse 面板版服务端与元信息
+- `static/` — GitHub Pages 静态版入口与宿主垫片
 - `scripts/` — 静态构建与资源编解码
 - `.github/workflows/deploy-pages.yml` — GitHub Pages 部署
