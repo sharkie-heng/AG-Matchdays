@@ -1199,10 +1199,10 @@ button.ag-soft-chip:enabled:hover {
    右缘晕起，正中几乎回到奶白；两上角各一团很淡的队色光。
    描边细细一圈、左右带各自队色。整体清爽，不再整行泛色。 */
 .ag-league-row {
-  --wash-edge: 15%;
-  --wash-shoulder: 9%;
-  --wash-center: 4%;
-  --glow: 14%;
+  --wash-edge: 11%;
+  --wash-shoulder: 6%;
+  --wash-center: 3%;
+  --glow: 10%;
   --row-bg:
     radial-gradient(340px 160px at -2% -10%, color-mix(in srgb, var(--team1-accent) var(--glow), transparent), transparent 62%),
     radial-gradient(340px 160px at 102% -10%, color-mix(in srgb, var(--team2-accent) var(--glow), transparent), transparent 62%),
@@ -1229,7 +1229,7 @@ button.ag-soft-chip:enabled:hover {
     radial-gradient(180px 70px at 92% -12%, rgba(255, 255, 255, 0.7), transparent 70%),
     linear-gradient(180deg, rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0) 42%),
     linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.22) 48%, transparent 64%);
-  --row-base: linear-gradient(180deg, rgba(255, 253, 249, 0.78) 0%, rgba(255, 250, 243, 0.68) 55%, rgba(255, 247, 239, 0.62) 100%);
+  --row-base: linear-gradient(180deg, rgba(255, 253, 249, 0.86) 0%, rgba(255, 250, 243, 0.76) 55%, rgba(255, 247, 239, 0.70) 100%);
   --row-border: linear-gradient(
     100deg,
     color-mix(in srgb, var(--team1) 36%, #ffffff) 0%,
@@ -1280,10 +1280,10 @@ button.ag-soft-chip:enabled:hover {
    普通行浓一小档、中央一团很淡的金色光晕、左边红金渐变竖条，
    还有一道慢慢扫过的光（跟下一场海报同一个节奏，但更轻）。 */
 .ag-league-row-ag {
-  --wash-edge: 19%;
-  --wash-shoulder: 11%;
-  --wash-center: 5%;
-  --glow: 17%;
+  --wash-edge: 14%;
+  --wash-shoulder: 8%;
+  --wash-center: 4%;
+  --glow: 13%;
   --row-extra: radial-gradient(380px 160px at 50% 55%, rgba(245, 197, 24, 0.07), transparent 72%);
 }
 .ag-league-row-ag::after {

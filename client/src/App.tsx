@@ -738,7 +738,7 @@ function StandingsGroup({
   // Seven columns: 排名 | 队标 (logo on its own) | 战队 | 胜-负 | 小局 |
   // 净胜 | 积分 — the name sits in its own column right of the badge.
   const cols =
-    "grid grid-cols-[20px_34px_minmax(0,1fr)_28px_30px_24px_26px_26px] items-center gap-x-[3px] " +
+    "grid grid-cols-[18px_30px_minmax(0,1fr)_26px_28px_22px_24px_24px] items-center gap-x-[2px] " +
     "sm:grid-cols-[44px_64px_minmax(130px,1.15fr)_minmax(56px,0.7fr)_minmax(56px,0.7fr)_minmax(48px,0.55fr)_minmax(48px,0.55fr)_minmax(48px,0.55fr)] sm:gap-x-4 " +
     "lg:grid-cols-[22px_36px_minmax(0,1fr)_30px_32px_24px_28px_28px] lg:gap-x-1 " +
     "xl:grid-cols-[24px_42px_minmax(0,1fr)_32px_34px_26px_30px_30px] xl:gap-x-1";
@@ -750,7 +750,7 @@ function StandingsGroup({
         <span className="ag-standings-rule" aria-hidden />
       </h3>
       {/* 表头与行卡内容对齐：左右内边距 = 行列表内边距 + 行卡内边距。 */}
-      <div className={`ag-standings-head ${cols} px-[18px] pb-2 pt-2.5 text-[10px] font-bold tracking-[0.08em] text-[var(--dim)] sm:px-[26px] sm:text-[13px] lg:px-[18px] lg:text-[11px] xl:px-[20px] xl:text-[11px]`}>
+      <div className={`ag-standings-head ${cols} px-[14px] pb-2 pt-2.5 text-[9px] font-bold tracking-[0.08em] text-[var(--dim)] sm:px-[26px] sm:text-[13px] lg:px-[18px] lg:text-[11px] xl:px-[20px] xl:text-[11px]`}>
         <span className="whitespace-nowrap text-center">排名</span>
         <span className="text-center">队标</span>
         <span className="pl-1 sm:pl-2 lg:pl-1 xl:pl-2">战队</span>
@@ -762,7 +762,7 @@ function StandingsGroup({
       </div>
       {/* 每行一张内嵌小卡，行间留缝；分区交界（第 3、5 行）多拉开
           一段距离，S/A/B 三段靠呼吸感分开，不用粗线切。 */}
-      <ul className="flex flex-col gap-1.5 px-2.5 pb-3 pt-2 sm:px-3.5 lg:px-2.5 xl:px-3">
+      <ul className="flex flex-col gap-1.5 px-2 pb-3 pt-2 sm:px-3.5 lg:px-2.5 xl:px-3">
         {rows.map((row, i) => {
           const isAg = row.team === AG_TEAM.name;
           const theme = teamTheme(row.team);
@@ -772,23 +772,23 @@ function StandingsGroup({
             <li
               key={row.team}
               // AG 行只队名标红 + 一道轻微流光扫过区分，不加红晕/红框。
-              className={`ag-standing-row relative ${cols} rounded-[14px] px-2 py-2.5 sm:px-3 sm:py-3 lg:px-2 lg:py-2.5 ${segmentGap} ${isAg ? "ag-standings-ag-shimmer " : ""}${
+              className={`ag-standing-row relative ${cols} rounded-[14px] px-1.5 py-2 sm:px-3 sm:py-3 lg:px-2 lg:py-2.5 ${segmentGap} ${isAg ? "ag-standings-ag-shimmer " : ""}${
                 zone ? zone.row : ""
               }`}
             >
               {zone && <span className={`absolute bottom-2.5 left-0 top-2.5 w-[3px] rounded-full ${zone.bar}`} aria-hidden />}
               <span
-                className={`mx-auto flex h-6 w-5 items-center justify-center rounded-md text-xs font-black tabular-nums sm:h-8 sm:w-8 sm:rounded-lg sm:text-base lg:h-[22px] lg:w-[22px] lg:text-[13px] xl:h-6 xl:w-6 xl:text-sm ${zone ? zone.chip : "ag-tinted-chip text-[var(--dim)]"}`}
+                className={`mx-auto flex h-5 w-[18px] items-center justify-center rounded-md text-[11px] font-black tabular-nums sm:h-8 sm:w-8 sm:rounded-lg sm:text-base lg:h-[22px] lg:w-[22px] lg:text-[13px] xl:h-6 xl:w-6 xl:text-sm ${zone ? zone.chip : "ag-tinted-chip text-[var(--dim)]"}`}
                 style={{ "--chip-a": theme.primary, "--chip-b": theme.accent } as CSSProperties}
               >
                 {started ? row.rank : "–"}
               </span>
               {/* 队标单独一列，战队名字在它右边一列，整行不那么挤 */}
               <span className="flex items-center justify-center">
-                <TeamBadge theme={theme} size={{ base: 34, sm: 54, lg: 36, xl: 42 }} />
+                <TeamBadge theme={theme} size={{ base: 30, sm: 54, lg: 36, xl: 42 }} />
               </span>
               <span className="flex min-w-0 items-center gap-1.5 pl-1 sm:pl-2 lg:pl-1 xl:pl-2">
-                <span className={`min-w-0 whitespace-nowrap text-sm font-black leading-tight sm:text-lg lg:text-[13px] xl:text-[15px] ${isAg ? "text-[#c4001f] dark:text-[#ff8fa0]" : ""}`}>{row.team}</span>
+                <span className={`min-w-0 truncate whitespace-nowrap text-xs font-black leading-tight sm:text-lg lg:text-[13px] xl:text-[15px] ${isAg ? "text-[#c4001f] dark:text-[#ff8fa0]" : ""}`}>{row.team}</span>
                 {zone && (
                   <span className={`${zone.tag} shrink-0 rounded-full px-1.5 py-px text-[10px] font-black leading-tight sm:text-[11px] lg:text-[10px]`}>
                     <span className="sm:hidden lg:inline xl:hidden">{zone.letter}</span>
@@ -796,17 +796,17 @@ function StandingsGroup({
                   </span>
                 )}
               </span>
-              <span className="text-center text-sm font-bold tabular-nums sm:text-base lg:text-[13px] xl:text-sm">{row.wins}-{row.losses}</span>
-              <span className="text-center text-sm font-semibold tabular-nums text-[var(--dim)] sm:text-base lg:text-[13px] xl:text-sm">{row.gameWins}-{row.gameLosses}</span>
-              <span className={`text-center text-sm font-black tabular-nums sm:text-base lg:text-[13px] xl:text-sm ${row.net > 0 ? "text-[#1e8a3c] dark:text-[#4ade80]" : row.net < 0 ? "text-[#d94f68]" : "text-[var(--dim)]"}`}>
+              <span className="text-center text-xs font-bold tabular-nums sm:text-base lg:text-[13px] xl:text-sm">{row.wins}-{row.losses}</span>
+              <span className="text-center text-xs font-semibold tabular-nums text-[var(--dim)] sm:text-base lg:text-[13px] xl:text-sm">{row.gameWins}-{row.gameLosses}</span>
+              <span className={`text-center text-xs font-black tabular-nums sm:text-base lg:text-[13px] xl:text-sm ${row.net > 0 ? "text-[#1e8a3c] dark:text-[#4ade80]" : row.net < 0 ? "text-[#d94f68]" : "text-[var(--dim)]"}`}>
                 {row.net > 0 ? `+${row.net}` : row.net}
               </span>
               <span className="text-center">
-                <span className="ag-points inline-flex min-w-[26px] items-center justify-center rounded-lg px-1.5 py-[3px] text-base font-black leading-none tabular-nums sm:min-w-[34px] sm:text-xl lg:min-w-[24px] lg:text-sm xl:min-w-[28px] xl:text-base">{row.points}</span>
+                <span className="ag-points inline-flex min-w-[22px] items-center justify-center rounded-lg px-1 py-[3px] text-sm font-black leading-none tabular-nums sm:min-w-[34px] sm:text-xl lg:min-w-[24px] lg:text-sm xl:min-w-[28px] xl:text-base">{row.points}</span>
               </span>
               {/* 与上一比赛日排名对比：上升▲绿、下降▼红、无变化—，实时跟比分走。 */}
               <span
-                className={`text-center text-[13px] font-black tabular-nums sm:text-base lg:text-[13px] xl:text-sm ${
+                className={`text-center text-[11px] font-black tabular-nums sm:text-base lg:text-[13px] xl:text-sm ${
                   row.rankDelta > 0
                     ? "text-[#1e8a3c] dark:text-[#4ade80]"
                     : row.rankDelta < 0
