@@ -73,7 +73,12 @@
 }
 
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+:root {
   /* Warm arena tint throughout — no pure white anywhere; the page ground
      is a blush stone that picks up the banner's black/red/gold. */
   --bg: #f3e7df;
@@ -103,8 +108,8 @@
   --space-accent: var(--accent);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
+/* 深色模式：菜单切换或跟随系统时由 <html data-theme="dark"> 触发。 */
+:root[data-theme="dark"] {
     --bg: #1a0e13;
     --bg-bottom: #0c0709;
     --surface: #2a1821;
@@ -122,7 +127,6 @@
     --chip-hi: rgba(255, 220, 225, 0.14);
     --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 28px -14px rgba(0, 0, 0, 0.65);
   }
-}
 
 @layer base {
   button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
@@ -132,6 +136,8 @@
     font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
       "Microsoft YaHei", "Noto Sans SC", sans-serif;
     -webkit-font-smoothing: antialiased;
+    background: var(--bg);
+    color: var(--text);
   }
   /* 整个界面禁止选中复制 / 长按粘贴菜单，防误触；点击、展开、滚动不受影响。 */
   html, body, body *:not(input):not(textarea):not([contenteditable="true"]) {
@@ -832,8 +838,8 @@
     inset 0 -12px 18px -13px rgba(165, 70, 80, 0.5),
     0 16px 36px -20px rgba(196, 96, 116, 0.45);
 }
-@media (prefers-color-scheme: dark) {
-  .ag-schedule-list {
+/* 深色模式：菜单切换或跟随系统时由 <html data-theme="dark"> 触发。 */
+:root[data-theme="dark"] .ag-schedule-list {
     background:
       radial-gradient(520px 240px at 100% 0%, rgba(255, 150, 170, 0.14), transparent 68%),
       radial-gradient(560px 280px at 0% 100%, rgba(255, 190, 170, 0.08), transparent 68%),
@@ -843,7 +849,7 @@
       inset 0 1px 0 rgba(255, 255, 255, 0.10),
       0 18px 42px -22px rgba(0, 0, 0, 0.65);
   }
-  .ag-entry-btn {
+:root[data-theme="dark"] .ag-entry-btn {
     background:
       radial-gradient(420px 180px at 0% 0%, rgba(255, 110, 135, 0.22), transparent 66%),
       radial-gradient(420px 180px at 100% 100%, rgba(245, 197, 24, 0.14), transparent 66%),
@@ -853,7 +859,6 @@
       inset 0 1px 0 rgba(255, 255, 255, 0.10),
       0 14px 34px -20px rgba(0, 0, 0, 0.6);
   }
-}
 
 /* 小标签 / 小牌通用底：不要纯白。奶油三色（蜜桃→粉→杏）打底，
    --chip-a / --chip-b 两头各晕一团队色光，顶高光、底暗边、暖色
@@ -895,8 +900,8 @@
 button.ag-soft-chip:enabled:hover {
   filter: brightness(1.03) saturate(1.06);
 }
-@media (prefers-color-scheme: dark) {
-  .ag-soft-chip {
+/* 深色模式：菜单切换或跟随系统时由 <html data-theme="dark"> 触发。 */
+:root[data-theme="dark"] .ag-soft-chip {
     color: #ead9b8;
     background:
       radial-gradient(130% 180% at 0% 0%, rgba(245, 215, 150, 0.18), transparent 58%),
@@ -909,7 +914,6 @@ button.ag-soft-chip:enabled:hover {
       inset 0 -7px 11px -8px rgba(0, 0, 0, 0.7),
       0 5px 12px -8px rgba(0, 0, 0, 0.65);
   }
-}
 /* 实色小牌也带渐变质感：红牌（每日赛果昨天/明天箭头钮、直播中、
    AG所在组）、金牌（今天/明天、AG胜、S组名次）、A组蓝、B组藕粉。 */
 .ag-red-chip {
@@ -1109,8 +1113,8 @@ button.ag-soft-chip:enabled:hover {
     animation: none;
   }
 }
-@media (prefers-color-scheme: dark) {
-  .ag-standings-card {
+/* 深色模式：菜单切换或跟随系统时由 <html data-theme="dark"> 触发。 */
+:root[data-theme="dark"] .ag-standings-card {
     background:
       radial-gradient(520px 240px at 100% 0%, rgba(255, 150, 170, 0.14), transparent 68%),
       radial-gradient(560px 280px at 0% 100%, rgba(255, 190, 170, 0.08), transparent 68%),
@@ -1120,17 +1124,17 @@ button.ag-soft-chip:enabled:hover {
       inset 0 1px 0 rgba(255, 255, 255, 0.10),
       0 20px 44px -22px rgba(0, 0, 0, 0.7);
   }
-  .ag-standings-head {
+:root[data-theme="dark"] .ag-standings-head {
     box-shadow: inset 0 -1px 0 rgba(255, 205, 214, 0.16);
   }
-  .ag-standing-row {
+:root[data-theme="dark"] .ag-standing-row {
     background: linear-gradient(180deg, rgba(255, 242, 238, 0.10), rgba(255, 238, 236, 0.06));
     box-shadow:
       inset 0 0 0 1px rgba(255, 205, 214, 0.16),
       inset 0 1px 0 rgba(255, 255, 255, 0.10),
       0 6px 14px -10px rgba(0, 0, 0, 0.65);
   }
-  .ag-zone-row-s {
+:root[data-theme="dark"] .ag-zone-row-s {
     background:
       radial-gradient(300px 130px at -2% -20%, rgba(255, 214, 64, 0.22), transparent 64%),
       linear-gradient(100deg, rgba(245, 197, 24, 0.20) 0%, rgba(250, 214, 110, 0.09) 36%, rgba(255, 242, 238, 0.06) 70%, rgba(255, 238, 236, 0.05) 100%);
@@ -1139,7 +1143,7 @@ button.ag-soft-chip:enabled:hover {
       inset 0 1px 0 rgba(255, 255, 255, 0.10),
       0 6px 14px -10px rgba(0, 0, 0, 0.65);
   }
-  .ag-zone-row-a {
+:root[data-theme="dark"] .ag-zone-row-a {
     background:
       radial-gradient(300px 130px at -2% -20%, rgba(96, 168, 255, 0.22), transparent 64%),
       linear-gradient(100deg, rgba(80, 150, 240, 0.20) 0%, rgba(110, 165, 240, 0.09) 36%, rgba(255, 242, 238, 0.06) 70%, rgba(255, 238, 236, 0.05) 100%);
@@ -1148,7 +1152,7 @@ button.ag-soft-chip:enabled:hover {
       inset 0 1px 0 rgba(255, 255, 255, 0.10),
       0 6px 14px -10px rgba(0, 0, 0, 0.65);
   }
-  .ag-zone-row-b {
+:root[data-theme="dark"] .ag-zone-row-b {
     background:
       radial-gradient(300px 130px at -2% -20%, rgba(72, 210, 160, 0.22), transparent 64%),
       linear-gradient(100deg, rgba(60, 205, 160, 0.20) 0%, rgba(95, 215, 175, 0.09) 36%, rgba(255, 242, 238, 0.06) 70%, rgba(255, 238, 236, 0.05) 100%);
@@ -1157,42 +1161,41 @@ button.ag-soft-chip:enabled:hover {
       inset 0 1px 0 rgba(255, 255, 255, 0.10),
       0 6px 14px -10px rgba(0, 0, 0, 0.65);
   }
-  .ag-rank-s {
+:root[data-theme="dark"] .ag-rank-s {
     color: #ffd94d;
     background: linear-gradient(180deg, rgba(245, 197, 24, 0.24), rgba(245, 197, 24, 0.14));
     box-shadow: inset 0 0 0 1px rgba(245, 197, 24, 0.45), inset 0 1px 0 rgba(255, 240, 200, 0.18);
   }
-  .ag-rank-a {
+:root[data-theme="dark"] .ag-rank-a {
     color: #9cc8ff;
     background: linear-gradient(180deg, rgba(80, 150, 240, 0.26), rgba(80, 150, 240, 0.15));
     box-shadow: inset 0 0 0 1px rgba(120, 180, 255, 0.45), inset 0 1px 0 rgba(220, 238, 255, 0.18);
   }
-  .ag-rank-b {
+:root[data-theme="dark"] .ag-rank-b {
     color: #7fe3bb;
     background: linear-gradient(180deg, rgba(60, 205, 160, 0.26), rgba(60, 205, 160, 0.15));
     box-shadow: inset 0 0 0 1px rgba(110, 225, 185, 0.45), inset 0 1px 0 rgba(220, 255, 240, 0.18);
   }
-  .ag-zone-tag-s {
+:root[data-theme="dark"] .ag-zone-tag-s {
     color: #ffd94d;
     background: rgba(245, 197, 24, 0.14);
     box-shadow: inset 0 0 0 1px rgba(245, 197, 24, 0.5);
   }
-  .ag-zone-tag-a {
+:root[data-theme="dark"] .ag-zone-tag-a {
     color: #9cc8ff;
     background: rgba(80, 150, 240, 0.15);
     box-shadow: inset 0 0 0 1px rgba(120, 180, 255, 0.5);
   }
-  .ag-zone-tag-b {
+:root[data-theme="dark"] .ag-zone-tag-b {
     color: #7fe3bb;
     background: rgba(60, 205, 160, 0.15);
     box-shadow: inset 0 0 0 1px rgba(110, 225, 185, 0.5);
   }
-  .ag-points {
+:root[data-theme="dark"] .ag-points {
     color: #ff8fa0;
     background: linear-gradient(180deg, rgba(255, 90, 115, 0.22), rgba(255, 90, 115, 0.13));
     box-shadow: inset 0 0 0 1px rgba(255, 120, 140, 0.4), inset 0 1px 0 rgba(255, 225, 228, 0.16);
   }
-}
 
 /* 每日赛果 / 赛程安排每行背景（新方案）：奶白底打底，左右队色
    只淡淡晕染——左队色从左缘轻轻晕起、向中间化开，右队色从
@@ -1274,6 +1277,138 @@ button.ag-soft-chip:enabled:hover {
   mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   mask-composite: exclude;
 }
+/* 网站最顶部菜单栏：液态玻璃胶囊条吸顶，半透明奶白底 + 背后
+   模糊、顶缘镜面高光、内圈折射亮边，跟下面玻璃卡同一套语言。 */
+.ag-top-menu {
+  background:
+    radial-gradient(220px 80px at 8% -30%, rgba(255, 255, 255, 0.9), transparent 70%),
+    radial-gradient(220px 80px at 92% -30%, rgba(255, 255, 255, 0.75), transparent 70%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0) 46%),
+    linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.20) 48%, transparent 64%),
+    radial-gradient(420px 140px at 0% 0%, rgba(255, 170, 180, 0.20), transparent 66%),
+    radial-gradient(420px 140px at 100% 100%, rgba(245, 197, 24, 0.14), transparent 66%),
+    linear-gradient(180deg, rgba(255, 253, 249, 0.78) 0%, rgba(255, 248, 240, 0.66) 100%);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  backdrop-filter: blur(18px) saturate(1.5);
+  border: 1px solid rgba(255, 214, 200, 0.75);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 12px 22px -16px rgba(255, 255, 255, 0.9),
+    inset 0 -14px 24px -18px rgba(230, 0, 35, 0.22),
+    0 14px 32px -16px rgba(150, 90, 85, 0.45),
+    0 2px 8px -4px rgba(150, 90, 85, 0.22);
+}
+.ag-top-menu::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  padding: 1px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.18) 34%, rgba(255, 255, 255, 0.05) 62%, rgba(255, 255, 255, 0.38));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+.ag-top-menu-item {
+  color: var(--text);
+}
+@media (hover: hover) {
+  .ag-top-menu-item:hover {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.75), rgba(255, 240, 235, 0.55));
+    color: #c4001f;
+    box-shadow:
+      inset 0 0 0 1px rgba(230, 0, 35, 0.18),
+      inset 0 1px 0 rgba(255, 255, 255, 0.95),
+      0 5px 12px -8px rgba(198, 70, 90, 0.55);
+  }
+}
+.ag-top-menu-item:active {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.75), rgba(255, 240, 235, 0.55));
+  color: #c4001f;
+}
+/* 深色模式：菜单切换或跟随系统时由 <html data-theme="dark"> 触发。 */
+:root[data-theme="dark"] .ag-top-menu {
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0) 42%),
+      radial-gradient(420px 140px at 0% 0%, rgba(255, 110, 135, 0.20), transparent 66%),
+      radial-gradient(420px 140px at 100% 100%, rgba(245, 197, 24, 0.12), transparent 66%),
+      linear-gradient(180deg, rgba(255, 240, 238, 0.16) 0%, rgba(255, 235, 235, 0.10) 100%);
+    border-color: rgba(255, 205, 214, 0.22);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.12),
+      0 14px 32px -16px rgba(0, 0, 0, 0.7);
+  }
+:root[data-theme="dark"] .ag-top-menu-item:active {
+    background: rgba(255, 240, 238, 0.14);
+    color: #ff8fa0;
+  }
+
+/* 筛选按键 + 选项面板：液态玻璃胶囊按钮，点开面板选日期/战队；
+   选中的按钮和选项带红字浅粉底，一眼看出当前筛选。 */
+.ag-filter-btn,
+.ag-filter-panel {
+  background:
+    radial-gradient(180px 70px at 8% -20%, rgba(255, 255, 255, 0.85), transparent 70%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.60), rgba(255, 255, 255, 0) 44%),
+    linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.20) 48%, transparent 64%),
+    linear-gradient(180deg, rgba(255, 253, 249, 0.82) 0%, rgba(255, 248, 240, 0.70) 100%);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  backdrop-filter: blur(18px) saturate(1.5);
+  border: 1px solid rgba(255, 214, 200, 0.75);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -12px 20px -16px rgba(230, 0, 35, 0.20),
+    0 10px 24px -14px rgba(150, 90, 85, 0.42);
+}
+.ag-filter-btn-on {
+  color: #c4001f;
+  border-color: rgba(230, 0, 35, 0.35);
+}
+.ag-filter-chip {
+  color: var(--text);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(255, 246, 238, 0.55));
+  box-shadow:
+    inset 0 0 0 1px rgba(222, 188, 176, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 4px 10px -7px rgba(150, 80, 85, 0.5);
+}
+.ag-filter-chip-on {
+  color: #fff7f2;
+  background:
+    linear-gradient(180deg, rgba(255, 235, 225, 0.45), rgba(255, 235, 225, 0) 44%),
+    linear-gradient(118deg, #ff5a6e 0%, #f51f3c 38%, #e60023 62%, #b8001d 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 230, 220, 0.55),
+    inset 0 -7px 11px -8px rgba(90, 0, 14, 0.85),
+    0 6px 14px -7px rgba(230, 0, 35, 0.7);
+}
+/* 深色模式：菜单切换或跟随系统时由 <html data-theme="dark"> 触发。 */
+:root[data-theme="dark"] .ag-filter-btn,
+:root[data-theme="dark"] .ag-filter-panel {
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0) 42%),
+      linear-gradient(180deg, rgba(255, 240, 238, 0.16) 0%, rgba(255, 235, 235, 0.10) 100%);
+    border-color: rgba(255, 205, 214, 0.22);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.12),
+      0 10px 24px -14px rgba(0, 0, 0, 0.7);
+  }
+:root[data-theme="dark"] .ag-filter-btn-on {
+    color: #ff8fa0;
+    border-color: rgba(255, 120, 140, 0.45);
+  }
+:root[data-theme="dark"] .ag-filter-chip {
+    background: linear-gradient(180deg, rgba(255, 242, 238, 0.12), rgba(255, 238, 236, 0.07));
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 205, 214, 0.20),
+      inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  }
+
 /* 相关比赛每行：跟每日赛果/赛程安排同一套液态玻璃——每场一张
    独立卡片，半透明奶白底 + 背后模糊、顶缘折射高光、左右镜面
    亮斑（--related-sheen，由行内 background 叠在队色晕染之上）、
@@ -1313,18 +1448,17 @@ button.ag-soft-chip:enabled:hover {
   mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   mask-composite: exclude;
 }
-@media (prefers-color-scheme: dark) {
-  .ag-related-row {
+/* 深色模式：菜单切换或跟随系统时由 <html data-theme="dark"> 触发。 */
+:root[data-theme="dark"] .ag-related-row {
     --related-sheen:
       linear-gradient(180deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0) 40%),
       linear-gradient(105deg, transparent 28%, rgba(255, 255, 255, 0.06) 47%, transparent 64%);
-    --related-base: linear-gradient(180deg, rgba(255, 240, 238, 0.16) 0%, rgba(255, 235, 235, 0.10) 52%, rgba(255, 232, 232, 0.08) 100%);
+    --related-base: linear-gradient(180deg, rgba(46, 27, 37, 0.94) 0%, rgba(38, 21, 30, 0.92) 52%, rgba(32, 18, 26, 0.90) 100%);
     border-color: color-mix(in srgb, var(--related-a, #e60023) 48%, rgba(255, 255, 255, 0.35));
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.10),
       0 14px 28px -16px rgba(0, 0, 0, 0.7);
   }
-}
 /* 不给行加 hover filter：iPad 触摸滚动时 hover 在行间跳，
    整行（含两队图标）反复套滤镜重绘，就是鬼畜抖动。 */
 /* AG 的比赛：状态牌照常写未开始，区别只留一点——左右队色比
@@ -1501,8 +1635,8 @@ button.ag-soft-chip:enabled:hover {
     0 5px 11px -5px rgba(120, 40, 55, 0.45);
 }
 
-@media (prefers-color-scheme: dark) {
-  .ag-league-row {
+/* 深色模式：菜单切换或跟随系统时由 <html data-theme="dark"> 触发。 */
+:root[data-theme="dark"] .ag-league-row {
     /* 深色下同一套左右过渡，logo 色晕得再浓一档才分得开；
        卡片底换深梅色，描边队色少掺白、更亮一档。 */
     --wash-edge: 24%;
@@ -1513,7 +1647,7 @@ button.ag-soft-chip:enabled:hover {
       linear-gradient(180deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0) 40%),
       linear-gradient(105deg, transparent 28%, rgba(255, 255, 255, 0.06) 47%, transparent 64%),
       repeating-linear-gradient(-55deg, rgba(255, 220, 220, 0.025) 0 1px, transparent 1px 8px);
-    --row-base: linear-gradient(180deg, rgba(255, 240, 238, 0.16) 0%, rgba(255, 235, 235, 0.10) 52%, rgba(255, 232, 232, 0.08) 100%);
+    --row-base: linear-gradient(180deg, rgba(46, 27, 37, 0.94) 0%, rgba(38, 21, 30, 0.92) 52%, rgba(32, 18, 26, 0.90) 100%);
     --row-border: linear-gradient(
       100deg,
       color-mix(in srgb, var(--team1) 48%, #ffffff) 0%,
@@ -1524,29 +1658,38 @@ button.ag-soft-chip:enabled:hover {
       inset 0 1px 0 rgba(255, 255, 255, 0.10),
       0 14px 28px -16px rgba(0, 0, 0, 0.7);
   }
-  .ag-league-row-ag {
+:root[data-theme="dark"] .ag-league-row-ag {
     --wash-edge: 28%;
     --wash-shoulder: 18%;
     --wash-center: 8%;
     --glow: 22%;
     --row-extra: radial-gradient(380px 160px at 50% 55%, rgba(245, 197, 24, 0.10), transparent 72%);
   }
-  .ag-league-row-live {
+:root[data-theme="dark"] .ag-league-row-live {
     --wash-edge: 27%;
     --wash-shoulder: 17%;
     --wash-center: 8%;
   }
-  .ag-league-row .ag-time-chip {
+:root[data-theme="dark"] .ag-league-row .ag-time-chip {
     background: linear-gradient(180deg, rgba(255, 240, 238, 0.16), rgba(255, 235, 235, 0.09));
     box-shadow:
       inset 0 0 0 1px rgba(255, 150, 165, 0.32),
       inset 0 1px 0 rgba(255, 255, 255, 0.12);
   }
-  /* AG 状态牌红字提亮一档才读得清。 */
-  .ag-status-ag {
+/* AG 状态牌红字提亮一档才读得清。 */
+:root[data-theme="dark"] .ag-status-ag {
     color: #ff8fa0;
   }
-}
+/* VS 牌 / 未开始牌深色下换深底浅字，不再奶白一块。 */
+:root[data-theme="dark"] .ag-score-vs,
+:root[data-theme="dark"] .ag-status-plain {
+    color: #e8d8dc;
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0) 46%),
+      radial-gradient(120% 170% at 0% 50%, color-mix(in srgb, var(--team1) 26%, transparent), transparent 64%),
+      radial-gradient(120% 170% at 100% 50%, color-mix(in srgb, var(--team2) 26%, transparent), transparent 64%),
+      linear-gradient(180deg, rgba(58, 36, 47, 0.92), rgba(44, 26, 36, 0.92));
+  }
 
 @media (prefers-reduced-motion: reduce) {
   .ag-league-row-ag::after {

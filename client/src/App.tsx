@@ -79,6 +79,108 @@ function teamGradient(theme: TeamTheme): string {
   ].join(", ");
 }
 
+/**
+ * 深色/浅色模式：<html data-theme> 触发 theme.css 的深色规则。
+ * 首次跟随系统，菜单里切换后记在 localStorage，下次打开沿用。
+ */
+export function initTheme() {
+  let stored: string | null = null;
+  try {
+    stored = localStorage.getItem("ag-theme");
+  } catch {
+    stored = null;
+  }
+  const theme =
+    stored === "dark" || stored === "light"
+      ? stored
+      : window.matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark"
+        : "light";
+  document.documentElement.dataset.theme = theme;
+}
+
+/**
+ * 网站最顶部菜单栏（海报上面）：液态玻璃胶囊条，吸顶。
+ * 首页 / 相关比赛 / 每日赛果 / 赛程安排 / 积分榜锚点导航，
+ * 最右深色/浅色模式切换。
+ */
+function TopMenu() {
+  const [theme, setTheme] = useState<"light" | "dark">(() =>
+    document.documentElement.dataset.theme === "dark" ? "dark" : "light",
+  );
+  // 没手动选过时跟随系统深浅变化。
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-color-scheme: dark)");
+    const onChange = (e: MediaQueryListEvent) => {
+      let stored: string | null = null;
+      try {
+        stored = localStorage.getItem("ag-theme");
+      } catch {
+        stored = null;
+      }
+      if (stored === "dark" || stored === "light") return;
+      const next = e.matches ? "dark" : "light";
+      document.documentElement.dataset.theme = next;
+      setTheme(next);
+    };
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+  const toggleTheme = () => {
+    const next = theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    setTheme(next);
+    try {
+      localStorage.setItem("ag-theme", next);
+    } catch {
+      // 存不了就只管这一次。
+    }
+  };
+  const items = [
+    { id: null, label: "首页" },
+    { id: "ag-related", label: "相关比赛" },
+    { id: "ag-daily", label: "每日赛果" },
+    { id: "ag-schedule", label: "赛程安排" },
+    { id: "ag-standings", label: "积分榜" },
+  ] as const;
+  return (
+    <nav aria-label="板块导航" className="ag-top-menu sticky top-2.5 z-40 mt-3 flex items-center gap-0.5 rounded-full p-1.5 sm:gap-2 sm:p-2">
+      {items.map((item) => (
+        <button
+          key={item.label}
+          type="button"
+          className="ag-top-menu-item min-w-0 flex-1 whitespace-nowrap rounded-full px-1 py-2 text-[13px] font-black leading-none transition active:scale-[0.96] sm:px-2 sm:py-2.5 sm:text-[15px]"
+          onClick={() =>
+            item.id
+              ? document.getElementById(item.id)?.scrollIntoView({ behavior: "smooth", block: "start" })
+              : window.scrollTo({ top: 0, behavior: "smooth" })
+          }
+        >
+          {item.label}
+        </button>
+      ))}
+      <button
+        type="button"
+        aria-label={theme === "dark" ? "切换浅色模式" : "切换深色模式"}
+        aria-pressed={theme === "dark"}
+        onClick={toggleTheme}
+        className="ag-top-menu-item flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition active:scale-[0.92] sm:h-10 sm:w-10"
+      >
+        {theme === "dark" ? (
+          <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden>
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+          </svg>
+        ) : (
+          <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
+          </svg>
+        )}
+      </button>
+    </nav>
+  );
+}
+
 export function App() {
   // 整页只按分钟走：这里的 now 只喂「还有X天 / 今天」这类按天算的
   // 标签。以前整页每秒重渲染一次（倒计时在顶层），每日赛果/赛程
@@ -127,6 +229,7 @@ export function App() {
       <div className="ag-page-glow" aria-hidden />
       <SafeAreaTopScrim backgroundColor="var(--bg)" />
       <main className="relative mx-auto w-full max-w-[1600px] px-3 pb-12 sm:px-5 lg:px-8">
+        <TopMenu />
         <header className="ag-rise ag-banner relative mt-3 overflow-hidden rounded-[22px] text-[#f2f3f5]">
           {/* Official 2027 KPL春季赛定妆照 (2026-12-28, KPL官方发布) as the
               banner backdrop, title over the darkened foot of the poster. */}
@@ -209,7 +312,7 @@ export function App() {
 
             <div className="ag-rise space-y-4" style={{ animationDelay: "180ms" }}>
               {upcoming.length > 0 && (
-                <MatchSection title="相关比赛" count={upcoming.length} soft>
+                <MatchSection id="ag-related" title="相关比赛" count={upcoming.length} soft>
                   {upcoming.map((m, i) => (
                     <MatchRow key={m.id} match={m} now={now} divider={i > 0} soft />
                   ))}
@@ -320,6 +423,186 @@ function SloganTag({ theme, variant }: { theme: TeamTheme; variant: "hero" | "ro
 }
 
 
+const matchDayKey = (iso: string) =>
+  new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Shanghai" }).format(new Date(iso));
+
+type MatchDay = { key: string; label: string; items: LeagueMatch[] };
+
+function groupMatchDays(matches: LeagueMatch[]): MatchDay[] {
+  const days: MatchDay[] = [];
+  for (const m of matches) {
+    const key = matchDayKey(m.startsAt);
+    const last = days[days.length - 1];
+    if (last && last.key === key) last.items.push(m);
+    else {
+      const parts = dateParts(m.startsAt);
+      days.push({ key, label: `${parts.month}${parts.day}日 ${parts.weekday}`, items: [m] });
+    }
+  }
+  return days;
+}
+
+function teamNamesOf(matches: LeagueMatch[]): string[] {
+  const names: string[] = [];
+  for (const m of matches) {
+    for (const name of [m.camp1, m.camp2]) {
+      if (!names.includes(name)) names.push(name);
+    }
+  }
+  // AG 排最前，其余按赛程里出现的顺序。
+  return names.sort((a, b) =>
+    a === "成都AG超玩会" ? -1 : b === "成都AG超玩会" ? 1 : 0,
+  );
+}
+
+function filterMatches(matches: LeagueMatch[], dateSel: string, teamSel: string): LeagueMatch[] {
+  return matches.filter(
+    (m) =>
+      (dateSel === "all" || matchDayKey(m.startsAt) === dateSel) &&
+      (teamSel === "all" || m.camp1 === teamSel || m.camp2 === teamSel),
+  );
+}
+
+/**
+ * 筛选按键：点「日期」「战队」按钮展开选项面板，点选即筛、面板收起。
+ * 每日赛果与赛程安排共用，液态玻璃风。
+ */
+function MatchFilterBar({
+  labelPrefix,
+  days,
+  dateSel,
+  onDate,
+  teams,
+  teamSel,
+  onTeam,
+  showClear,
+  onClear,
+}: {
+  labelPrefix: string;
+  days: MatchDay[];
+  dateSel: string;
+  onDate: (value: string) => void;
+  teams: string[];
+  teamSel: string;
+  onTeam: (value: string) => void;
+  showClear: boolean;
+  onClear: () => void;
+}) {
+  const [open, setOpen] = useState<"date" | "team" | null>(null);
+  const dateLabel =
+    dateSel === "all" ? "全部日期" : (days.find((d) => d.key === dateSel)?.label ?? "全部日期");
+  const chipClass = (selected: boolean) =>
+    `flex items-center gap-1.5 rounded-full px-3 py-2 text-[13px] font-black leading-none transition active:scale-[0.95] ${
+      selected ? "ag-filter-chip-on" : "ag-filter-chip"
+    }`;
+  const filterButton = (
+    kind: "date" | "team",
+    label: string,
+    value: string,
+    active: boolean,
+  ) => (
+    <button
+      type="button"
+      aria-expanded={open === kind}
+      aria-label={`${labelPrefix}按${label}筛选，当前${value}`}
+      onClick={() => setOpen(open === kind ? null : kind)}
+      className={`ag-filter-btn flex min-w-0 flex-1 items-center justify-center gap-1.5 rounded-full px-3 py-2.5 text-[13px] font-black leading-none transition active:scale-[0.97] sm:text-sm ${
+        active ? "ag-filter-btn-on" : ""
+      }`}
+    >
+      <span className="shrink-0 text-[var(--dim)]">{label}</span>
+      <span className="truncate">{value}</span>
+      <svg viewBox="0 0 24 24" className={`h-3.5 w-3.5 shrink-0 transition-transform ${open === kind ? "rotate-180" : ""}`} fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+        <path d="m6 9 6 6 6-6" />
+      </svg>
+    </button>
+  );
+  return (
+    <div className="mb-3">
+      <div className="flex items-center gap-2">
+        {filterButton("date", "日期", dateLabel, dateSel !== "all")}
+        {filterButton("team", "战队", teamSel === "all" ? "全部战队" : teamSel, teamSel !== "all")}
+        {showClear && (
+          <button
+            type="button"
+            aria-label={`${labelPrefix}清除筛选`}
+            onClick={() => {
+              onClear();
+              setOpen(null);
+            }}
+            className="ag-expand-chip shrink-0 rounded-full px-3 py-2.5 text-[13px] font-black leading-none transition active:scale-[0.95]"
+          >
+            清除
+          </button>
+        )}
+      </div>
+      {open === "date" && (
+        <div className="ag-filter-panel mt-2 flex flex-wrap gap-2 rounded-[20px] p-3" role="group" aria-label={`${labelPrefix}选择日期`}>
+          <button
+            type="button"
+            aria-pressed={dateSel === "all"}
+            className={chipClass(dateSel === "all")}
+            onClick={() => {
+              onDate("all");
+              setOpen(null);
+            }}
+          >
+            全部日期
+          </button>
+          {days.map((d) => (
+            <button
+              key={d.key}
+              type="button"
+              aria-pressed={dateSel === d.key}
+              className={`${chipClass(dateSel === d.key)} tabular-nums`}
+              onClick={() => {
+                onDate(d.key);
+                setOpen(null);
+              }}
+            >
+              {d.label}
+            </button>
+          ))}
+        </div>
+      )}
+      {open === "team" && (
+        <div className="ag-filter-panel mt-2 flex flex-wrap gap-2 rounded-[20px] p-3" role="group" aria-label={`${labelPrefix}选择战队`}>
+          <button
+            type="button"
+            aria-pressed={teamSel === "all"}
+            className={chipClass(teamSel === "all")}
+            onClick={() => {
+              onTeam("all");
+              setOpen(null);
+            }}
+          >
+            全部战队
+          </button>
+          {teams.map((name) => (
+            <button
+              key={name}
+              type="button"
+              aria-pressed={teamSel === name}
+              className={chipClass(teamSel === name)}
+              onClick={() => {
+                onTeam(name);
+                setOpen(null);
+              }}
+            >
+              <span
+                className="h-2.5 w-2.5 shrink-0 rounded-full"
+                style={{ background: teamTheme(name).frame }}
+                aria-hidden
+              />
+              {name}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
 /**
  * 每日赛果：KPL 官网接口（matches/open）每场都带 status 与比分
  * （0 未开始 / 1 进行中 / 2 已结束），这里按北京时间的比赛日分组
@@ -328,30 +611,30 @@ function SloganTag({ theme, variant }: { theme: TeamTheme; variant: "hero" | "ro
  * 放在相关比赛下面，直接展开不用收起。
  */
 function DailyResults({ matches, now, updatedAt }: { matches: LeagueMatch[]; now: number; updatedAt: string | null }) {
-  const dayKey = (iso: string) =>
-    new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Shanghai" }).format(new Date(iso));
-  const days: Array<{ key: string; label: string; items: LeagueMatch[] }> = [];
-  for (const m of matches) {
-    const key = dayKey(m.startsAt);
-    const last = days[days.length - 1];
-    if (last && last.key === key) last.items.push(m);
-    else {
-      const parts = dateParts(m.startsAt);
-      days.push({ key, label: `${parts.month}${parts.day}日 ${parts.weekday}`, items: [m] });
-    }
-  }
-  const todayKey = dayKey(new Date(now).toISOString());
+  const days = groupMatchDays(matches);
+  const todayKey = matchDayKey(new Date(now).toISOString());
   const todayIndex = days.findIndex((d) => d.key === todayKey);
   const lastPastIndex = days.reduce((acc, d, i) => (d.key < todayKey ? i : acc), -1);
   const defaultIndex = todayIndex >= 0 ? todayIndex : lastPastIndex >= 0 ? lastPastIndex : 0;
-  const [selectedKey, setSelectedKey] = useState<string | null>(null);
-  const selectedIndex = selectedKey ? days.findIndex((d) => d.key === selectedKey) : -1;
-  const index = selectedIndex >= 0 ? selectedIndex : defaultIndex;
-  const day = days[index];
-  if (!day) return null;
-  const live = day.items.filter((m) => m.status === 1).length;
+  // 筛选：日期默认落在默认比赛日（null），可切全部日期/任意几月几号；
+  // 战队默认全部。选了战队而当前日期没它的比赛时，自动切全部日期。
+  const [dateSel, setDateSel] = useState<string | null>(null);
+  const [teamSel, setTeamSel] = useState("all");
+  const effectiveDate = dateSel ?? days[defaultIndex]?.key ?? "all";
+  if (days.length === 0) return null;
+  const filtered = filterMatches(matches, effectiveDate, teamSel);
+  const groups = groupMatchDays(filtered);
+  const index = days.findIndex((d) => d.key === effectiveDate);
+  const day = index >= 0 ? days[index] : undefined;
+  const live = filtered.filter((m) => m.status === 1).length;
   const relation =
-    day.key === todayKey ? "今天" : day.key < todayKey ? "往日赛果" : null;
+    day && day.key === todayKey ? "今天" : day && day.key < todayKey ? "往日赛果" : null;
+  const headerLabel =
+    effectiveDate === "all"
+      ? teamSel === "all"
+        ? "全部日期"
+        : teamSel
+      : `${day?.label ?? ""}${teamSel === "all" ? "" : ` · ${teamSel}`}`;
   const updatedLabel = updatedAt
     ? new Intl.DateTimeFormat("zh-CN", {
         timeZone: "Asia/Shanghai",
@@ -361,34 +644,60 @@ function DailyResults({ matches, now, updatedAt }: { matches: LeagueMatch[]; now
         hour12: false,
       }).format(new Date(updatedAt))
     : null;
+  const onTeam = (team: string) => {
+    setTeamSel(team);
+    if (
+      team !== "all" &&
+      effectiveDate !== "all" &&
+      filterMatches(matches, effectiveDate, team).length === 0
+    ) {
+      setDateSel("all");
+    }
+  };
   // 昨天/明天不写字，只用左右箭头：椭圆标签形状不变，颜色与
   // 展开/收起、计数标签统一（浅粉底深红字），尺寸收小一档，
-  // 跟计数标签同高。无障碍标签保留。
+  // 跟计数标签同高。无障碍标签保留。全部日期时左箭头落最后一天、
+  // 右箭头落第一天。
   const navButton =
     "ag-expand-chip flex h-8 w-14 shrink-0 items-center justify-center rounded-full transition enabled:active:scale-[0.94] disabled:opacity-45";
   return (
-    <section aria-label="每日赛果" className="ag-rise" style={{ animationDelay: "200ms" }}>
+    <section id="ag-daily" aria-label="每日赛果" className="ag-rise scroll-mt-[76px]" style={{ animationDelay: "200ms" }}>
       <SectionTitle title="每日赛果" updatedLabel={updatedLabel} />
+      <MatchFilterBar
+        labelPrefix="每日赛果"
+        days={days}
+        dateSel={effectiveDate}
+        onDate={setDateSel}
+        teams={teamNamesOf(matches)}
+        teamSel={teamSel}
+        onTeam={onTeam}
+        showClear={teamSel !== "all" || dateSel !== null}
+        onClear={() => {
+          setDateSel(null);
+          setTeamSel("all");
+        }}
+      />
       <div className="mb-3 mt-2.5 flex items-center justify-between gap-2 px-1">
         <button
           type="button"
           className={navButton}
-          disabled={index <= 0}
+          disabled={index === 0}
           aria-label="看昨天的赛果"
-          onClick={() => setSelectedKey(days[index - 1]?.key ?? null)}
+          onClick={() => setDateSel(days[index === -1 ? days.length - 1 : index - 1]?.key ?? null)}
         >
           <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
             <path d="m15 6-6 6 6 6" />
           </svg>
         </button>
         <p className="flex min-w-0 flex-1 flex-wrap items-center justify-center gap-x-2.5 gap-y-1.5 text-center">
-          <span className="whitespace-nowrap text-[15px] font-black leading-none tracking-wide tabular-nums sm:text-base">{day.label}</span>
+          <span className="whitespace-nowrap text-[15px] font-black leading-none tracking-wide tabular-nums sm:text-base">{headerLabel}</span>
+          <span className="text-xs font-bold text-[var(--dim)]">{filtered.length} 场</span>
           {(live > 0 || relation) && (
             <span
               className={`inline-flex items-center rounded-full px-2.5 py-1 text-[11px] font-black leading-none ${
                 live > 0
                   ? "ag-red-chip"
-                  : day.key === todayKey
+                  : day?.key === todayKey
                     ? "ag-gold-chip"
                     : "ag-soft-chip"
               }`}
@@ -400,25 +709,48 @@ function DailyResults({ matches, now, updatedAt }: { matches: LeagueMatch[]; now
         <button
           type="button"
           className={navButton}
-          disabled={index >= days.length - 1}
+          disabled={index === days.length - 1}
           aria-label="看明天的赛果"
-          onClick={() => setSelectedKey(days[index + 1]?.key ?? null)}
+          onClick={() => setDateSel(days[index === -1 ? 0 : index + 1]?.key ?? null)}
         >
           <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
             <path d="m9 6 6 6-6 6" />
           </svg>
         </button>
       </div>
-      {/* 每场一张独立卡片：圆角描边 + 行距分开，不再连成一片。 */}
-      <ul className="space-y-2.5 sm:space-y-3">
-        {day.items.map((m) => (
-          <LeagueRow key={m.matchId} match={m} />
-        ))}
-      </ul>
+      {filtered.length === 0 ? (
+        <p className="ag-filter-panel rounded-[20px] px-5 py-8 text-center text-sm font-bold text-[var(--dim)]">
+          这个筛选下没有比赛，换个日期或战队看看。
+        </p>
+      ) : (
+        <div className="space-y-3">
+          {groups.map((group) => (
+            <div key={group.key}>
+              {groups.length > 1 && (
+                <h3 className="flex items-center gap-2 px-1 pb-1.5 text-sm font-black">
+                  {group.label}
+                  <span className="text-xs font-bold text-[var(--dim)]">{group.items.length} 场</span>
+                  {group.key === todayKey && (
+                    <span className="ag-gold-chip rounded-full px-2 py-px text-[11px] font-black">今天</span>
+                  )}
+                  {group.items.some((m) => m.status === 1) && (
+                    <span className="ag-red-chip rounded-full px-2 py-px text-[11px] font-black">直播中</span>
+                  )}
+                </h3>
+              )}
+              {/* 每场一张独立卡片：圆角描边 + 行距分开，不再连成一片。 */}
+              <ul className="space-y-2.5 sm:space-y-3">
+                {group.items.map((m) => (
+                  <LeagueRow key={m.matchId} match={m} />
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      )}
     </section>
   );
 }
-
 /**
  * 全部赛程：当前联赛所有队伍还没打完的赛程，直连 KPL 官网接口
  * （服务端镜像，直播中每 30 秒自动刷新）。打过的比赛不留——
@@ -437,20 +769,24 @@ function LeagueSchedule({
   now: number;
 }) {
   const [expanded, setExpanded] = useState(false);
-  const dayKey = (iso: string) =>
-    new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Shanghai" }).format(new Date(iso));
+  // 筛选：日期/战队默认全部，点按键展开选项选。
+  const [dateSel, setDateSel] = useState("all");
+  const [teamSel, setTeamSel] = useState("all");
   // 打过的比赛不留：已结束（status 2）的不进全部赛程。
   const remaining = matches.filter((m) => m.status !== 2);
-  const days: Array<{ key: string; label: string; items: LeagueMatch[] }> = [];
-  for (const m of remaining) {
-    const key = dayKey(m.startsAt);
-    const last = days[days.length - 1];
-    if (last && last.key === key) last.items.push(m);
-    else {
-      const parts = dateParts(m.startsAt);
-      days.push({ key, label: `${parts.month}${parts.day}日 ${parts.weekday}`, items: [m] });
+  const allDays = groupMatchDays(remaining);
+  const filtered = filterMatches(remaining, dateSel, teamSel);
+  const days = groupMatchDays(filtered);
+  const onTeam = (team: string) => {
+    setTeamSel(team);
+    if (
+      team !== "all" &&
+      dateSel !== "all" &&
+      filterMatches(remaining, dateSel, team).length === 0
+    ) {
+      setDateSel("all");
     }
-  }
+  };
   // 收起时全部赛程都收走，只留「展开」按钮；点开才显示全部比赛日。
   const visibleDays = expanded ? days : [];
   const sectionRef = useRef<HTMLElement>(null);
@@ -473,13 +809,13 @@ function LeagueSchedule({
         hour12: false,
       }).format(new Date(updatedAt))
     : null;
-  const todayKey = dayKey(new Date(now).toISOString());
+  const todayKey = matchDayKey(new Date(now).toISOString());
   return (
-    <section ref={sectionRef} aria-label="赛程安排" className="ag-rise scroll-mt-3" style={{ animationDelay: "140ms" }}>
+    <section ref={sectionRef} id="ag-schedule" aria-label="赛程安排" className="ag-rise scroll-mt-[76px]" style={{ animationDelay: "140ms" }}>
       {expanded && (
         <SectionTitle
           title="赛程安排"
-          count={`${league.name} · 剩 ${days.length} 个比赛日，${remaining.length} 场比赛`}
+          count={`${league.name} · 剩 ${allDays.length} 个比赛日，${remaining.length} 场比赛`}
           updatedLabel={updatedLabel}
         />
       )}
@@ -489,7 +825,7 @@ function LeagueSchedule({
         type="button"
         onClick={toggle}
         aria-expanded={expanded}
-        aria-label={expanded ? "收起赛程安排" : `展开赛程安排，剩 ${days.length} 个比赛日，${remaining.length} 场比赛`}
+        aria-label={expanded ? "收起赛程安排" : `展开赛程安排，剩 ${allDays.length} 个比赛日，${remaining.length} 场比赛`}
         className="ag-entry-btn mb-3 flex w-full items-center justify-between gap-3 rounded-[var(--radius)] px-4 py-3 text-left shadow-[var(--shadow-sm)] transition active:scale-[0.99]"
       >
         <span className="shrink-0 text-sm font-black">赛程安排</span>
@@ -500,6 +836,27 @@ function LeagueSchedule({
           </svg>
         </span>
       </button>
+      {expanded && (
+        <MatchFilterBar
+          labelPrefix="赛程安排"
+          days={allDays}
+          dateSel={dateSel}
+          onDate={setDateSel}
+          teams={teamNamesOf(remaining)}
+          teamSel={teamSel}
+          onTeam={onTeam}
+          showClear={teamSel !== "all" || dateSel !== "all"}
+          onClear={() => {
+            setDateSel("all");
+            setTeamSel("all");
+          }}
+        />
+      )}
+      {expanded && filtered.length === 0 && (
+        <p className="ag-filter-panel rounded-[20px] px-5 py-8 text-center text-sm font-bold text-[var(--dim)]">
+          这个筛选下没有比赛，换个日期或战队看看。
+        </p>
+      )}
       <div className="space-y-3">
         {visibleDays.map((day) => (
           <div key={day.key} className="scroll-mt-3">
@@ -685,7 +1042,7 @@ function StandingsSection({ standings }: { standings: Standings }) {
   };
   const updatedLabel = monthDayTimeLabel(standings.updatedAt);
   return (
-    <section ref={sectionRef} aria-label="积分榜" className="ag-rise scroll-mt-3" style={{ animationDelay: "200ms" }}>
+    <section ref={sectionRef} id="ag-standings" aria-label="积分榜" className="ag-rise scroll-mt-[76px]" style={{ animationDelay: "200ms" }}>
       {expanded && (
         <SectionTitle
           title="积分榜"
@@ -857,11 +1214,13 @@ function StandingsGroup({
 }
 
 function MatchSection({
+  id,
   title,
   count,
   soft,
   children,
 }: {
+  id?: string;
   title: string;
   count: number;
   /** 相关比赛：每场一张液态玻璃卡（同每日赛果/赛程安排），行间留空隙。 */
@@ -869,7 +1228,7 @@ function MatchSection({
   children: ReactNode;
 }) {
   return (
-    <section>
+    <section id={id} className="scroll-mt-[76px]">
       <SectionTitle title={title} count={`${count} 场`} />
       <ul
         className={`${
