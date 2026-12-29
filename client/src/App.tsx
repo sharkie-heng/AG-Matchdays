@@ -1,7 +1,7 @@
 import { Fragment, memo, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { SafeAreaTopScrim } from "@hatch/space-sdk/client";
-import { api } from "./api";
+import { loadMatches } from "./data";
 import { countdownTo, dateParts, daysUntilLabel, monthDayTimeLabel, whenLabel, type LeagueMatch, type Match, type Standings } from "./format";
 import { AG_TEAM, TeamBadge, teamTheme, type TeamTheme } from "./teams";
 import bannerArt from "./assets/ag-banner-2027-spring.webp";
@@ -92,7 +92,7 @@ export function App() {
   // 两天内约25秒、平时约55秒），接口失败保留已有数据。
   const query = useQuery({
     queryKey: ["matches"],
-    queryFn: () => api.listMatches({}),
+    queryFn: loadMatches,
     refetchInterval: (q) => {
       const rows = q.state.data?.leagueMatches ?? [];
       const t = Date.now();

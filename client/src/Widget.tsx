@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { api } from "./api";
+import { loadMatches } from "./data";
 import { countdownTo, whenShort, type Match } from "./format";
 import { Glance, WidgetFrame } from "./widget-kit";
 
@@ -24,7 +24,7 @@ export function Widget() {
   }, []);
   const query = useQuery({
     queryKey: ["matches"],
-    queryFn: () => api.listMatches({}),
+    queryFn: loadMatches,
   });
   const matches = query.data?.matches ?? [];
   const next =

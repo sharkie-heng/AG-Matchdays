@@ -1,0 +1,27 @@
+# 依赖与构建产物
+node_modules/
+.bun-cache/
+dist-static/
+client/dist/
+server/dist/
+
+# Muse 面板版的本地数据与审计截图（不进仓库）
+app.db
+app.db-shm
+app.db-wal
+audits/
+blobs/
+icon.webp
+.space-build/
+
+# 二进制资源以 base64 文本存在 assets-b64/，构建前解码还原；
+# 换图后跑 bun scripts/assets.mjs encode 更新 .b64 再提交。
+client/src/assets/*.webp
+client/src/assets/*.png
+client/src/assets/*.jpg
+client/src/assets/logos/
+client/src/assets/fonts/
+client/src/assets/media-generation-*.json
+
+*.tsbuildinfo
+.DS_Store

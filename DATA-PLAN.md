@@ -381,3 +381,29 @@ at 23:45. This supersedes the match-day standings gate above.
   replaced by plate box-shadow (--badge-glow), .ag-rise fill both ->
   backwards (no permanent transform layer), league-row hover filter
   removed, AG-row sweep mix-blend removed, logos eager-loaded.
+
+## GitHub Pages 上线（2026-12-29）
+
+- 目标：仓库 wh12334/AG-Matchdays，GitHub Pages + 自定义域名
+  ag-matchday.cn。视觉样式未动，只加静态构建与数据层。
+- KPL API 跨域实测（2026-12-29 curl）：GET
+  https://prod.comp.smoba.qq.com/leaguesite/leagues/open 与
+  /matches/open?league_id=20260005 带 Origin:
+  https://ag-matchday.cn 及 https://wh12334.github.io 时，响应均回显
+  Access-Control-Allow-Origin 为该 Origin（Allow-Methods
+  PUT,POST,GET,OPTIONS），浏览器可直连实时拉取，无需中转/定时抓取。
+  前端直连层 client/src/kpl.ts 与服务端同一套积分榜规则；
+  Muse 面板版仍优先服务端，失败自动切直连（client/src/data.ts）。
+- 静态构建 scripts/build-static.mjs（Bun.build + bun-plugin-tailwind，
+  @hatch/space-sdk/client 别名到 client/src/static/space-sdk-client.ts
+  垫片），产物 dist-static/ 相对路径（base 不敏感）+ CNAME
+  （ag-matchday.cn）+ favicon（AG 队标）。CI 依赖清单
+  package.static.json（根 package.json 含本地 file: 依赖装不了），
+  .github/workflows/deploy-pages.yml push main 自动部署。
+- 二进制资源（18 队标、横幅、2 海报、3 子集字体）以 base64 文本
+  存 assets-b64/（快照推送只支持 UTF-8），构建前 scripts/assets.mjs
+  decode 还原；干净目录模拟 CI（装依赖+解码+构建）已验证通过，
+  产物哈希与本地一致。
+- 还差用户：仓库 Settings→Pages Source 选 GitHub Actions；域名
+  DNS 加四条 A 记录（185.199.108–111.153）或 CNAME 到
+  wh12334.github.io；Pages 里填 Custom domain 并开 Enforce HTTPS。
