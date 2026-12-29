@@ -417,7 +417,8 @@ function SiteFooter() {
             aria-hidden
           >
             <rect x="-2" y="-2" width={QR_SIZE + 4} height={QR_SIZE + 4} fill="#ffffff" />
-            <path d={QR_PATH} fill="#1c0d12" />
+            {/* 粉红色码点，参考阿银的红贝雷帽/粉色调；够深保证扫码对比度 */}
+            <path d={QR_PATH} fill="#d61c4e" />
           </svg>
           <img
             src={aYinQrLogo}

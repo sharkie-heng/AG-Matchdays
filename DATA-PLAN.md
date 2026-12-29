@@ -489,3 +489,5 @@ at 23:45. This supersedes the match-day standings gate above.
   去掉 md:order 覆盖，三端统一 AG / 二维码 / 阿银×Sharkie Heng。
 - 按用户要求推送：源码推 main，单文件静态站推 gh-pages，
   ag-matchday.cn 同步更新。
+- 追加：二维码码点改粉红色 #d61c4e（参考阿银红贝雷帽/粉色调，
+  白底对比度约 5.2:1 保证可扫），重新推送 main + gh-pages。
