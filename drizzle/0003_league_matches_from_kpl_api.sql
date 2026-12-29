@@ -1,0 +1,16 @@
+CREATE TABLE league_matches (
+  match_id TEXT PRIMARY KEY,
+  league_id TEXT NOT NULL,
+  league_name TEXT NOT NULL DEFAULT '',
+  camp1_name TEXT NOT NULL,
+  camp1_abbr TEXT NOT NULL DEFAULT '',
+  camp2_name TEXT NOT NULL,
+  camp2_abbr TEXT NOT NULL DEFAULT '',
+  score1 INTEGER NOT NULL DEFAULT 0,
+  score2 INTEGER NOT NULL DEFAULT 0,
+  status INTEGER NOT NULL DEFAULT 0,
+  bo INTEGER NOT NULL DEFAULT 5,
+  starts_at INTEGER NOT NULL,
+  stage TEXT NOT NULL DEFAULT '',
+  address TEXT NOT NULL DEFAULT ''
+);

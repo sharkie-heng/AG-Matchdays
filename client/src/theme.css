@@ -1,0 +1,1475 @@
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+/* Esports display face for the banner title only （比赛日程 subset, ~4KB).
+   ZCOOL QingKe HuangYou via Google Fonts, OFL-licensed; bytes owned locally. */
+@font-face {
+  font-family: "ZCOOL QingKe HuangYou";
+  src: url("./assets/fonts/zcool-qingke-title.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* 口号签名体：左右两种笔意——AG 用刘建毛草（行草绕笔，笔画
+   绕来绕去连成一片，最像签名一气呵成），对手用之芒行书
+   （粗笔连笔飘逸）。都是 Google Fonts OFL 开源字体，只子集了
+   现有六支第一组战队口号 +「KPL 战队」的字形，字节本地拥有；
+   口号文案若变需重新子集，缺字会回退系统字体。 */
+@font-face {
+  font-family: "Liu Jian Mao Cao";
+  src: url("./assets/fonts/liu-jian-mao-cao-slogan.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Zhi Mang Xing";
+  src: url("./assets/fonts/zhi-mang-xing-slogan.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+.ag-slogan-sign-ag {
+  font-family: "Liu Jian Mao Cao", "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  font-weight: 400;
+  /* 字距收紧一点，连笔的牵丝感更像一笔签完。 */
+  letter-spacing: -0.03em;
+}
+/* 刘建毛草的全角逗号占一整格、笔画只落在格子左侧，逗号后
+   留一大片空档。字号不动，只把逗号两侧往里收（右侧收得
+   更多），让「心怀荣耀，勇往直前」中间不再空一截。 */
+.ag-slogan-comma {
+  margin-left: -0.16em;
+  margin-right: -0.4em;
+}
+.ag-slogan-sign-opp {
+  font-family: "Zhi Mang Xing", "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 36px;
+  --text-4xl: 36px;
+  --text-4xl--line-height: 40px;
+  --text-5xl: 48px;
+  --text-5xl--line-height: 52px;
+}
+
+:root {
+  color-scheme: light dark;
+  /* Warm arena tint throughout — no pure white anywhere; the page ground
+     is a blush stone that picks up the banner's black/red/gold. */
+  --bg: #f3e7df;
+  --bg-bottom: #e7d9d0;
+  /* Opaque warm-cream surfaces sitting solidly on the blush page ground. */
+  --surface: #fff8f2;
+  --text: #201418;
+  --dim: #71615a;
+  --border: #e8d5cd;
+  --accent: #e60023;
+  --accent-soft: rgba(255, 120, 140, 0.16);
+  --on-accent: #ffffff;
+  --gold: #a87408;
+  --gold-soft: #fdf3d7;
+  /* 标签/小牌的奶油底：带色调的蜜桃、粉、杏，不是纯白——
+     小牌再往里晕队色，融进背景里。 */
+  --cream-1: #fdf0e2;
+  --cream-2: #fbe9e7;
+  --cream-3: #fdf3df;
+  --chip-hi: rgba(255, 246, 232, 0.8);
+  --radius: 20px;
+  --shadow-sm: 0 1px 2px rgba(120, 40, 55, 0.05), 0 12px 32px -14px rgba(165, 35, 60, 0.22);
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1a0e13;
+    --bg-bottom: #0c0709;
+    --surface: #2a1821;
+    --text: #f7ecec;
+    --dim: #b3a0a4;
+    --border: rgba(255, 150, 165, 0.16);
+    --accent: #ff2b47;
+    --accent-soft: rgba(255, 90, 115, 0.16);
+    --on-accent: #ffffff;
+    --gold: #f5c518;
+    --gold-soft: rgba(245, 197, 24, 0.13);
+    --cream-1: #3d2430;
+    --cream-2: #472631;
+    --cream-3: #3a2a24;
+    --chip-hi: rgba(255, 220, 225, 0.14);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 28px -14px rgba(0, 0, 0, 0.65);
+  }
+}
+
+@layer base {
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2rem;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+      "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* 整个界面禁止选中复制 / 长按粘贴菜单，防误触；点击、展开、滚动不受影响。 */
+  html, body, body *:not(input):not(textarea):not([contenteditable="true"]) {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+  img {
+    -webkit-user-drag: none;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+/* ---- AG scoreboard dressing ---- */
+
+/* Page ground coordinated with the arena-black/red/gold banner: a warm
+   tinted gradient (blush stone in light, plum-black in dark) instead of
+   flat gray, so the banner melts into the page rather than sitting on it. */
+.ag-page {
+  background:
+    radial-gradient(880px 460px at 6% -120px, rgba(255, 105, 130, 0.20), transparent 72%),
+    radial-gradient(760px 420px at 98% -90px, rgba(245, 197, 24, 0.13), transparent 72%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg-bottom) 100%);
+  background-attachment: fixed;
+}
+.ag-page-glow {
+  pointer-events: none;
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 420px;
+  background:
+    radial-gradient(700px 360px at 10% -90px, rgba(255, 105, 130, 0.20), transparent 72%),
+    radial-gradient(600px 320px at 94% -100px, rgba(245, 197, 24, 0.12), transparent 72%);
+}
+
+/* Next-match hero: arena-black panel with diagonal speed lines and a red
+   corner glow. Always dark, in both color schemes. */
+.ag-hero {
+  background:
+    radial-gradient(420px 220px at 100% 0%, rgba(230, 0, 35, 0.32), transparent 65%),
+    radial-gradient(360px 200px at 0% 110%, rgba(245, 197, 24, 0.1), transparent 65%),
+    repeating-linear-gradient(
+      -55deg,
+      rgba(255, 255, 255, 0.022) 0 2px,
+      transparent 2px 14px
+    ),
+    linear-gradient(150deg, #1b1e25 0%, #101216 52%, #170a0e 100%);
+  box-shadow:
+    0 24px 52px -20px rgba(120, 15, 40, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+.ag-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: linear-gradient(90deg, #e60023, #ff2b47 45%, #f5c518);
+}
+
+.ag-watermark {
+  position: absolute;
+  right: -14px;
+  bottom: -52px;
+  font-size: 190px;
+  font-weight: 900;
+  font-style: italic;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.07);
+  user-select: none;
+}
+
+.ag-vs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 43, 71, 0.55);
+  background: rgba(10, 10, 14, 0.45);
+  color: #ff2b47;
+  font-size: 19px;
+  font-weight: 900;
+  font-style: italic;
+  box-shadow: 0 6px 18px rgba(230, 0, 35, 0.18);
+}
+
+/* 下一场倒计时：简洁高级的一整块玻璃牌。不堆光晕斜纹——深色
+   半透明磨砂玻璃、细暖金描边、顶部一条极细红金发丝线；数字
+   暖白大字、冒号淡金分隔，天/时/分/秒小字压暗；「距离开始」
+   在牌内顶部小字居中，压在玻璃上不会被海报光晕挡住。 */
+.ag-count-plate {
+  position: relative;
+  border-radius: 20px;
+  background: linear-gradient(180deg, rgba(30, 12, 18, 0.58), rgba(16, 7, 11, 0.66));
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  backdrop-filter: blur(16px) saturate(1.2);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 222, 182, 0.22),
+    inset 0 1px 0 rgba(255, 246, 232, 0.28),
+    0 16px 36px -18px rgba(0, 0, 0, 0.7);
+}
+.ag-count-plate::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 22%;
+  right: 22%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 92, 115, 0.75), rgba(245, 197, 24, 0.75), transparent);
+  pointer-events: none;
+}
+.ag-count-label {
+  text-align: center;
+  color: rgba(255, 233, 201, 0.72);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.42em;
+  text-indent: 0.42em;
+}
+.ag-count-unit {
+  min-width: clamp(40px, 11.5vw, 56px);
+  text-align: center;
+}
+.ag-count-num {
+  display: block;
+  color: #fff7ea;
+  font-size: clamp(27px, 7.5vw, 38px);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.08;
+  letter-spacing: 0.01em;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.4);
+}
+.ag-count-colon {
+  flex: none;
+  padding-top: 0.12em;
+  color: rgba(232, 179, 75, 0.85);
+  font-size: clamp(19px, 5.5vw, 29px);
+  font-weight: 700;
+  line-height: 1.08;
+}
+.ag-count-unit-label {
+  display: block;
+  margin-top: 2px;
+  color: rgba(255, 233, 201, 0.55);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-indent: 0.3em;
+}
+
+.ag-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #fff3ec;
+  animation: ag-pulse 1.6s ease-in-out infinite;
+}
+@keyframes ag-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.8); }
+}
+
+/* 口号与主场/客场之间的分割线：不要太明显，也要有过渡感——
+   不是一条硬线，是一带辅色光，横向（手机上下叠）时上下淡出、
+   两头再淡出；竖向（iPad 并排）时左右淡出、上下两头淡出，
+   整带融在队色渐变里。--divider 由 TeamSide 注入该队辅色。 */
+.ag-venue-divider {
+  flex: none;
+  height: 8px;
+  margin: -2px 14%;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    color-mix(in srgb, var(--divider) 40%, transparent) 50%,
+    transparent
+  );
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 24%, #000 76%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 24%, #000 76%, transparent);
+  filter: blur(0.4px);
+}
+@media (min-width: 640px) {
+  .ag-venue-divider {
+    width: 13px;
+    height: auto;
+    margin: 5px -4px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in srgb, var(--divider) 42%, transparent) 50%,
+      transparent
+    );
+    -webkit-mask-image: linear-gradient(180deg, transparent, #000 20%, #000 80%, transparent);
+    mask-image: linear-gradient(180deg, transparent, #000 20%, #000 80%, transparent);
+  }
+}
+
+.ag-row {
+  transition: filter 0.15s ease;
+}
+@media (hover: hover) {
+  .ag-row:hover {
+    filter: brightness(1.03) saturate(1.15);
+  }
+}
+
+.ag-spinner {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 3.5px solid var(--border);
+  border-top-color: var(--accent);
+  animation: ag-spin 0.8s linear infinite;
+}
+@keyframes ag-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* backwards 只在延迟期套用起始帧；不用 both——both 会把
+   translateY(0) 永久留在整段上，整段变成一个合成层，滚动时
+   里面的战队图标跟着重栅格化、看着抖。 */
+.ag-rise {
+  animation: ag-rise 0.55s cubic-bezier(0.22, 0.9, 0.3, 1) backwards;
+}
+@keyframes ag-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Header banner: arena black with AG-red speed lines; panda art sits right. */
+.ag-banner {
+  background:
+    radial-gradient(420px 220px at 0% 0%, rgba(230, 0, 35, 0.38), transparent 65%),
+    radial-gradient(300px 180px at 55% 115%, rgba(245, 197, 24, 0.12), transparent 65%),
+    repeating-linear-gradient(-55deg, rgba(255, 255, 255, 0.025) 0 2px, transparent 2px 14px),
+    linear-gradient(140deg, #1d1014 0%, #101216 55%, #0c0d10 100%);
+  box-shadow:
+    0 24px 48px -20px rgba(10, 8, 10, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+.ag-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: linear-gradient(90deg, #e60023, #ff2b47 45%, #f5c518);
+  z-index: 1;
+}
+
+/* Banner headline: ZCOOL QingKe HuangYou esports display face, slight
+   speed skew and a red offset shadow, arena-poster feel. */
+.ag-banner-title {
+  font-family: "ZCOOL QingKe HuangYou", "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  /* Offset the trailing letter-spacing so the centered title sits true. */
+  padding-left: 0.08em;
+  transform: skewX(-4deg);
+  transform-origin: center;
+  text-shadow:
+    0 3px 0 rgba(230, 0, 35, 0.28),
+    0 12px 28px rgba(0, 0, 0, 0.5);
+}
+
+/* Mascots blended into the banner: a blurred, saturated glow copy behind
+   each figure, feathered mask edges, and one shared light wash over both,
+   so they read as part of the backdrop art instead of cut-out stickers. */
+.ag-mascot {
+  pointer-events: none;
+}
+/* The mascots face each other across the title (panda flipped to look
+   right, 银妹 leaning left) and barely move: a slow 3px float with a
+   breath of lean toward the center, nothing more. */
+.ag-mascot-panda {
+  transform-origin: 50% 100%;
+  animation: ag-float-right 6s ease-in-out infinite;
+}
+.ag-mascot-yinmei {
+  transform-origin: 50% 100%;
+  animation: ag-float-left 6.8s ease-in-out infinite;
+}
+@keyframes ag-float-right {
+  0%, 100% { transform: rotate(1.2deg) translate(0, 0); }
+  50% { transform: rotate(2deg) translate(3px, -3px); }
+}
+@keyframes ag-float-left {
+  0%, 100% { transform: rotate(-1.2deg) translate(0, 0); }
+  50% { transform: rotate(-2deg) translate(-3px, -3px); }
+}
+.ag-mascot-img,
+.ag-mascot-glow {
+  height: 100%;
+  width: auto;
+  object-fit: contain;
+}
+.ag-mascot-glow {
+  position: absolute;
+  inset: 0;
+  filter: blur(18px) saturate(1.5);
+  opacity: 0.55;
+}
+.ag-mascot-panda .ag-mascot-glow {
+  mix-blend-mode: screen;
+}
+.ag-mascot-img {
+  position: relative;
+}
+/* The panda art sits on black: screen blend melts that backdrop into the
+   banner, leaving fur, jacket and sparks lit by the same dark ground. */
+.ag-panda-img {
+  mix-blend-mode: screen;
+  filter: saturate(1.12) contrast(1.05);
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0, #000 12%, #000 58%, transparent 99%),
+    linear-gradient(to bottom, transparent 0, #000 14%, #000 74%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0, #000 12%, #000 58%, transparent 99%),
+    linear-gradient(to bottom, transparent 0, #000 14%, #000 74%, transparent 100%);
+  mask-composite: intersect;
+}
+/* 银妹 is a transparent cut-out: feather her inner and lower edges into the
+   dark ground and warm her grading toward the banner's red/gold light. */
+.ag-yinmei-img {
+  filter: saturate(1.1) contrast(1.04) brightness(0.97)
+    drop-shadow(0 0 18px rgba(245, 197, 24, 0.28));
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0, #000 24%, #000 94%, transparent 100%),
+    linear-gradient(to bottom, transparent 0, #000 9%, #000 78%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0, #000 24%, #000 94%, transparent 100%),
+    linear-gradient(to bottom, transparent 0, #000 9%, #000 78%, transparent 100%);
+  mask-composite: intersect;
+}
+/* One wash over mascots and ground alike: red/gold arena light from the
+   corners, the banner's diagonal speed lines continuing across the
+   figures, and a soft vignette sinking their outer edges into the dark. */
+.ag-banner-lightwash {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(460px 240px at 14% 0%, rgba(230, 0, 35, 0.16), transparent 65%),
+    radial-gradient(420px 230px at 88% 0%, rgba(245, 197, 24, 0.1), transparent 65%),
+    repeating-linear-gradient(-55deg, rgba(255, 255, 255, 0.035) 0 2px, transparent 2px 14px),
+    radial-gradient(120% 150% at 50% 42%, transparent 50%, rgba(5, 6, 8, 0.5) 100%);
+}
+
+/* Banner set dressing: brush rings, light beams, sparkles, petals. */
+.ag-brush-ring {
+  position: absolute;
+  border-radius: 999px;
+  border: 11px solid;
+  opacity: 0.75;
+  filter: blur(0.6px);
+  -webkit-mask-image: conic-gradient(from 210deg, #000 0 68%, transparent 92%);
+  mask-image: conic-gradient(from 210deg, #000 0 68%, transparent 92%);
+}
+.ag-beam {
+  position: absolute;
+  height: 34px;
+  border-radius: 999px;
+  filter: blur(14px);
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+.ag-sparkle {
+  position: absolute;
+  background: #ffd75e;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  filter: drop-shadow(0 0 6px rgba(245, 197, 24, 0.8));
+  animation: ag-twinkle 2.8s ease-in-out infinite;
+}
+@keyframes ag-twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.7) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.15) rotate(20deg); }
+}
+.ag-petal {
+  position: absolute;
+  width: 13px;
+  height: 8px;
+  border-radius: 90% 4px 90% 4px;
+  background: linear-gradient(120deg, #ffd75e, #f0a500);
+  opacity: 0.55;
+  filter: blur(0.4px) drop-shadow(0 3px 6px rgba(0, 0, 0, 0.4));
+  animation: ag-drift 5s ease-in-out infinite;
+}
+@keyframes ag-drift {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 7px; }
+}
+
+.ag-banner .ag-watermark {
+  right: auto;
+  left: 42%;
+  bottom: -26px;
+  font-size: 118px;
+  -webkit-text-stroke-color: rgba(255, 255, 255, 0.17);
+}
+
+/* Scrolling arena ticker along the banner foot. */
+.ag-ticker {
+  overflow: hidden;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: #0c0d10;
+  padding: 6px 0;
+}
+.ag-ticker-track {
+  display: flex;
+  width: max-content;
+  /* One half is four chunks wide (so it covers the fullscreen banner);
+     104s keeps the same scroll speed as the old single-chunk 26s loop. */
+  animation: ag-ticker 104s linear infinite;
+  will-change: transform;
+}
+.ag-ticker-half {
+  display: flex;
+  flex: none;
+}
+.ag-ticker-chunk {
+  white-space: nowrap;
+  padding-right: 0.5em;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  color: rgba(242, 243, 245, 0.85);
+}
+@keyframes ag-ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* Next-match card: AG vs TES.A uses the self-created mascot confrontation
+   poster (from the clubs' official mascots) as backdrop; other opponents
+   use diagonal team-color washes across a gold slash. */
+.ag-poster {
+  background: #12060b;
+}
+.ag-poster-panel {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.ag-poster-panel-home {
+  clip-path: polygon(0 0, 59% 0, 41% 100%, 0 100%);
+  opacity: 0.62;
+}
+.ag-poster-panel-away {
+  clip-path: polygon(41% 0, 100% 0, 100% 100%, 59% 100%);
+  opacity: 0.58;
+}
+/* Darken the middle and foot so names, date and countdown stay readable
+   over the beams; vignette sinks the corners into the arena dark. */
+.ag-poster-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(560px 300px at 50% 58%, rgba(8, 3, 6, 0.52), transparent 72%),
+    linear-gradient(180deg, rgba(8, 3, 6, 0.34), transparent 30%, transparent 62%, rgba(8, 3, 6, 0.55)),
+    radial-gradient(130% 160% at 50% 40%, transparent 55%, rgba(5, 2, 4, 0.55) 100%);
+}
+/* City names running down the poster edges, official-poster style. */
+.ag-city-vertical {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  writing-mode: vertical-rl;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.55em;
+  color: rgba(255, 240, 235, 0.5);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+  user-select: none;
+  pointer-events: none;
+}
+/* Big poster VS where the spotlights cross: gold-to-red italic display
+   lettering with a hard offset shadow, no badge circle. */
+.ag-vs-big {
+  font-size: clamp(38px, 6vw, 58px);
+  font-weight: 900;
+  font-style: italic;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  background: linear-gradient(180deg, #ffe9a8 0%, #f5c518 42%, #ff2b47 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 3px 0 rgba(120, 0, 18, 0.85)) drop-shadow(0 10px 22px rgba(230, 0, 35, 0.45));
+  user-select: none;
+  animation: ag-vs-pulse 2s ease-in-out infinite;
+}
+@keyframes ag-vs-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.13) rotate(-1.5deg); }
+}
+
+/* Next-match poster motion: a slow push-in drift on the poster art
+   (the blurred fill stays put, so the two layers parallax a touch),
+   a gold light band sweeping across every few seconds, and the two
+   badges bobbing gently toward the VS. 一点动感，不抢字。 */
+.ag-poster-drift {
+  animation: ag-poster-drift 9s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes ag-poster-drift {
+  from { transform: scale(1.03) translateY(0.6%); }
+  to { transform: scale(1.11) translateY(-1.8%); }
+}
+.ag-poster-sweep {
+  position: absolute;
+  inset: -20% -10%;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    transparent 42%,
+    rgba(255, 233, 168, 0.24) 50%,
+    rgba(255, 255, 255, 0.34) 53%,
+    transparent 62%
+  );
+  mix-blend-mode: screen;
+  opacity: 0;
+  animation: ag-poster-sweep 4.5s ease-in-out infinite;
+}
+@keyframes ag-poster-sweep {
+  0%, 35% { transform: translateX(-70%); opacity: 0; }
+  50% { opacity: 1; }
+  80%, 100% { transform: translateX(70%); opacity: 0; }
+}
+.ag-badge-bob-home {
+  animation: ag-bob-home 3.4s ease-in-out infinite;
+}
+.ag-badge-bob-away {
+  animation: ag-bob-away 3.9s ease-in-out 0.5s infinite;
+}
+@keyframes ag-bob-home {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(2.2deg); }
+}
+@keyframes ag-bob-away {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(-2.2deg); }
+}
+.ag-clash-line {
+  animation: ag-clash-glow 3s ease-in-out infinite;
+}
+@keyframes ag-clash-glow {
+  0%, 100% { opacity: 0.75; }
+  50% { opacity: 1; }
+}
+
+/* Next-match clash: giant outlined abbreviations + diagonal divider. */
+.ag-clash-abbr {
+  position: absolute;
+  top: 44px;
+  font-size: clamp(72px, 11vw, 118px);
+  font-weight: 900;
+  font-style: italic;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.16);
+  user-select: none;
+  pointer-events: none;
+}
+.ag-clash-line {
+  position: absolute;
+  top: -12%;
+  bottom: -12%;
+  left: 50%;
+  width: 2.5px;
+  transform: rotate(8deg);
+  background: linear-gradient(180deg, transparent, rgba(255, 233, 168, 0.9) 32%, rgba(245, 197, 24, 0.75) 55%, transparent);
+  box-shadow: 0 0 18px rgba(245, 197, 24, 0.55);
+  pointer-events: none;
+}
+
+.ag-badge {
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.35));
+}
+
+/* Responsive team-badge sizing: --badge-base on phone, --badge-sm from
+   the sm breakpoint up (iPad/desktop), set inline by TeamBadge. */
+.ag-badge-size {
+  --badge-size: var(--badge-base);
+  width: var(--badge-size);
+  height: var(--badge-size);
+}
+.ag-logo-plate.ag-badge-size {
+  padding: max(3px, calc(var(--badge-size) * 0.04));
+}
+.ag-badge-shield.ag-badge-size {
+  height: calc(var(--badge-size) * 1.12);
+}
+@media (min-width: 640px) {
+  .ag-badge-size {
+    --badge-size: var(--badge-sm, var(--badge-base));
+  }
+}
+@media (min-width: 1024px) {
+  .ag-badge-size {
+    --badge-size: var(--badge-lg, var(--badge-sm, var(--badge-base)));
+  }
+}
+@media (min-width: 1280px) {
+  .ag-badge-size {
+    --badge-size: var(--badge-xl, var(--badge-lg, var(--badge-sm, var(--badge-base))));
+  }
+}
+
+/* Official KPL官网 logo plate: warm-cream tinted tile, rim （相框） in the
+   logo's own team color (theme.frame in teams.tsx). */
+.ag-logo-plate {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 22%;
+  border: 2px solid;
+  /* --badge-glow 由行里按队色传入（每日赛果/赛程安排），
+     代替原来的 drop-shadow 滤镜光晕，图标不建离屏层。 */
+  box-shadow:
+    0 7px 14px var(--badge-glow, rgba(0, 0, 0, 0.32)),
+    0 10px 24px rgba(0, 0, 0, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  overflow: hidden;
+}
+
+.ag-atlas-card {
+  transition: transform 0.18s ease;
+}
+@media (hover: hover) {
+  .ag-atlas-card:hover {
+    transform: translateY(-3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ag-rise,
+  .ag-live-dot,
+  .ag-ticker-track,
+  .ag-sparkle,
+  .ag-petal,
+  .ag-mascot-panda,
+  .ag-mascot-yinmei,
+  .ag-poster-drift,
+  .ag-poster-sweep,
+  .ag-vs-big,
+  .ag-badge-bob-home,
+  .ag-badge-bob-away,
+  .ag-clash-line {
+    animation: none;
+  }
+  .ag-row,
+  .ag-atlas-card {
+    transition: none;
+  }
+}
+
+/* 全部赛程 / 相关比赛：奶白色带一点淡红，柔和半透明——像一层磨砂奶
+   玻璃浮在页面底色上，红只淡淡透出来，不再整片泛红。 */
+.ag-schedule-list {
+  background:
+    radial-gradient(520px 240px at 100% 0%, rgba(255, 183, 197, 0.18), transparent 68%),
+    radial-gradient(560px 280px at 0% 100%, rgba(255, 205, 175, 0.15), transparent 68%),
+    linear-gradient(180deg, rgba(255, 244, 234, 0.90) 0%, rgba(255, 238, 238, 0.78) 100%);
+  -webkit-backdrop-filter: blur(16px) saturate(1.3);
+  backdrop-filter: blur(16px) saturate(1.3);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 214, 200, 0.75),
+    inset 0 1px 0 rgba(255, 246, 232, 0.9),
+    0 18px 42px -22px rgba(196, 96, 116, 0.38);
+}
+/* 赛程安排 / 积分榜内层展开条：不再是近纯白的长条——蜜桃到粉再到
+   杏的晕染渐变，两头透一点红与金的色光，边缘一圈暖色描边，
+   跟页面底色和列表的奶玻璃是同一家人。 */
+.ag-entry-btn {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0) 46%),
+    linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.18) 48%, transparent 64%),
+    repeating-linear-gradient(-55deg, rgba(170, 100, 90, 0.022) 0 1px, transparent 1px 8px),
+    radial-gradient(420px 180px at 0% 0%, rgba(255, 170, 180, 0.20), transparent 66%),
+    radial-gradient(420px 180px at 100% 100%, rgba(245, 197, 24, 0.15), transparent 66%),
+    linear-gradient(100deg, #fdeadd 0%, #fbe3e0 38%, #fbe9dc 68%, #fdf0da 100%);
+  -webkit-backdrop-filter: blur(16px) saturate(1.3);
+  backdrop-filter: blur(16px) saturate(1.3);
+  box-shadow:
+    inset 0 0 0 1px rgba(214, 140, 140, 0.26),
+    inset 0 1px 0 rgba(255, 250, 240, 0.95),
+    inset 0 -1px 0 rgba(190, 110, 110, 0.16),
+    inset 0 -12px 18px -13px rgba(165, 70, 80, 0.5),
+    0 16px 36px -20px rgba(196, 96, 116, 0.45);
+}
+@media (prefers-color-scheme: dark) {
+  .ag-schedule-list {
+    background:
+      radial-gradient(520px 240px at 100% 0%, rgba(255, 150, 170, 0.14), transparent 68%),
+      radial-gradient(560px 280px at 0% 100%, rgba(255, 190, 170, 0.08), transparent 68%),
+      linear-gradient(180deg, rgba(255, 240, 238, 0.13) 0%, rgba(255, 232, 232, 0.07) 100%);
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 205, 214, 0.20),
+      inset 0 1px 0 rgba(255, 255, 255, 0.10),
+      0 18px 42px -22px rgba(0, 0, 0, 0.65);
+  }
+  .ag-entry-btn {
+    background:
+      radial-gradient(420px 180px at 0% 0%, rgba(255, 110, 135, 0.22), transparent 66%),
+      radial-gradient(420px 180px at 100% 100%, rgba(245, 197, 24, 0.14), transparent 66%),
+      linear-gradient(100deg, #452733 0%, #4c2733 52%, #453025 100%);
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 205, 214, 0.20),
+      inset 0 1px 0 rgba(255, 255, 255, 0.10),
+      0 14px 34px -20px rgba(0, 0, 0, 0.6);
+  }
+}
+
+/* 小标签 / 小牌通用底：不要纯白。奶油三色（蜜桃→粉→杏）打底，
+   --chip-a / --chip-b 两头各晕一团队色光，顶高光、底暗边、暖色
+   描边，整块像融在背景里的磨砂糖片。没传队色时默认 AG 红金。 */
+.ag-tinted-chip {
+  background:
+    radial-gradient(130% 170% at 0% 0%, color-mix(in srgb, var(--chip-a, #e60023) 16%, transparent), transparent 60%),
+    radial-gradient(130% 170% at 100% 100%, color-mix(in srgb, var(--chip-b, #f5c518) 14%, transparent), transparent 62%),
+    linear-gradient(
+      112deg,
+      color-mix(in srgb, var(--chip-a, #e60023) 8%, var(--cream-1)) 0%,
+      color-mix(in srgb, var(--chip-b, #f5c518) 7%, var(--cream-2)) 58%,
+      color-mix(in srgb, var(--chip-a, #e60023) 5%, var(--cream-3)) 100%
+    );
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--chip-a, #e60023) 18%, transparent),
+    inset 0 1px 0 var(--chip-hi),
+    inset 0 -7px 11px -8px rgba(140, 60, 55, 0.5),
+    0 5px 12px -8px rgba(140, 60, 70, 0.55);
+}
+/* 计数 / 翻页按钮小牌（相关比赛「4 场」、赛程安排与积分榜的
+   计数牌、每日赛果「昨天 / 明天」）：不要粉红，也不要纯白——
+   柔和奶油金打底、往暖灰收尾，细金边框、顶高光、底暗边，
+   再压一层极淡的斜纹质感，像磨砂的奶金糖片，跟页面底色
+   和队色小牌分得开，又不抢红金主色。 */
+.ag-soft-chip {
+  color: #6a573a;
+  background:
+    radial-gradient(130% 180% at 0% 0%, rgba(255, 250, 230, 0.9), transparent 58%),
+    radial-gradient(130% 180% at 100% 100%, rgba(190, 160, 105, 0.22), transparent 62%),
+    repeating-linear-gradient(-55deg, rgba(150, 118, 66, 0.045) 0 1px, transparent 1px 7px),
+    linear-gradient(112deg, #f8eed6 0%, #f1e7d3 52%, #eadfc6 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(166, 132, 74, 0.38),
+    inset 0 1px 0 rgba(255, 253, 244, 0.95),
+    inset 0 -7px 11px -8px rgba(120, 90, 40, 0.55),
+    0 5px 12px -8px rgba(120, 90, 45, 0.55);
+}
+button.ag-soft-chip:enabled:hover {
+  filter: brightness(1.03) saturate(1.06);
+}
+@media (prefers-color-scheme: dark) {
+  .ag-soft-chip {
+    color: #ead9b8;
+    background:
+      radial-gradient(130% 180% at 0% 0%, rgba(245, 215, 150, 0.18), transparent 58%),
+      radial-gradient(130% 180% at 100% 100%, rgba(190, 160, 105, 0.12), transparent 62%),
+      repeating-linear-gradient(-55deg, rgba(255, 235, 190, 0.04) 0 1px, transparent 1px 7px),
+      linear-gradient(112deg, #3d3222 0%, #352b1f 52%, #2c2418 100%);
+    box-shadow:
+      inset 0 0 0 1px rgba(230, 200, 140, 0.30),
+      inset 0 1px 0 rgba(255, 240, 210, 0.16),
+      inset 0 -7px 11px -8px rgba(0, 0, 0, 0.7),
+      0 5px 12px -8px rgba(0, 0, 0, 0.65);
+  }
+}
+/* 实色小牌也带渐变质感：红牌（每日赛果昨天/明天箭头钮、直播中、
+   AG所在组）、金牌（今天/明天、AG胜、S组名次）、A组蓝、B组藕粉。 */
+.ag-red-chip {
+  color: #fff7f2;
+  background:
+    linear-gradient(180deg, rgba(255, 235, 225, 0.45), rgba(255, 235, 225, 0) 44%),
+    radial-gradient(130% 170% at 0% 0%, rgba(255, 190, 160, 0.45), transparent 58%),
+    linear-gradient(118deg, #ff5a6e 0%, #f51f3c 38%, #e60023 62%, #b8001d 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 230, 220, 0.55),
+    inset 0 -7px 11px -8px rgba(90, 0, 14, 0.85),
+    0 6px 14px -7px rgba(230, 0, 35, 0.7);
+}
+/* 统一标签款：展开/收起钮、计数标签（4 场等）、每日赛果左右
+   箭头、时间牌全用这一套——深红字 + 浅粉奶油底，跟条子本身的
+   晕染同家人，不再大红实底白字那么跳；深浅模式都成立。 */
+.ag-expand-chip {
+  color: #a8001a;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 46%),
+    radial-gradient(130% 170% at 0% 0%, rgba(255, 244, 238, 0.85), transparent 58%),
+    radial-gradient(120% 160% at 100% 110%, rgba(255, 150, 150, 0.35), transparent 62%),
+    linear-gradient(112deg, #ffede7 0%, #ffddd6 38%, #ffd0c8 72%, #ffc4ba 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(230, 0, 35, 0.20),
+    inset 0 1px 0 rgba(255, 252, 248, 0.95),
+    inset 0 -1px 0 rgba(198, 70, 90, 0.18),
+    inset 0 -8px 12px -9px rgba(168, 0, 26, 0.4),
+    0 6px 14px -8px rgba(198, 70, 90, 0.55);
+}
+/* 荣耀金牌：多段金属渐变——亮金高光、蜜金主体、琥珀收尾，
+   顶部一道镜面光、底边压暗，细金描边收口，不再平涂一整块黄。 */
+.ag-gold-chip {
+  color: #2a1c05;
+  background:
+    linear-gradient(180deg, rgba(255, 252, 235, 0.75), rgba(255, 252, 235, 0) 44%),
+    radial-gradient(130% 170% at 12% 0%, rgba(255, 248, 214, 0.8), transparent 56%),
+    radial-gradient(120% 160% at 100% 115%, rgba(184, 110, 0, 0.45), transparent 62%),
+    linear-gradient(118deg, #ffeeb0 0%, #ffd94d 30%, #f5c518 56%, #e6ad00 80%, #c98f00 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(146, 96, 0, 0.38),
+    inset 0 1px 0 rgba(255, 252, 235, 0.95),
+    inset 0 -1px 0 rgba(122, 78, 0, 0.45),
+    inset 0 -8px 12px -9px rgba(122, 78, 0, 0.65),
+    0 7px 16px -8px rgba(214, 150, 0, 0.7);
+}
+/* 积分榜：克制精致版。组卡是稍深一档的奶粉底，每行一张更亮的
+   内嵌小卡浮在上面，层次靠明暗和留缝，不靠整行涂色。S/A/B
+   分区色只从行卡左侧淡淡晕开（金/蓝/绿），排名牌与小标用同色
+   描边浅底款，左缘一根细色柱点题；数字列靠字重和积分小牌分
+   主次。深色字全程读得清。 */
+.ag-standings-card {
+  background:
+    radial-gradient(520px 240px at 100% 0%, rgba(255, 183, 197, 0.22), transparent 68%),
+    radial-gradient(560px 280px at 0% 100%, rgba(255, 205, 175, 0.18), transparent 68%),
+    linear-gradient(180deg, #f9ece4 0%, #f6e4dd 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(222, 188, 176, 0.65),
+    inset 0 1px 0 rgba(255, 252, 246, 0.95),
+    0 20px 44px -24px rgba(196, 96, 116, 0.45);
+}
+/* 组名旁的渐变细线：红金发丝线向右淡出，收住标题行。 */
+.ag-standings-rule {
+  flex: 1;
+  height: 1px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(230, 0, 35, 0.38), rgba(245, 197, 24, 0.38) 42%, rgba(220, 170, 160, 0) 88%);
+}
+.ag-standings-head {
+  box-shadow: inset 0 -1px 0 rgba(205, 160, 150, 0.32);
+}
+.ag-standing-row {
+  background: linear-gradient(180deg, rgba(255, 253, 249, 0.94), rgba(255, 248, 242, 0.86));
+  box-shadow:
+    inset 0 0 0 1px rgba(228, 199, 188, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 6px 14px -10px rgba(150, 80, 85, 0.45);
+}
+.ag-zone-row-s {
+  background:
+    radial-gradient(300px 130px at -2% -20%, rgba(255, 214, 64, 0.26), transparent 64%),
+    linear-gradient(100deg, rgba(245, 197, 24, 0.20) 0%, rgba(250, 214, 110, 0.10) 36%, rgba(255, 250, 240, 0.55) 70%, rgba(255, 248, 242, 0.88) 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(201, 155, 32, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 6px 14px -10px rgba(170, 125, 20, 0.5);
+}
+.ag-zone-row-a {
+  background:
+    radial-gradient(300px 130px at -2% -20%, rgba(96, 168, 255, 0.24), transparent 64%),
+    linear-gradient(100deg, rgba(47, 127, 224, 0.16) 0%, rgba(110, 165, 240, 0.08) 36%, rgba(250, 250, 252, 0.55) 70%, rgba(255, 248, 242, 0.88) 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(47, 127, 224, 0.30),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 6px 14px -10px rgba(40, 95, 170, 0.48);
+}
+.ag-zone-row-b {
+  background:
+    radial-gradient(300px 130px at -2% -20%, rgba(72, 210, 160, 0.25), transparent 64%),
+    linear-gradient(100deg, rgba(23, 178, 132, 0.16) 0%, rgba(95, 205, 165, 0.08) 36%, rgba(248, 252, 248, 0.55) 70%, rgba(255, 248, 242, 0.88) 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(18, 150, 110, 0.30),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 6px 14px -10px rgba(15, 125, 95, 0.48);
+}
+/* 左缘细色柱：上下收进圆角里，竖向渐变 + 一点同色微光。 */
+.ag-zone-bar-s {
+  background: linear-gradient(180deg, #ffd94d, #e0a800 55%, #c98f00);
+  box-shadow: 2px 0 8px rgba(232, 170, 0, 0.4);
+}
+.ag-zone-bar-a {
+  background: linear-gradient(180deg, #6aa8f0, #2470cc 55%, #1559b8);
+  box-shadow: 2px 0 8px rgba(47, 127, 224, 0.4);
+}
+.ag-zone-bar-b {
+  background: linear-gradient(180deg, #4fd0a0, #12a878 55%, #0b8f62);
+  box-shadow: 2px 0 8px rgba(23, 178, 132, 0.4);
+}
+/* 排名牌：浅底深字 + 同色描边，不再整块饱和实色。 */
+.ag-rank-s {
+  color: #8a5f00;
+  background: linear-gradient(180deg, #fff8dc, #ffeaa9);
+  box-shadow:
+    inset 0 0 0 1px rgba(180, 130, 0, 0.45),
+    inset 0 1px 0 rgba(255, 253, 240, 0.95),
+    0 4px 10px -6px rgba(190, 140, 0, 0.6);
+}
+.ag-rank-a {
+  color: #17579e;
+  background: linear-gradient(180deg, #e8f2ff, #cbdefc);
+  box-shadow:
+    inset 0 0 0 1px rgba(47, 127, 224, 0.42),
+    inset 0 1px 0 rgba(248, 252, 255, 0.95),
+    0 4px 10px -6px rgba(40, 105, 190, 0.55);
+}
+.ag-rank-b {
+  color: #0a6e4c;
+  background: linear-gradient(180deg, #e2f7ec, #bfeeda);
+  box-shadow:
+    inset 0 0 0 1px rgba(18, 150, 110, 0.42),
+    inset 0 1px 0 rgba(248, 255, 251, 0.95),
+    0 4px 10px -6px rgba(15, 140, 105, 0.55);
+}
+/* 队名旁 S/A/B 小标：半透明浅底 + 描边，安静地标明分区。 */
+.ag-zone-tag-s {
+  color: #8a5f00;
+  background: rgba(255, 246, 214, 0.6);
+  box-shadow: inset 0 0 0 1px rgba(180, 130, 0, 0.5);
+}
+.ag-zone-tag-a {
+  color: #17579e;
+  background: rgba(227, 240, 255, 0.6);
+  box-shadow: inset 0 0 0 1px rgba(47, 127, 224, 0.48);
+}
+.ag-zone-tag-b {
+  color: #0a6e4c;
+  background: rgba(220, 246, 234, 0.6);
+  box-shadow: inset 0 0 0 1px rgba(18, 150, 110, 0.48);
+}
+/* 积分小牌：整表的主数字，一块淡红奶油牌托住，不再裸奔。 */
+.ag-points {
+  color: #c4001f;
+  background: linear-gradient(180deg, #fff2ec, #ffddd2);
+  box-shadow:
+    inset 0 0 0 1px rgba(230, 0, 35, 0.22),
+    inset 0 1px 0 rgba(255, 252, 248, 0.95),
+    0 4px 10px -7px rgba(198, 70, 90, 0.6);
+}
+/* AG 行动感区分：一道淡淡的流光周期性扫过整行，队名本身标红。
+   流光只是一层白色高光带，扫过时不遮字。 */
+.ag-standings-ag-shimmer {
+  overflow: hidden;
+}
+.ag-standings-ag-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    transparent 32%,
+    rgba(255, 255, 255, 0.38) 47%,
+    rgba(255, 255, 255, 0.14) 54%,
+    transparent 68%
+  );
+  background-size: 260% 100%;
+  background-position: 130% 0;
+  animation: ag-ag-shimmer 3.6s ease-in-out infinite;
+}
+@keyframes ag-ag-shimmer {
+  0% { background-position: 130% 0; }
+  55% { background-position: -60% 0; }
+  100% { background-position: -60% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ag-standings-ag-shimmer::after {
+    animation: none;
+  }
+}
+@media (prefers-color-scheme: dark) {
+  .ag-standings-card {
+    background:
+      radial-gradient(520px 240px at 100% 0%, rgba(255, 150, 170, 0.14), transparent 68%),
+      radial-gradient(560px 280px at 0% 100%, rgba(255, 190, 170, 0.08), transparent 68%),
+      linear-gradient(180deg, rgba(255, 240, 238, 0.10) 0%, rgba(255, 232, 232, 0.05) 100%);
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 205, 214, 0.20),
+      inset 0 1px 0 rgba(255, 255, 255, 0.10),
+      0 20px 44px -22px rgba(0, 0, 0, 0.7);
+  }
+  .ag-standings-head {
+    box-shadow: inset 0 -1px 0 rgba(255, 205, 214, 0.16);
+  }
+  .ag-standing-row {
+    background: linear-gradient(180deg, rgba(255, 242, 238, 0.10), rgba(255, 238, 236, 0.06));
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 205, 214, 0.16),
+      inset 0 1px 0 rgba(255, 255, 255, 0.10),
+      0 6px 14px -10px rgba(0, 0, 0, 0.65);
+  }
+  .ag-zone-row-s {
+    background:
+      radial-gradient(300px 130px at -2% -20%, rgba(255, 214, 64, 0.22), transparent 64%),
+      linear-gradient(100deg, rgba(245, 197, 24, 0.20) 0%, rgba(250, 214, 110, 0.09) 36%, rgba(255, 242, 238, 0.06) 70%, rgba(255, 238, 236, 0.05) 100%);
+    box-shadow:
+      inset 0 0 0 1px rgba(245, 197, 24, 0.32),
+      inset 0 1px 0 rgba(255, 255, 255, 0.10),
+      0 6px 14px -10px rgba(0, 0, 0, 0.65);
+  }
+  .ag-zone-row-a {
+    background:
+      radial-gradient(300px 130px at -2% -20%, rgba(96, 168, 255, 0.22), transparent 64%),
+      linear-gradient(100deg, rgba(80, 150, 240, 0.20) 0%, rgba(110, 165, 240, 0.09) 36%, rgba(255, 242, 238, 0.06) 70%, rgba(255, 238, 236, 0.05) 100%);
+    box-shadow:
+      inset 0 0 0 1px rgba(110, 170, 250, 0.32),
+      inset 0 1px 0 rgba(255, 255, 255, 0.10),
+      0 6px 14px -10px rgba(0, 0, 0, 0.65);
+  }
+  .ag-zone-row-b {
+    background:
+      radial-gradient(300px 130px at -2% -20%, rgba(72, 210, 160, 0.22), transparent 64%),
+      linear-gradient(100deg, rgba(60, 205, 160, 0.20) 0%, rgba(95, 215, 175, 0.09) 36%, rgba(255, 242, 238, 0.06) 70%, rgba(255, 238, 236, 0.05) 100%);
+    box-shadow:
+      inset 0 0 0 1px rgba(85, 215, 175, 0.32),
+      inset 0 1px 0 rgba(255, 255, 255, 0.10),
+      0 6px 14px -10px rgba(0, 0, 0, 0.65);
+  }
+  .ag-rank-s {
+    color: #ffd94d;
+    background: linear-gradient(180deg, rgba(245, 197, 24, 0.24), rgba(245, 197, 24, 0.14));
+    box-shadow: inset 0 0 0 1px rgba(245, 197, 24, 0.45), inset 0 1px 0 rgba(255, 240, 200, 0.18);
+  }
+  .ag-rank-a {
+    color: #9cc8ff;
+    background: linear-gradient(180deg, rgba(80, 150, 240, 0.26), rgba(80, 150, 240, 0.15));
+    box-shadow: inset 0 0 0 1px rgba(120, 180, 255, 0.45), inset 0 1px 0 rgba(220, 238, 255, 0.18);
+  }
+  .ag-rank-b {
+    color: #7fe3bb;
+    background: linear-gradient(180deg, rgba(60, 205, 160, 0.26), rgba(60, 205, 160, 0.15));
+    box-shadow: inset 0 0 0 1px rgba(110, 225, 185, 0.45), inset 0 1px 0 rgba(220, 255, 240, 0.18);
+  }
+  .ag-zone-tag-s {
+    color: #ffd94d;
+    background: rgba(245, 197, 24, 0.14);
+    box-shadow: inset 0 0 0 1px rgba(245, 197, 24, 0.5);
+  }
+  .ag-zone-tag-a {
+    color: #9cc8ff;
+    background: rgba(80, 150, 240, 0.15);
+    box-shadow: inset 0 0 0 1px rgba(120, 180, 255, 0.5);
+  }
+  .ag-zone-tag-b {
+    color: #7fe3bb;
+    background: rgba(60, 205, 160, 0.15);
+    box-shadow: inset 0 0 0 1px rgba(110, 225, 185, 0.5);
+  }
+  .ag-points {
+    color: #ff8fa0;
+    background: linear-gradient(180deg, rgba(255, 90, 115, 0.22), rgba(255, 90, 115, 0.13));
+    box-shadow: inset 0 0 0 1px rgba(255, 120, 140, 0.4), inset 0 1px 0 rgba(255, 225, 228, 0.16);
+  }
+}
+
+/* 每日赛果 / 赛程安排每行背景：晕染风格参照相关比赛（soft 版
+   MatchRow），每行自带磨砂奶玻璃底、独立成卡。区别只是相关
+   比赛晕一支对手队，这里左右两边
+   不同颜色、分别按左右战队 logo 的颜色（--team1/--team2 传的
+   是 logo 采样色 frame）：左队色从左缘浓浓晕起、向中间淡下去，
+   右队色从右缘晕起，正中两色各半相融、过渡不断层；两上角再
+   各有一团该队 logo 色的光晕，跟相关比赛右上角那团同款。浓度
+   要像相关比赛那样分明（之前 16% 太淡太糊，看不出左右两色），
+   边缘给到 34%，深色字压在上面仍读得清。 */
+.ag-league-row {
+  --wash-edge: 34%;
+  --wash-shoulder: 21%;
+  --wash-center: 11%;
+  --glow: 30%;
+  --row-bg:
+    radial-gradient(340px 160px at -2% -10%, color-mix(in srgb, var(--team1-accent) var(--glow), transparent), transparent 62%),
+    radial-gradient(340px 160px at 102% -10%, color-mix(in srgb, var(--team2-accent) var(--glow), transparent), transparent 62%),
+    linear-gradient(
+      100deg,
+      color-mix(in srgb, var(--team1) var(--wash-edge), transparent) 0%,
+      color-mix(in srgb, var(--team1) var(--wash-shoulder), transparent) 38%,
+      color-mix(in srgb, color-mix(in srgb, var(--team1) 50%, var(--team2)) var(--wash-center), transparent) 50%,
+      color-mix(in srgb, var(--team2) var(--wash-shoulder), transparent) 62%,
+      color-mix(in srgb, var(--team2) var(--wash-edge), transparent) 100%
+    );
+  /* 每场一张独立卡片，不再几行连成一片：奶玻璃底自己带，
+     一圈有区分感的描边——左边主场队色、右边客队色，中间相融，
+     跟行背景左右过渡同一套语言；再加一层落影把卡片从页面底
+     上托起来，行与行之间留空隙（ul 的 space-y）。 */
+  --row-extra: linear-gradient(transparent, transparent);
+  /* 卡面层次：顶部镜面光带 + 斜向光泽 + 极淡斜纹 + 奶玻璃底，
+     底边同色压暗；描边左右队色、中间提亮相融；落影左右各带
+     一团对应队色的光，卡片像浮在两队色光上，不再平涂。 */
+  --row-sheen:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 40%),
+    linear-gradient(105deg, transparent 28%, rgba(255, 255, 255, 0.16) 47%, transparent 64%),
+    repeating-linear-gradient(-55deg, rgba(140, 80, 80, 0.022) 0 1px, transparent 1px 8px);
+  --row-base: linear-gradient(180deg, rgba(255, 248, 240, 0.95) 0%, rgba(255, 242, 238, 0.90) 52%, rgba(255, 236, 234, 0.88) 100%);
+  --row-border: linear-gradient(
+    100deg,
+    color-mix(in srgb, var(--team1) 62%, #ffffff) 0%,
+    color-mix(in srgb, var(--team1) 38%, #ffffff) 30%,
+    color-mix(in srgb, color-mix(in srgb, var(--team1) 50%, var(--team2)) 34%, #ffffff) 50%,
+    color-mix(in srgb, var(--team2) 38%, #ffffff) 70%,
+    color-mix(in srgb, var(--team2) 62%, #ffffff) 100%
+  );
+  border: 1.5px solid transparent;
+  border-radius: 18px;
+  background:
+    var(--row-extra),
+    var(--row-sheen),
+    var(--row-bg),
+    var(--row-base) padding-box,
+    var(--row-border) border-box;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 252, 244, 0.95),
+    inset 0 -1px 0 rgba(150, 80, 85, 0.14),
+    inset 0 -16px 24px -20px rgba(150, 80, 85, 0.45),
+    -14px 14px 28px -20px color-mix(in srgb, var(--team1) 55%, transparent),
+    14px 14px 28px -20px color-mix(in srgb, var(--team2) 55%, transparent),
+    0 14px 30px -18px rgba(150, 70, 80, 0.5);
+}
+/* 不给行加 hover filter：iPad 触摸滚动时 hover 在行间跳，
+   整行（含两队图标）反复套滤镜重绘，就是鬼畜抖动。 */
+/* AG 的比赛：状态牌照常写未开始，区别只留一点——左右队色比
+   普通行浓一小档、中央一团很淡的金色光晕、左边红金渐变竖条，
+   还有一道慢慢扫过的光（跟下一场海报同一个节奏，但更轻）。 */
+.ag-league-row-ag {
+  --wash-edge: 40%;
+  --wash-shoulder: 25%;
+  --wash-center: 13%;
+  --glow: 34%;
+  --row-extra: radial-gradient(380px 160px at 50% 55%, rgba(245, 197, 24, 0.12), transparent 72%);
+}
+.ag-league-row-ag::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 42%;
+  pointer-events: none;
+  /* 不用 mix-blend-mode：混合层每帧压着图标重算，图标发闪；
+     渐变本身带透明度，不混合也一样是扫光。 */
+  background: linear-gradient(105deg, transparent 30%, rgba(255, 233, 168, 0.20) 50%, rgba(255, 255, 255, 0.26) 54%, transparent 72%);
+  opacity: 0;
+  animation: ag-row-sweep 4.5s ease-in-out infinite;
+}
+@keyframes ag-row-sweep {
+  0%, 35% { transform: translateX(-110%); opacity: 0; }
+  50% { opacity: 1; }
+  80%, 100% { transform: translateX(260%); opacity: 0; }
+}
+.ag-row-bar {
+  background: linear-gradient(180deg, #ff2b47, #e60023 48%, #f5c518);
+  box-shadow: 2px 0 12px rgba(230, 0, 35, 0.45);
+}
+.ag-league-row-live {
+  --wash-edge: 38%;
+  --wash-shoulder: 24%;
+  --wash-center: 12%;
+}
+
+/* 时间牌：颜色与展开/收起、计数、左右箭头标签统一——浅粉底
+   深红字（.ag-expand-chip 提供），这里只留形状和内边距。
+   主客场改在队名下面小字标明。 */
+.ag-time-chip {
+  border-radius: 10px;
+  padding: 6px 2px;
+}
+@media (min-width: 640px) {
+  .ag-time-chip {
+    padding: 7px 2px;
+  }
+}
+
+
+/* 比分牌：未开始是队色晕染的 VS 牌，进行中是发光的红牌，
+   已结束是深色记分牌。 */
+.ag-score-chip {
+  box-shadow:
+    inset 0 1px 0 var(--chip-hi),
+    inset 0 -1px 0 rgba(120, 40, 55, 0.16),
+    0 7px 14px -8px rgba(120, 40, 55, 0.6);
+}
+/* VS 牌：左半晕左队色、右半晕右队色，中间奶油相融——
+   跟行背景左右过渡同一套语言。 */
+.ag-score-vs {
+  color: color-mix(in srgb, var(--text) 62%, var(--dim));
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 46%),
+    radial-gradient(120% 170% at 0% 50%, color-mix(in srgb, var(--team1) 22%, transparent), transparent 64%),
+    radial-gradient(120% 170% at 100% 50%, color-mix(in srgb, var(--team2) 22%, transparent), transparent 64%),
+    linear-gradient(
+      100deg,
+      color-mix(in srgb, var(--team1) 12%, var(--cream-1)) 0%,
+      color-mix(in srgb, color-mix(in srgb, var(--team1) 50%, var(--team2)) 7%, var(--cream-3)) 50%,
+      color-mix(in srgb, var(--team2) 12%, var(--cream-2)) 100%
+    );
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, color-mix(in srgb, var(--team1) 50%, var(--team2)) 18%, transparent),
+    inset 0 1px 0 var(--chip-hi),
+    inset 0 -7px 11px -8px rgba(140, 60, 55, 0.5),
+    0 5px 12px -8px rgba(140, 60, 70, 0.55);
+}
+.ag-score-live {
+  color: #fff7f2;
+  background:
+    linear-gradient(180deg, rgba(255, 235, 225, 0.45), rgba(255, 235, 225, 0) 44%),
+    radial-gradient(130% 170% at 12% 0%, rgba(255, 190, 160, 0.45), transparent 56%),
+    linear-gradient(118deg, #ff5a6e 0%, #f51f3c 38%, #e60023 62%, #b8001d 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -8px 12px -8px rgba(90, 0, 14, 0.8),
+    0 8px 18px -7px rgba(230, 0, 35, 0.75);
+}
+.ag-score-finished {
+  color: #fff3ec;
+  background:
+    linear-gradient(180deg, rgba(255, 240, 230, 0.28), rgba(255, 240, 230, 0) 44%),
+    radial-gradient(130% 170% at 12% 0%, rgba(245, 197, 24, 0.22), transparent 56%),
+    linear-gradient(118deg, #57323f 0%, #3a202b 42%, #2c1820 68%, #1d0f16 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(245, 197, 24, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -8px 12px -8px rgba(0, 0, 0, 0.85),
+    0 8px 16px -8px rgba(60, 18, 30, 0.7);
+}
+
+/* 状态小牌：未开始是两队色晕染的奶油牌（左队色→右队色），
+   AG 那场红金晕染带红点，进行中红渐变，已结束沉一点的藕奶油，
+   都不再是灰白块。 */
+.ag-status-pill {
+  box-shadow:
+    inset 0 1px 0 var(--chip-hi),
+    inset 0 -7px 11px -8px rgba(120, 40, 55, 0.5),
+    0 5px 11px -5px rgba(120, 40, 55, 0.5);
+}
+.ag-status-plain {
+  color: color-mix(in srgb, var(--text) 55%, var(--dim));
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 46%),
+    radial-gradient(130% 170% at 0% 0%, color-mix(in srgb, var(--team1) 17%, transparent), transparent 60%),
+    radial-gradient(130% 170% at 100% 100%, color-mix(in srgb, var(--team2) 15%, transparent), transparent 62%),
+    linear-gradient(
+      112deg,
+      color-mix(in srgb, var(--team1) 8%, var(--cream-1)) 0%,
+      color-mix(in srgb, var(--team2) 8%, var(--cream-2)) 100%
+    );
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--team2) 17%, transparent),
+    inset 0 1px 0 var(--chip-hi),
+    inset 0 -7px 11px -8px rgba(120, 40, 55, 0.5),
+    0 5px 11px -5px rgba(120, 40, 55, 0.5);
+}
+.ag-status-ag {
+  color: #b8001d;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 46%),
+    radial-gradient(130% 170% at 0% 0%, rgba(230, 0, 35, 0.20), transparent 60%),
+    radial-gradient(130% 170% at 100% 100%, rgba(245, 197, 24, 0.18), transparent 62%),
+    linear-gradient(112deg, color-mix(in srgb, #e60023 11%, var(--cream-2)) 0%, color-mix(in srgb, #f5c518 12%, var(--cream-3)) 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(230, 0, 35, 0.38),
+    inset 0 1px 0 var(--chip-hi),
+    inset 0 -7px 11px -8px rgba(140, 30, 40, 0.5),
+    0 5px 11px -5px rgba(190, 40, 60, 0.55);
+}
+.ag-status-live {
+  color: #fff7f2;
+  background:
+    linear-gradient(180deg, rgba(255, 235, 225, 0.45), rgba(255, 235, 225, 0) 44%),
+    radial-gradient(130% 170% at 0% 0%, rgba(255, 190, 160, 0.45), transparent 58%),
+    linear-gradient(118deg, #ff5a6e 0%, #f51f3c 38%, #e60023 62%, #b8001d 100%);
+}
+.ag-status-finished {
+  color: var(--dim);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0) 46%),
+    linear-gradient(
+      112deg,
+      color-mix(in srgb, var(--text) 9%, var(--cream-2)) 0%,
+      color-mix(in srgb, var(--text) 14%, var(--cream-3)) 52%,
+      color-mix(in srgb, var(--text) 18%, var(--cream-1)) 100%
+    );
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--text) 16%, transparent),
+    inset 0 1px 0 var(--chip-hi),
+    inset 0 -7px 11px -8px rgba(80, 45, 55, 0.45),
+    0 5px 11px -5px rgba(120, 40, 55, 0.45);
+}
+
+@media (prefers-color-scheme: dark) {
+  .ag-league-row {
+    /* 深色下同一套左右过渡，logo 色晕得再浓一档才分得开；
+       卡片底换深梅色，描边队色少掺白、更亮一档。 */
+    --wash-edge: 42%;
+    --wash-shoulder: 27%;
+    --wash-center: 14%;
+    --glow: 34%;
+    --row-sheen:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0) 40%),
+      linear-gradient(105deg, transparent 28%, rgba(255, 255, 255, 0.06) 47%, transparent 64%),
+      repeating-linear-gradient(-55deg, rgba(255, 220, 220, 0.025) 0 1px, transparent 1px 8px);
+    --row-base: linear-gradient(180deg, rgba(255, 240, 238, 0.14) 0%, rgba(255, 235, 235, 0.09) 52%, rgba(255, 232, 232, 0.07) 100%);
+    --row-border: linear-gradient(
+      100deg,
+      color-mix(in srgb, var(--team1) 72%, #ffffff) 0%,
+      color-mix(in srgb, color-mix(in srgb, var(--team1) 50%, var(--team2)) 60%, #ffffff) 50%,
+      color-mix(in srgb, var(--team2) 72%, #ffffff) 100%
+    );
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.10),
+      0 14px 28px -16px rgba(0, 0, 0, 0.7);
+  }
+  .ag-league-row-ag {
+    --wash-edge: 48%;
+    --wash-shoulder: 31%;
+    --wash-center: 16%;
+    --glow: 38%;
+    --row-extra: radial-gradient(380px 160px at 50% 55%, rgba(245, 197, 24, 0.10), transparent 72%);
+  }
+  .ag-league-row-live {
+    --wash-edge: 46%;
+    --wash-shoulder: 30%;
+    --wash-center: 15%;
+  }
+  /* AG 状态牌红字提亮一档才读得清。 */
+  .ag-status-ag {
+    color: #ff8fa0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ag-league-row-ag::after {
+    animation: none;
+  }
+  .ag-league-row {
+    transition: none;
+  }
+}

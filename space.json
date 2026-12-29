@@ -1,0 +1,13 @@
+{
+  "description": "成都AG超玩会比赛日程小面板，显示2027 KPL春季赛第一轮五场比赛的时间、对手和赛前提醒状态。",
+  "entry": "client/dist/index.html",
+  "name": "AG Matchday",
+  "platformVersion": 33,
+  "runtime": "typescript",
+  "slug": "agbi-sai-ri-cheng",
+  "targets": [
+    "mobile",
+    "desktop",
+    "widget"
+  ]
+}
