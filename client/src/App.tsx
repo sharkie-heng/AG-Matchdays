@@ -563,7 +563,32 @@ const LeagueRow = memo(
       // 对不上。光晕也同色，整边一个色；logo 相框仍是 frame。
       style={{ "--team1": theme1.wash ?? theme1.frame, "--team1-accent": theme1.wash ?? theme1.frame, "--team2": theme2.wash ?? theme2.frame, "--team2-accent": theme2.wash ?? theme2.frame } as CSSProperties}
     >
-      {isAg && <span className="ag-row-bar absolute inset-y-0 left-0 w-1.5" aria-hidden />}
+      {/* 左右队色竖条（同相关比赛左边那根）：左缘主场队色、
+          右缘客场队色，竖向渐变 + 同色微光；AG 那侧保留红金条。 */}
+      {match.camp1 === "成都AG超玩会" ? (
+        <span className="ag-row-bar absolute inset-y-0 left-0 w-1.5" aria-hidden />
+      ) : (
+        <span
+          className="absolute inset-y-0 left-0 w-1.5"
+          style={{
+            background: `linear-gradient(180deg, color-mix(in srgb, ${theme1.wash ?? theme1.frame} 62%, #ffffff), ${theme1.wash ?? theme1.frame})`,
+            boxShadow: `2px 0 12px color-mix(in srgb, ${theme1.wash ?? theme1.frame} 45%, transparent)`,
+          }}
+          aria-hidden
+        />
+      )}
+      {match.camp2 === "成都AG超玩会" ? (
+        <span className="ag-row-bar absolute inset-y-0 right-0 w-1.5" aria-hidden />
+      ) : (
+        <span
+          className="absolute inset-y-0 right-0 w-1.5"
+          style={{
+            background: `linear-gradient(180deg, color-mix(in srgb, ${theme2.wash ?? theme2.frame} 62%, #ffffff), ${theme2.wash ?? theme2.frame})`,
+            boxShadow: `-2px 0 12px color-mix(in srgb, ${theme2.wash ?? theme2.frame} 45%, transparent)`,
+          }}
+          aria-hidden
+        />
+      )}
       {/* 时间牌和状态牌跨队名行 + 小字行两行、按整行高度垂直居中，
           不再只跟队名行居中贴在上半截；行上边距也加大一档。
           左右留白对称：行内边距两边同为 px-4 / sm:px-7，时间牌与
