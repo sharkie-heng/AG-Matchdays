@@ -5,7 +5,7 @@
 // 官网接口实时拉取，见 client/src/kpl.ts）。
 //
 // 所有资源引用都是相对路径（./assets/...），所以同一份产物既能
-// 挂在 wh12334.github.io/AG-Matchdays/ 下，也能绑自定义域名
+// 挂在 sharkie-heng.github.io/AG-Matchdays/ 下，也能绑自定义域名
 // ag-matchday.cn 根目录，不用改 base。
 //
 // 本地试：bun scripts/build-static.mjs && bunx serve dist-static

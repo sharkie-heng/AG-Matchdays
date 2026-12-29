@@ -421,3 +421,59 @@ at 23:45. This supersedes the match-day standings gate above.
   `</style` 转义为 `<\/script` / `<\/style`（JS/CSS 语义等价），
   并自检单文件 index.html 里结束标签各只能出现一次，否则构建
   失败。修复版重新推 gh-pages 分支部署，构建脚本同步推 main。
+
+### 页脚两侧元素（2026-12-29 edit）
+- 用户：二维码两边太空，补充自己的元素。页脚改三栏：左 Sharkie Heng
+  红围巾小鲨鱼贴纸图（本机生成，assets/sharkie-heng.webp）+ 夏花 motto +
+  时间给的答案 chip；中二维码中心放鲨鱼×银小满融合 logo 裁切
+  （imagine_media/media-generation-cute-chibi-logo-mascot-combini-0-a952aefc…
+  → assets/ag-shark-cat-logo.webp，纠错 H）；右银妹抱鲨鱼双 IP 图
+  （imagine_media/media-generation-cute-chibi-logo-ag-mascot-yin-0-994adf91…
+  → assets/yinmei-shark-duo.webp，裁掉底部横幅）+ 银小满奶牛猫贴纸小徽章
+  （本机生成 assets/yin-xiaoman-cat.webp）+ AG 官方队标 + 口号。
+- 新图已加入 scripts/assets.mjs USED 并 encode 到 assets-b64/；
+  按用户要求不推送 GitHub，最后一次性上线。
+
+### 二维码 logo 换阿银吉祥物（2026-12-29 edit）
+- 用户拍板：二维码 logo 用阿银吉祥物图（奶牛猫抱小鲨鱼贴纸，
+  imagine_media/media-generation-q-logo-chengdu-ag-mascot-a-yin-0-120b2f43-0ecc-4182-9d4d-d4298906e381.webp）。
+  裁出猫脸+鲨鱼部分（去掉底部「成都AG」字样，30px 下看不清）
+  → assets/ag-a-yin-logo.webp（512px），替换原鲨鱼×银小满融合 logo，
+  旧图与旧 .b64 删除；scripts/assets.mjs USED 同步更新并重新 encode。
+  二维码下小字改「阿银 × 小鲨鱼 · 一起为 AG 加油」。
+- 按用户要求不推送 GitHub。
+
+### 二维码与页脚换银发阿银 + Q 版鲨鱼（2026-12-29 edit）
+- 用户确认银发阿银图（参考其提供的中秋海报：银白长发、红色贝雷帽、
+  AG 发卡；生成图 imagine_media/media-generation-ag-q-logo-a-yin-sharkie-heng-0-cd0f745c-0fd4-4cf5-bfc9-ffd96a8bb001.webp，
+  下方先 A Yin 后 Sharkie Heng）。完整贴纸裁切为
+  assets/a-yin-sharkie-heng.webp 用于页脚右侧；人物部分裁切为
+  assets/a-yin-qr-logo.webp 用于二维码中心（40px）与页脚左侧阿银小徽章，
+  页脚两边都出现银发阿银，右侧奶牛猫徽章与「银小满」文案移除。
+- 页脚左侧用户鲨鱼 IP 按同一 Q 版贴纸画风重绘（蓝灰小鲨鱼、红围巾、
+  向日葵、无文字），裁切为 assets/sharkie-heng-q.webp。
+- 旧页脚图（sharkie-heng / yinmei-shark-duo / yin-xiaoman-cat /
+  ag-a-yin-logo）及对应 .b64 删除；scripts/assets.mjs USED 同步更新并
+  重新 encode。独立二维码图片生成到
+  workspace/your_files/ag-matchday-qr-a-yin.png（1480px，指向
+  https://ag-matchday.cn/，纠错 H，中心银发阿银）。
+- 按用户要求不推送 GitHub，最后一次性上线。
+
+## 2026-12-29 页脚左右卡改版
+
+- 左卡：用户要求不要静态贴纸、不要真人，要 Q 版两个 IP 动态互动（微微动）。以已确认的阿银贴纸（`a-yin-sharkie-heng.webp`）与红围巾小鲨鱼（`sharkie-heng-q.webp`）为参考图，用 media.image_gen 生成整框 Q 版互动场景（阿银贴脸抱小鲨鱼、暖粉房间背景、无贴纸白边、无文字），存为 `client/src/assets/a-yin-sharkie-q-scene.webp`（1024×1024）；CSS 微微呼吸晃动 + 爱心飘起。原两张贴纸图不再被界面引用（文件保留，可回退）。
+- 右卡：AG 官方队标（`logos/logo-ag.png`，既有官方素材）放进液态玻璃球，配玻璃水滴、红金折射光晕；文案成都AG超玩会 / 心怀荣耀，勇往直前 / ALL GAMERS。
+- 本次未推送 GitHub（用户明确要求）。
+
+### 页脚定稿 + GitHub 最终上线（2026-12-29 晚）
+- 用户 GitHub 改名 sharkie-heng（仓库 sharkie-heng/AG-Matchdays），
+  README / 构建脚本 / kpl.ts 注释里的 wh12334.github.io 同步更新。
+- 页脚定稿：三张卡一样大并加高（md 450px / xl 490px，防文字挡图）；
+  左 AG 官方队标液态玻璃球 + 成都AG超玩会 / 心怀荣耀，勇往直前 /
+  ALL GAMERS；中二维码（阿银中心图）下只放网址 ag-matchday.cn；
+  右阿银 × Sharkie Heng Q 版互动场景整框铺满，名字下「联系我」+
+  GitHub：sharkie-heng / 微信：Sharkie_Heng（冒号，不用点）；
+  夏花名言已删。筛选/展开等玻璃控件统一苹果液态玻璃感。
+- 用户确认「可以了，你看着推GitHub最终上线」：源码全量快照推
+  main，单文件静态站（AG_SINGLE_FILE=1）推 gh-pages，
+  ag-matchday.cn 上线最新版。

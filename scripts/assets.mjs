@@ -21,6 +21,8 @@ const USED = [
   "ag-banner-2027-spring.webp",
   "ag-vs-tes-poster.webp",
   "ag-vs-jdg-poster.webp",
+  "a-yin-sharkie-q-scene.webp",
+  "a-yin-qr-logo.webp",
 ];
 
 async function walk(dir) {

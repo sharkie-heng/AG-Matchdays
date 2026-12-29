@@ -4,9 +4,13 @@ import { SafeAreaTopScrim } from "@hatch/space-sdk/client";
 import { loadMatches } from "./data";
 import { countdownTo, dateParts, daysUntilLabel, monthDayTimeLabel, whenLabel, type LeagueMatch, type Match, type Standings } from "./format";
 import { AG_TEAM, TeamBadge, teamTheme, type TeamTheme } from "./teams";
+import { QR_PATH, QR_SIZE } from "./qr";
 import bannerArt from "./assets/ag-banner-2027-spring.webp";
 import agVsTesPoster from "./assets/ag-vs-tes-poster.webp";
 import agVsJdgPoster from "./assets/ag-vs-jdg-poster.webp";
+import aYinSharkieScene from "./assets/a-yin-sharkie-q-scene.webp";
+import aYinQrLogo from "./assets/a-yin-qr-logo.webp";
+import logoAg from "./assets/logos/logo-ag.png";
 
 function useNow(intervalMs = 1000) {
   const [now, setNow] = useState(() => Date.now());
@@ -350,8 +354,121 @@ export function App() {
 
           </div>
         )}
+        <SiteFooter />
       </main>
     </div>
+  );
+}
+
+/**
+ * 页脚三张卡一样大（等宽等高）：左边 AG 官方队标 + 液态玻璃，
+ * 中间二维码（指向 https://ag-matchday.cn/，纠错等级 H，中心放
+ * 用户确认的银发阿银抱小鲨鱼 Q 版贴纸），下面只放网址
+ * ag-matchday.cn；右边是阿银与 Sharkie Heng 的 Q 版互动场景
+ * 整框铺满、微微晃动（不要静态贴纸），名字下放「联系我」和
+ * GitHub：/ 微信：联系方式。手机上三张上下排、一样宽。
+ */
+function SiteFooter() {
+  return (
+    <footer className="mt-6 grid grid-cols-1 items-stretch gap-3 sm:gap-4 md:grid-cols-3">
+      {/* 左：AG 官方队标 + 液态玻璃 */}
+      <section
+        className="ag-footer-qr ag-footer-side ag-rise relative order-2 flex h-full min-h-[360px] md:min-h-[450px] xl:min-h-[490px] flex-col items-center justify-center gap-3 overflow-hidden rounded-[var(--radius)] px-4 py-5 text-center md:order-1"
+        style={{ animationDelay: "240ms" }}
+        aria-label="成都AG超玩会"
+      >
+        <span className="ag-liquid-drop left-[10%] top-[12%] h-5 w-5" style={{ animationDelay: "0s" }} aria-hidden />
+        <span className="ag-liquid-drop right-[12%] top-[20%] h-3.5 w-3.5" style={{ animationDelay: "1.1s" }} aria-hidden />
+        <span className="ag-liquid-drop bottom-[16%] left-[16%] h-3 w-3" style={{ animationDelay: "2s" }} aria-hidden />
+        <span className="ag-liquid-drop bottom-[24%] right-[9%] h-6 w-6" style={{ animationDelay: "0.6s" }} aria-hidden />
+        <div className="ag-liquid-orb relative flex h-32 w-32 shrink-0 items-center justify-center rounded-full sm:h-36 sm:w-36 xl:h-44 xl:w-44">
+          <img
+            src={logoAg}
+            alt="成都AG超玩会官方队标"
+            className="relative h-[62%] w-[62%] object-contain drop-shadow-[0_6px_14px_rgba(180,20,45,0.35)]"
+            loading="lazy"
+          />
+        </div>
+        <div className="relative min-w-0">
+          <p className="text-lg font-black leading-tight xl:text-[22px]">成都AG超玩会</p>
+          <p className="mt-1.5 text-[13px] font-semibold leading-snug text-[var(--dim)]">
+            心怀荣耀，勇往直前
+          </p>
+          <p className="mt-2 text-[11px] font-black tracking-[0.32em] text-[var(--accent)]">
+            ALL GAMERS
+          </p>
+        </div>
+      </section>
+      {/* 中：二维码 + 网址 */}
+      <section
+        className="ag-footer-qr ag-rise order-1 flex h-full min-h-[360px] md:min-h-[450px] xl:min-h-[490px] w-full flex-col items-center justify-center rounded-[var(--radius)] px-5 py-5 text-center md:order-2"
+        style={{ animationDelay: "300ms" }}
+      >
+        <a
+          href="https://ag-matchday.cn/"
+          target="_blank"
+          rel="noreferrer"
+          aria-label="AG Matchday 网站二维码，扫码或点按打开 ag-matchday.cn"
+          className="relative block rounded-[14px] bg-white p-2 shadow-[0_10px_28px_-12px_rgba(120,40,55,0.45)]"
+        >
+          <svg
+            viewBox={`-2 -2 ${QR_SIZE + 4} ${QR_SIZE + 4}`}
+            className="block h-[168px] w-[168px] xl:h-[200px] xl:w-[200px]"
+            aria-hidden
+          >
+            <rect x="-2" y="-2" width={QR_SIZE + 4} height={QR_SIZE + 4} fill="#ffffff" />
+            <path d={QR_PATH} fill="#1c0d12" />
+          </svg>
+          <img
+            src={aYinQrLogo}
+            alt=""
+            aria-hidden
+            className="absolute left-1/2 top-1/2 h-[40px] w-[40px] -translate-x-1/2 -translate-y-1/2 rounded-[11px] object-cover ring-[3px] ring-white"
+          />
+        </a>
+        <a
+          href="https://ag-matchday.cn/"
+          target="_blank"
+          rel="noreferrer"
+          className="mt-4 text-lg font-black leading-tight tracking-wide text-[var(--text)] underline decoration-[rgba(230,0,35,0.35)] decoration-2 underline-offset-4 xl:text-xl"
+        >
+          ag-matchday.cn
+        </a>
+      </section>
+
+      {/* 右：阿银 × Sharkie Heng Q 版互动场景，整框铺满、微微动 */}
+      <section
+        className="ag-rise relative order-3 h-full min-h-[360px] md:min-h-[450px] xl:min-h-[490px] overflow-hidden rounded-[var(--radius)] shadow-[0_16px_36px_-18px_rgba(120,70,60,0.55)] ring-1 ring-white/50"
+        style={{ animationDelay: "360ms" }}
+        aria-label="A Yin 与 Sharkie Heng"
+      >
+        <img
+          src={aYinSharkieScene}
+          alt="Q 版银发阿银戴着红贝雷帽和 AG 发卡，贴脸抱着戴红围巾、拿向日葵的小鲨鱼 Sharkie Heng"
+          className="ag-footer-scene-img absolute inset-0 h-full w-full object-cover object-[50%_42%]"
+          loading="lazy"
+        />
+        <span className="ag-float-heart left-[14%] bottom-[40%] text-[15px]" style={{ animationDelay: "0s" }} aria-hidden>♥</span>
+        <span className="ag-float-heart left-[46%] bottom-[44%] text-[11px]" style={{ animationDelay: "1.6s" }} aria-hidden>♥</span>
+        <span className="ag-float-heart right-[16%] bottom-[38%] text-[17px]" style={{ animationDelay: "3.1s" }} aria-hidden>♥</span>
+        <span className="ag-footer-sparkle left-[10%] top-[12%] text-[13px] text-white/90" aria-hidden>✦</span>
+        <span className="ag-footer-sparkle right-[12%] top-[16%] text-[11px] text-[rgba(245,197,24,0.95)]" aria-hidden>✦</span>
+        <div className="ag-footer-scene-scrim absolute inset-0" aria-hidden />
+        <div className="absolute inset-x-0 bottom-0 px-3 pb-4 pt-8 text-center text-white">
+          <p className="whitespace-nowrap text-[clamp(15px,1.8vw,21px)] font-black leading-none tracking-wide drop-shadow-[0_2px_10px_rgba(60,20,25,0.65)]">
+            A Yin <span className="text-[#ffb3c0]">×</span> Sharkie Heng
+          </p>
+          <p className="mt-2.5 text-[13px] font-black leading-none tracking-[0.3em] drop-shadow-[0_2px_8px_rgba(60,20,25,0.7)]">
+            联系我
+          </p>
+          <div className="mt-2 flex flex-col items-center justify-center gap-1.5">
+            <span className="ag-footer-chip ag-footer-chip-on-photo">GitHub：sharkie-heng</span>
+            <span className="ag-footer-chip ag-footer-chip-on-photo">微信：Sharkie_Heng</span>
+          </div>
+        </div>
+      </section>
+
+    </footer>
   );
 }
 
@@ -372,7 +489,7 @@ function SectionTitle({
         <span className="ag-expand-chip min-w-0 translate-y-[1px] rounded-full px-3.5 py-[7px] text-[13px] font-black leading-none">{count}</span>
       )}
       {updatedLabel && (
-        <span className="ml-auto inline-flex shrink-0 translate-y-[3px] items-center gap-1.5 whitespace-nowrap text-[13px] font-semibold leading-none tabular-nums text-[var(--dim)]">
+        <span className="ag-glass-pill ml-auto inline-flex shrink-0 translate-y-[1px] items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-[7px] text-[13px] font-semibold leading-none tabular-nums text-[var(--dim)]">
           <span className="h-2 w-2 shrink-0 rounded-full bg-[#2f9e44]" aria-hidden />
           更新于 {updatedLabel}
         </span>
@@ -1119,10 +1236,13 @@ function StandingsGroup({
   // get wide gaps + wider stat columns so nothing feels crowded.
   // Seven columns: 排名 | 队标 (logo on its own) | 战队 | 胜-负 | 小局 |
   // 净胜 | 积分 — the name sits in its own column right of the badge.
+  // 三列（lg）时卡片窄：数据列收窄、分区小标隐藏（分区色还在），
+  // 把宽度全让给队名，长队名（武汉eStarPro/成都AG超玩会）不截断；
+  // 表头字号同步收小、字距收紧，标签不互相压。
   const cols =
-    "grid grid-cols-[18px_30px_minmax(0,1fr)_26px_28px_22px_24px_24px] items-center gap-x-[2px] " +
+    "grid grid-cols-[16px_28px_minmax(0,1fr)_24px_26px_20px_22px_22px] items-center gap-x-[2px] " +
     "sm:grid-cols-[44px_64px_minmax(130px,1.15fr)_minmax(56px,0.7fr)_minmax(56px,0.7fr)_minmax(48px,0.55fr)_minmax(48px,0.55fr)_minmax(48px,0.55fr)] sm:gap-x-4 " +
-    "lg:grid-cols-[22px_36px_minmax(0,1fr)_30px_32px_24px_28px_28px] lg:gap-x-1 " +
+    "lg:grid-cols-[20px_34px_minmax(0,1fr)_28px_30px_22px_26px_26px] lg:gap-x-1 " +
     "xl:grid-cols-[24px_42px_minmax(0,1fr)_32px_34px_26px_30px_30px] xl:gap-x-1";
   return (
     <div className="ag-standings-card overflow-hidden rounded-[var(--radius)]">
@@ -1132,19 +1252,19 @@ function StandingsGroup({
         <span className="ag-standings-rule" aria-hidden />
       </h3>
       {/* 表头与行卡内容对齐：左右内边距 = 行列表内边距 + 行卡内边距。 */}
-      <div className={`ag-standings-head ${cols} px-[14px] pb-2 pt-2.5 text-[9px] font-bold tracking-[0.08em] text-[var(--dim)] sm:px-[26px] sm:text-[13px] lg:px-[18px] lg:text-[11px] xl:px-[20px] xl:text-[11px]`}>
+      <div className={`ag-standings-head ${cols} px-[14px] pb-2 pt-2.5 text-[9px] font-bold tracking-[0.02em] text-[var(--dim)] sm:px-[26px] sm:text-[13px] sm:tracking-[0.08em] lg:px-[16px] lg:text-[10px] lg:tracking-[0.02em] xl:px-[20px] xl:text-[11px]`}>
         <span className="whitespace-nowrap text-center">排名</span>
-        <span className="text-center">队标</span>
+        <span className="whitespace-nowrap text-center">队标</span>
         <span className="pl-1 sm:pl-2 lg:pl-1 xl:pl-2">战队</span>
-        <span className="text-center">胜-负</span>
-        <span className="text-center">小局</span>
-        <span className="text-center">净胜</span>
-        <span className="text-center">积分</span>
-        <span className="text-center">升降</span>
+        <span className="whitespace-nowrap text-center">胜-负</span>
+        <span className="whitespace-nowrap text-center">小局</span>
+        <span className="whitespace-nowrap text-center">净胜</span>
+        <span className="whitespace-nowrap text-center">积分</span>
+        <span className="whitespace-nowrap text-center">升降</span>
       </div>
       {/* 每行一张内嵌小卡，行间留缝；分区交界（第 3、5 行）多拉开
           一段距离，S/A/B 三段靠呼吸感分开，不用粗线切。 */}
-      <ul className="flex flex-col gap-1.5 px-2 pb-3 pt-2 sm:px-3.5 lg:px-2.5 xl:px-3">
+      <ul className="flex flex-col gap-1.5 px-2 pb-3 pt-2 sm:px-3.5 lg:px-2 xl:px-3">
         {rows.map((row, i) => {
           const isAg = row.team === AG_TEAM.name;
           const theme = teamTheme(row.team);
@@ -1160,19 +1280,19 @@ function StandingsGroup({
             >
               {zone && <span className={`absolute bottom-2.5 left-0 top-2.5 w-[3px] rounded-full ${zone.bar}`} aria-hidden />}
               <span
-                className={`mx-auto flex h-5 w-[18px] items-center justify-center rounded-md text-[11px] font-black tabular-nums sm:h-8 sm:w-8 sm:rounded-lg sm:text-base lg:h-[22px] lg:w-[22px] lg:text-[13px] xl:h-6 xl:w-6 xl:text-sm ${zone ? zone.chip : "ag-tinted-chip text-[var(--dim)]"}`}
+                className={`mx-auto flex h-5 w-4 items-center justify-center rounded-md text-[11px] font-black tabular-nums sm:h-8 sm:w-8 sm:rounded-lg sm:text-base lg:h-5 lg:w-5 lg:text-[12px] xl:h-6 xl:w-6 xl:text-sm ${zone ? zone.chip : "ag-tinted-chip text-[var(--dim)]"}`}
                 style={{ "--chip-a": theme.primary, "--chip-b": theme.accent } as CSSProperties}
               >
                 {started ? row.rank : "–"}
               </span>
               {/* 队标单独一列，战队名字在它右边一列，整行不那么挤 */}
               <span className="flex items-center justify-center">
-                <TeamBadge theme={theme} size={{ base: 30, sm: 54, lg: 36, xl: 42 }} />
+                <TeamBadge theme={theme} size={{ base: 28, sm: 54, lg: 34, xl: 42 }} />
               </span>
               <span className="flex min-w-0 items-center gap-1.5 pl-1 sm:pl-2 lg:pl-1 xl:pl-2">
-                <span className={`min-w-0 truncate whitespace-nowrap text-xs font-black leading-tight sm:text-lg lg:text-[13px] xl:text-[15px] ${isAg ? "text-[#c4001f] dark:text-[#ff8fa0]" : ""}`}>{row.team}</span>
+                <span className={`min-w-0 truncate whitespace-nowrap text-xs font-black leading-tight sm:text-lg lg:text-[13px] xl:text-[15px] ${isAg ? "ag-standings-ag-name" : ""}`}>{row.team}</span>
                 {zone && (
-                  <span className={`${zone.tag} shrink-0 rounded-full px-1.5 py-px text-[10px] font-black leading-tight sm:text-[11px] lg:text-[10px]`}>
+                  <span className={`${zone.tag} shrink-0 rounded-full px-1.5 py-px text-[10px] font-black leading-tight sm:text-[11px] lg:hidden xl:inline-block xl:text-[10px]`}>
                     <span className="sm:hidden lg:inline xl:hidden">{zone.letter}</span>
                     <span className="hidden sm:inline lg:hidden xl:inline">{zone.letter}组</span>
                   </span>
@@ -1180,7 +1300,7 @@ function StandingsGroup({
               </span>
               <span className="text-center text-xs font-bold tabular-nums sm:text-base lg:text-[13px] xl:text-sm">{row.wins}-{row.losses}</span>
               <span className="text-center text-xs font-semibold tabular-nums text-[var(--dim)] sm:text-base lg:text-[13px] xl:text-sm">{row.gameWins}-{row.gameLosses}</span>
-              <span className={`text-center text-xs font-black tabular-nums sm:text-base lg:text-[13px] xl:text-sm ${row.net > 0 ? "text-[#1e8a3c] dark:text-[#4ade80]" : row.net < 0 ? "text-[#d94f68]" : "text-[var(--dim)]"}`}>
+              <span className={`text-center text-xs font-black tabular-nums sm:text-base lg:text-[13px] xl:text-sm ${row.net > 0 ? "ag-net-pos" : row.net < 0 ? "text-[#d94f68]" : "text-[var(--dim)]"}`}>
                 {row.net > 0 ? `+${row.net}` : row.net}
               </span>
               <span className="text-center">
@@ -1190,7 +1310,7 @@ function StandingsGroup({
               <span
                 className={`text-center text-[11px] font-black tabular-nums sm:text-base lg:text-[13px] xl:text-sm ${
                   row.rankDelta > 0
-                    ? "text-[#1e8a3c] dark:text-[#4ade80]"
+                    ? "ag-net-pos"
                     : row.rankDelta < 0
                       ? "text-[#d94f68]"
                       : "text-[var(--dim)]"
@@ -1578,7 +1698,6 @@ function MatchRow({
             [
               `radial-gradient(340px 160px at 102% -10%, ${opp.accent}26, transparent 62%)`,
               `radial-gradient(260px 140px at -4% 110%, ${opp.primary}1f, transparent 65%)`,
-              "repeating-linear-gradient(-55deg, rgba(255,255,255,0.14) 0 2px, transparent 2px 14px)",
               `linear-gradient(100deg, color-mix(in srgb, ${opp.primary} 16%, transparent) 0%, color-mix(in srgb, ${opp.primary} 6%, transparent) 55%, color-mix(in srgb, ${opp.accent} 8%, transparent) 100%)`,
               "linear-gradient(180deg, var(--cream-3), var(--cream-2))",
             ].join(", "),

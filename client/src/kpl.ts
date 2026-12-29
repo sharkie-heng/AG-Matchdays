@@ -2,7 +2,7 @@
 //
 // 官网接口 prod.comp.smoba.qq.com/leaguesite 会回显任意 Origin 并返回
 // Access-Control-Allow-Origin（2026-12-29 实测 ag-matchday.cn 与
-// wh12334.github.io 两个来源均可），所以浏览器可以直接跨域拉取，
+// sharkie-heng.github.io 两个来源均可），所以浏览器可以直接跨域拉取，
 // 不需要中转、也不需要定时抓取：页面打开期间按 App 里的轮询节奏
 // （直播/临开赛 10 秒、平时 30 秒）实时请求，比分与积分榜随之更新。
 // 积分榜计算与服务端 server/src/actions.ts 同一套规则（胜场 →

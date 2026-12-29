@@ -36,13 +36,13 @@ bun scripts/build-static.mjs          # 产物在 dist-static/
 
 1. 仓库 Settings → Pages → Build and deployment → Source 选
    **Deploy from a branch**，Branch 选 **gh-pages** / **(root)**，Save。
-2. 等一两分钟，站点在 `https://wh12334.github.io/AG-Matchdays/`
+2. 等一两分钟，站点在 `https://sharkie-heng.github.io/AG-Matchdays/`
    可达（绑了 CNAME 后会跳转到 ag-matchday.cn，DNS 没配好前
    打不开是正常的，配好下面第 3 步即可）。
 3. 域名 ag-matchday.cn 在 DNS 处添加记录（二选一，推荐 A 记录）：
    - A 记录 `@` → `185.199.108.153`、`185.199.109.153`、
      `185.199.110.153`、`185.199.111.153`（四条）
-   - 或 CNAME 记录 `@`/`www` → `wh12334.github.io`
+   - 或 CNAME 记录 `@`/`www` → `sharkie-heng.github.io`
      （根域名 CNAME 需要 DNS 服务商支持 ALIAS/ANAME）
 4. DNS 生效后在 Settings → Pages 确认 Custom domain 是
    `ag-matchday.cn`，等证书签发后勾选 Enforce HTTPS。
