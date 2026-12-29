@@ -375,7 +375,7 @@ export function App() {
           <p className="text-[13px] font-bold leading-relaxed text-[var(--dim)]">
             感谢 <span className="text-[var(--accent)]">Sharkie Muse</span>
             <span className="mx-2 opacity-50" aria-hidden>·</span>
-            版权 © 2026 AG-Matchday
+            版权 © 2026 AG-Matchday.cn
           </p>
           <p className="mt-1 text-xs font-semibold leading-relaxed text-[var(--dim)]">
             数据来源：KPL 官网
@@ -518,7 +518,7 @@ function SiteFooter({ open, onToggle }: { open: boolean; onToggle: () => void })
           rel="noreferrer"
           className="ag-footer-url relative z-10 mt-5 rounded-full px-6 py-2.5 text-xl font-black leading-tight tracking-wide xl:text-2xl"
         >
-          ag-matchday.cn
+          AG-Matchday.cn
         </a>
       </section>
 
