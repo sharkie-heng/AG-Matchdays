@@ -504,3 +504,14 @@ at 23:45. This supersedes the match-day standings gate above.
   粉红码点 #d61c4e 与白底不变，扫码对比度不受影响。
 - 按用户要求推送：源码（App.tsx / theme.css / DATA-PLAN.md）推 main，
   单文件静态站（AG_SINGLE_FILE=1）推 gh-pages，ag-matchday.cn 同步。
+
+### 菜单改版 + 鲨银小屋展开收起（2026-12-29 晚 edit）
+- 用户：最后三张加展开收起，菜单改为 首页 / 每日赛果 / 赛程安排 /
+  积分榜 / 鲨银小屋（相关比赛保留在首页内）。
+- 顶部菜单去掉「相关比赛」（区块仍在首页），末位加「鲨银小屋」，
+  点击先展开页脚三张卡再滚动到该区。
+- 页脚三张卡归为「鲨银小屋」板块，顶部入口条与赛程安排/积分榜
+  同款展开/收起，默认展开；收起时三张整组收走只留入口条。
+- 按用户要求推送 main + gh-pages，ag-matchday.cn 同步。
+- 站尾（鲨银小屋下方，收起时也保留）：感谢 Sharkie Muse · 版权
+  © 2026 Sharkie Heng / 数据来源：KPL 官网 · 非官方粉丝站。

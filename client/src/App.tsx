@@ -108,7 +108,7 @@ export function initTheme() {
  * 首页 / 相关比赛 / 每日赛果 / 赛程安排 / 积分榜锚点导航，
  * 最右深色/浅色模式切换。
  */
-function TopMenu() {
+function TopMenu({ onSharkYin }: { onSharkYin: () => void }) {
   const [theme, setTheme] = useState<"light" | "dark">(() =>
     document.documentElement.dataset.theme === "dark" ? "dark" : "light",
   );
@@ -140,12 +140,15 @@ function TopMenu() {
       // 存不了就只管这一次。
     }
   };
+  // 菜单：首页 / 每日赛果 / 赛程安排 / 积分榜 / 鲨银小屋。
+  // 相关比赛区块保留在首页内，只是不再占菜单位；鲨银小屋是
+  // 页脚三张卡，点菜单先展开再滚过去。
   const items = [
     { id: null, label: "首页" },
-    { id: "ag-related", label: "相关比赛" },
     { id: "ag-daily", label: "每日赛果" },
     { id: "ag-schedule", label: "赛程安排" },
     { id: "ag-standings", label: "积分榜" },
+    { id: "ag-shark-yin", label: "鲨银小屋" },
   ] as const;
   return (
     <nav aria-label="板块导航" className="ag-top-menu sticky top-2.5 z-40 mt-3 flex items-center gap-0.5 rounded-full p-1.5 sm:gap-2 sm:p-2">
@@ -154,11 +157,15 @@ function TopMenu() {
           key={item.label}
           type="button"
           className="ag-top-menu-item min-w-0 flex-1 whitespace-nowrap rounded-full px-1 py-2 text-[13px] font-black leading-none transition active:scale-[0.96] sm:px-2 sm:py-2.5 sm:text-[15px]"
-          onClick={() =>
-            item.id
-              ? document.getElementById(item.id)?.scrollIntoView({ behavior: "smooth", block: "start" })
-              : window.scrollTo({ top: 0, behavior: "smooth" })
-          }
+          onClick={() => {
+            if (item.id === "ag-shark-yin") {
+              onSharkYin();
+            } else if (item.id) {
+              document.getElementById(item.id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+            } else {
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+          }}
         >
           {item.label}
         </button>
@@ -191,6 +198,14 @@ export function App() {
   // 安排的战队图标跟着每秒被重绘，iPad 上看着就鬼畜抖动；秒级
   // 倒计时收进 NextMatch 自己里面跳，不再牵动下面的图标。
   const now = useNow(60_000);
+  // 鲨银小屋（页脚三张卡）展开/收起，默认展开；菜单点它先展开再滚过去。
+  const [footerOpen, setFooterOpen] = useState(true);
+  const openSharkYin = () => {
+    setFooterOpen(true);
+    requestAnimationFrame(() =>
+      document.getElementById("ag-shark-yin")?.scrollIntoView({ behavior: "smooth", block: "start" }),
+    );
+  };
   // KPL官网接口实时数据：页面打开期间持续轮询，不等定时刷新。
   // 有比赛直播中/临开赛（2小时内）每10秒一轮，比分一变每日赛果
   // 立刻更新、比赛一打完积分榜立刻跟上；平时每30秒一轮盯赛程
@@ -233,7 +248,7 @@ export function App() {
       <div className="ag-page-glow" aria-hidden />
       <SafeAreaTopScrim backgroundColor="var(--bg)" />
       <main className="relative mx-auto w-full max-w-[1600px] px-3 pb-12 sm:px-5 lg:px-8">
-        <TopMenu />
+        <TopMenu onSharkYin={openSharkYin} />
         <header className="ag-rise ag-banner relative mt-3 overflow-hidden rounded-[22px] text-[#f2f3f5]">
           {/* Official 2027 KPL春季赛定妆照 (2026-12-28, KPL官方发布) as the
               banner backdrop, title over the darkened foot of the poster. */}
@@ -354,7 +369,20 @@ export function App() {
 
           </div>
         )}
-        <SiteFooter />
+        <SiteFooter open={footerOpen} onToggle={() => setFooterOpen((v) => !v)} />
+        {/* 站尾：感谢 + 版权 + 数据来源声明，鲨银小屋收起时也保留。 */}
+        <footer className="mt-8 pb-2 text-center">
+          <p className="text-[13px] font-bold leading-relaxed text-[var(--dim)]">
+            感谢 <span className="text-[var(--accent)]">Sharkie Muse</span>
+            <span className="mx-2 opacity-50" aria-hidden>·</span>
+            版权 © 2026 Sharkie Heng
+          </p>
+          <p className="mt-1 text-xs font-semibold leading-relaxed text-[var(--dim)]">
+            数据来源：KPL 官网
+            <span className="mx-2 opacity-50" aria-hidden>·</span>
+            非官方粉丝站
+          </p>
+        </footer>
       </main>
     </div>
   );
@@ -368,9 +396,28 @@ export function App() {
  * 整框铺满、微微晃动（不要静态贴纸），名字下放「联系我」和
  * GitHub：/ 微信：联系方式。手机上三张上下排、一样宽。
  */
-function SiteFooter() {
+function SiteFooter({ open, onToggle }: { open: boolean; onToggle: () => void }) {
   return (
-    <footer className="mt-6 grid grid-cols-1 items-stretch gap-3 sm:gap-4 md:grid-cols-3">
+    <section id="ag-shark-yin" aria-label="鲨银小屋" className="mt-6 scroll-mt-[76px]">
+      {/* 鲨银小屋入口条：和赛程安排/积分榜一样的展开收起，
+          收起时三张卡整组收走，只留这条。 */}
+      <button
+        type="button"
+        onClick={onToggle}
+        aria-expanded={open}
+        aria-label={open ? "收起鲨银小屋" : "展开鲨银小屋"}
+        className="ag-entry-btn mb-3 flex w-full items-center justify-between gap-3 rounded-[var(--radius)] px-4 py-3 text-left shadow-[var(--shadow-sm)] transition active:scale-[0.99]"
+      >
+        <span className="shrink-0 text-sm font-black">鲨银小屋</span>
+        <span className="ag-expand-chip flex shrink-0 items-center gap-0.5 rounded-full px-2.5 py-1 text-xs font-black leading-none">
+          {open ? "收起" : "展开"}
+          <svg viewBox="0 0 24 24" className={`h-3 w-3 transition-transform ${open ? "rotate-180" : ""}`} fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </span>
+      </button>
+      {open && (
+    <footer className="grid grid-cols-1 items-stretch gap-3 sm:gap-4 md:grid-cols-3">
       {/* 左：AG 官方队标 + 液态玻璃 */}
       <section
         className="ag-footer-qr ag-footer-side ag-footer-fill ag-rise relative order-1 flex h-full min-h-[360px] md:min-h-[450px] xl:min-h-[490px] flex-col items-center justify-center gap-4 overflow-hidden rounded-[var(--radius)] px-4 py-6 text-center"
@@ -506,8 +553,9 @@ function SiteFooter() {
           </div>
         </div>
       </section>
-
     </footer>
+      )}
+    </section>
   );
 }
 
