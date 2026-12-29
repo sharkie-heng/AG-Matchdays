@@ -515,3 +515,15 @@ at 23:45. This supersedes the match-day standings gate above.
 - 按用户要求推送 main + gh-pages，ag-matchday.cn 同步。
 - 站尾（鲨银小屋下方，收起时也保留）：感谢 Sharkie Muse · 版权
   © 2026 AG-Matchday.cn / 数据来源：KPL 官网 · 非官方粉丝站。
+
+### 积分榜 S/A/B 组标题恢复 + 全面检查推送（2026-12-29 晚 edit）
+- 用户：SAB 组标题没了，恢复并推送；全面查问题一起推送。
+- 原因：S/A/B 只是行内小标，且 lg 三列（iPad 横屏）时被隐藏。
+  改为每组每段上方一行标题「S组 1–2名 / A组 3–4名 / B组 5–6名」
+  （金/蓝/绿小牌 + 同色细线），所有宽度都显示；行内小标移除，
+  队名宽度不受影响。深色模式同套标题可读。
+- 全面检查：审计通过（无控制台错误/破图/手机溢出），探针实测
+  手机与桌面展开积分榜、赛程安排、鲨银小屋、深色切换、菜单
+  跳转均正常，页脚 AG-Matchday.cn 大小写与版权行无误。
+- 按用户要求推送：源码（App.tsx / theme.css / DATA-PLAN.md）推
+  main，单文件静态站推 gh-pages，ag-matchday.cn 同步。

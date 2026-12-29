@@ -1128,7 +1128,17 @@ button.ag-soft-chip:enabled:hover {
     inset 0 1px 0 rgba(248, 255, 251, 0.95),
     0 4px 10px -6px rgba(15, 140, 105, 0.55);
 }
-/* 队名旁 S/A/B 小标：半透明浅底 + 描边，安静地标明分区。 */
+/* S组 / A组 / B组段标题旁的细线：同色向右淡出，收住标题行。 */
+.ag-zone-rule-s {
+  background: linear-gradient(90deg, rgba(201, 155, 32, 0.55), rgba(245, 197, 24, 0.12) 88%);
+}
+.ag-zone-rule-a {
+  background: linear-gradient(90deg, rgba(47, 127, 224, 0.5), rgba(110, 165, 240, 0.12) 88%);
+}
+.ag-zone-rule-b {
+  background: linear-gradient(90deg, rgba(18, 150, 110, 0.5), rgba(95, 205, 165, 0.12) 88%);
+}
+/* S/A/B 组标题小牌：半透明浅底 + 描边，安静地标明分区。 */
 .ag-zone-tag-s {
   color: #8a5f00;
   background: rgba(255, 246, 214, 0.6);

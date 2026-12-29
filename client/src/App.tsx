@@ -1305,17 +1305,18 @@ function StandingsGroup({
   const started = rows.some((r) => r.played > 0);
   // S/A/B 分区按当前排列顺序直接上色，不等开赛：每组前两行 S
   // （金）、三四行 A（蓝）、五六行 B（绿）。克制上色——分区色只
-  // 从行卡左侧淡淡晕开，排名牌与 S/A/B 小标用同色描边款，左缘
-  // 一根细色柱；分区交界靠行距拉开分段，不再整行涂满色带。
-  // 开赛后名次一变，颜色跟着行走。仅第一轮有 S/A/B 晋级分区。
+  // 从行卡左侧淡淡晕开，排名牌用同色描边款，左缘一根细色柱；
+  // 每段上方一行「S组 / A组 / B组」标题（所有宽度都显示，含
+  // iPad 横屏三列），不再整行涂满色带。开赛后名次一变，颜色
+  // 跟着行走。仅第一轮有 S/A/B 晋级分区。
   const zoneOf = (rank: number) =>
     stage !== "常规赛第一轮"
       ? null
       : rank <= 2
-        ? { letter: "S", chip: "ag-rank-s", row: "ag-zone-row-s", bar: "ag-zone-bar-s", tag: "ag-zone-tag-s" }
+        ? { letter: "S", range: "1–2名", chip: "ag-rank-s", row: "ag-zone-row-s", bar: "ag-zone-bar-s", tag: "ag-zone-tag-s", rule: "ag-zone-rule-s" }
         : rank <= 4
-          ? { letter: "A", chip: "ag-rank-a", row: "ag-zone-row-a", bar: "ag-zone-bar-a", tag: "ag-zone-tag-a" }
-          : { letter: "B", chip: "ag-rank-b", row: "ag-zone-row-b", bar: "ag-zone-bar-b", tag: "ag-zone-tag-b" };
+          ? { letter: "A", range: "3–4名", chip: "ag-rank-a", row: "ag-zone-row-a", bar: "ag-zone-bar-a", tag: "ag-zone-tag-a", rule: "ag-zone-rule-a" }
+          : { letter: "B", range: "5–6名", chip: "ag-rank-b", row: "ag-zone-row-b", bar: "ag-zone-bar-b", tag: "ag-zone-tag-b", rule: "ag-zone-rule-b" };
   // Column widths per width band: phone compact; sm–lg single column
   // (iPad with the sidebar open / portrait) spreads the stat columns
   // across the card so the middle isn't empty; lg three columns
@@ -1323,8 +1324,9 @@ function StandingsGroup({
   // get wide gaps + wider stat columns so nothing feels crowded.
   // Seven columns: 排名 | 队标 (logo on its own) | 战队 | 胜-负 | 小局 |
   // 净胜 | 积分 — the name sits in its own column right of the badge.
-  // 三列（lg）时卡片窄：数据列收窄、分区小标隐藏（分区色还在），
-  // 把宽度全让给队名，长队名（武汉eStarPro/成都AG超玩会）不截断；
+  // 三列（lg）时卡片窄：数据列收窄，把宽度全让给队名，
+  // 长队名（武汉eStarPro/成都AG超玩会）不截断；S/A/B 组标题
+  // 在每段上方单独一行，不占行内宽度；
   // 表头字号同步收小、字距收紧，标签不互相压。
   const cols =
     "grid grid-cols-[16px_28px_minmax(0,1fr)_24px_26px_20px_22px_22px] items-center gap-x-[2px] " +
@@ -1349,22 +1351,34 @@ function StandingsGroup({
         <span className="whitespace-nowrap text-center">积分</span>
         <span className="whitespace-nowrap text-center">升降</span>
       </div>
-      {/* 每行一张内嵌小卡，行间留缝；分区交界（第 3、5 行）多拉开
-          一段距离，S/A/B 三段靠呼吸感分开，不用粗线切。 */}
+      {/* 每行一张内嵌小卡，行间留缝；每段（第 1、3、5 行）上方
+          一行 S组 / A组 / B组标题，标题行同时把三段分开。 */}
       <ul className="flex flex-col gap-1.5 px-2 pb-3 pt-2 sm:px-3.5 lg:px-2 xl:px-3">
         {rows.map((row, i) => {
           const isAg = row.team === AG_TEAM.name;
           const theme = teamTheme(row.team);
           const zone = zoneOf(row.rank);
-          const segmentGap = zone && (i === 2 || i === 4) ? "mt-2.5" : "";
+          const showZoneTitle = zone !== null && (i === 0 || i === 2 || i === 4);
           return (
-            <li
-              key={row.team}
-              // AG 行只队名标红 + 一道轻微流光扫过区分，不加红晕/红框。
-              className={`ag-standing-row relative ${cols} rounded-[14px] px-1.5 py-2 sm:px-3 sm:py-3 lg:px-2 lg:py-2.5 ${segmentGap} ${isAg ? "ag-standings-ag-shimmer " : ""}${
-                zone ? zone.row : ""
-              }`}
-            >
+            <Fragment key={row.team}>
+              {showZoneTitle && zone && (
+                <li
+                  aria-label={`${zone.letter}组，${zone.range}`}
+                  className={`flex items-center gap-2 px-1 ${i === 0 ? "mt-0.5" : "mt-2.5"}`}
+                >
+                  <span className={`${zone.tag} shrink-0 rounded-full px-2 py-0.5 text-[11px] font-black leading-tight tracking-wide sm:text-xs lg:text-[11px] xl:text-xs`}>
+                    {zone.letter}组
+                  </span>
+                  <span className="shrink-0 text-[10px] font-bold tabular-nums text-[var(--dim)] sm:text-[11px]">{zone.range}</span>
+                  <span className={`${zone.rule} h-px flex-1 rounded-full`} aria-hidden />
+                </li>
+              )}
+              <li
+                // AG 行只队名标红 + 一道轻微流光扫过区分，不加红晕/红框。
+                className={`ag-standing-row relative ${cols} rounded-[14px] px-1.5 py-2 sm:px-3 sm:py-3 lg:px-2 lg:py-2.5 ${isAg ? "ag-standings-ag-shimmer " : ""}${
+                  zone ? zone.row : ""
+                }`}
+              >
               {zone && <span className={`absolute bottom-2.5 left-0 top-2.5 w-[3px] rounded-full ${zone.bar}`} aria-hidden />}
               <span
                 className={`mx-auto flex h-5 w-4 items-center justify-center rounded-md text-[11px] font-black tabular-nums sm:h-8 sm:w-8 sm:rounded-lg sm:text-base lg:h-5 lg:w-5 lg:text-[12px] xl:h-6 xl:w-6 xl:text-sm ${zone ? zone.chip : "ag-tinted-chip text-[var(--dim)]"}`}
@@ -1378,12 +1392,6 @@ function StandingsGroup({
               </span>
               <span className="flex min-w-0 items-center gap-1.5 pl-1 sm:pl-2 lg:pl-1 xl:pl-2">
                 <span className={`min-w-0 truncate whitespace-nowrap text-xs font-black leading-tight sm:text-lg lg:text-[13px] xl:text-[15px] ${isAg ? "ag-standings-ag-name" : ""}`}>{row.team}</span>
-                {zone && (
-                  <span className={`${zone.tag} shrink-0 rounded-full px-1.5 py-px text-[10px] font-black leading-tight sm:text-[11px] lg:hidden xl:inline-block xl:text-[10px]`}>
-                    <span className="sm:hidden lg:inline xl:hidden">{zone.letter}</span>
-                    <span className="hidden sm:inline lg:hidden xl:inline">{zone.letter}组</span>
-                  </span>
-                )}
               </span>
               <span className="text-center text-xs font-bold tabular-nums sm:text-base lg:text-[13px] xl:text-sm">{row.wins}-{row.losses}</span>
               <span className="text-center text-xs font-semibold tabular-nums text-[var(--dim)] sm:text-base lg:text-[13px] xl:text-sm">{row.gameWins}-{row.gameLosses}</span>
@@ -1412,7 +1420,8 @@ function StandingsGroup({
               >
                 {row.rankDelta > 0 ? `▲${row.rankDelta}` : row.rankDelta < 0 ? `▼${-row.rankDelta}` : "—"}
               </span>
-            </li>
+              </li>
+            </Fragment>
           );
         })}
       </ul>
