@@ -373,7 +373,7 @@ function SiteFooter() {
     <footer className="mt-6 grid grid-cols-1 items-stretch gap-3 sm:gap-4 md:grid-cols-3">
       {/* 左：AG 官方队标 + 液态玻璃 */}
       <section
-        className="ag-footer-qr ag-footer-side ag-rise relative order-2 flex h-full min-h-[360px] md:min-h-[450px] xl:min-h-[490px] flex-col items-center justify-center gap-3 overflow-hidden rounded-[var(--radius)] px-4 py-5 text-center md:order-1"
+        className="ag-footer-qr ag-footer-side ag-rise relative order-1 flex h-full min-h-[360px] md:min-h-[450px] xl:min-h-[490px] flex-col items-center justify-center gap-3 overflow-hidden rounded-[var(--radius)] px-4 py-5 text-center"
         style={{ animationDelay: "240ms" }}
         aria-label="成都AG超玩会"
       >
@@ -401,7 +401,7 @@ function SiteFooter() {
       </section>
       {/* 中：二维码 + 网址 */}
       <section
-        className="ag-footer-qr ag-rise order-1 flex h-full min-h-[360px] md:min-h-[450px] xl:min-h-[490px] w-full flex-col items-center justify-center rounded-[var(--radius)] px-5 py-5 text-center md:order-2"
+        className="ag-footer-qr ag-rise order-2 flex h-full min-h-[360px] md:min-h-[450px] xl:min-h-[490px] w-full flex-col items-center justify-center rounded-[var(--radius)] px-5 py-5 text-center"
         style={{ animationDelay: "300ms" }}
       >
         <a

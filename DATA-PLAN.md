@@ -481,3 +481,11 @@ at 23:45. This supersedes the match-day standings gate above.
   （单文件 index.html 2.0MB + CNAME + .nojekyll）。ag-matchday.cn
   已部署并实测与本地构建逐字节一致（sha256 d14a0ab6…），页脚含
   GitHub：sharkie-heng / 微信：Sharkie_Heng，名言与 wh12334 均无。
+
+### 手机版页脚顺序与电脑一致（2026-12-29 晚 edit）
+- 用户手机上看到页脚顺序是二维码、AG、吉祥物（手机版原设计把
+  二维码放第一），要求改成和电脑版一样：AG、二维码、吉祥物。
+  App.tsx 页脚 AG 卡 order-2→order-1、二维码卡 order-1→order-2，
+  去掉 md:order 覆盖，三端统一 AG / 二维码 / 阿银×Sharkie Heng。
+- 按用户要求推送：源码推 main，单文件静态站推 gh-pages，
+  ag-matchday.cn 同步更新。
