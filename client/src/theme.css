@@ -1194,20 +1194,15 @@ button.ag-soft-chip:enabled:hover {
   }
 }
 
-/* 每日赛果 / 赛程安排每行背景：晕染风格参照相关比赛（soft 版
-   MatchRow），每行自带磨砂奶玻璃底、独立成卡。区别只是相关
-   比赛晕一支对手队，这里左右两边
-   不同颜色、分别按左右战队 logo 的颜色（--team1/--team2 传的
-   是 logo 采样色 frame）：左队色从左缘浓浓晕起、向中间淡下去，
-   右队色从右缘晕起，正中两色各半相融、过渡不断层；两上角再
-   各有一团该队 logo 色的光晕，跟相关比赛右上角那团同款。浓度
-   要像相关比赛那样分明（之前 16% 太淡太糊，看不出左右两色），
-   边缘给到 34%，深色字压在上面仍读得清。 */
+/* 每日赛果 / 赛程安排每行背景（新方案）：奶白底打底，左右队色
+   只淡淡晕染——左队色从左缘轻轻晕起、向中间化开，右队色从
+   右缘晕起，正中几乎回到奶白；两上角各一团很淡的队色光。
+   描边细细一圈、左右带各自队色。整体清爽，不再整行泛色。 */
 .ag-league-row {
-  --wash-edge: 34%;
-  --wash-shoulder: 21%;
-  --wash-center: 11%;
-  --glow: 30%;
+  --wash-edge: 15%;
+  --wash-shoulder: 9%;
+  --wash-center: 4%;
+  --glow: 14%;
   --row-bg:
     radial-gradient(340px 160px at -2% -10%, color-mix(in srgb, var(--team1-accent) var(--glow), transparent), transparent 62%),
     radial-gradient(340px 160px at 102% -10%, color-mix(in srgb, var(--team2-accent) var(--glow), transparent), transparent 62%),
@@ -1227,21 +1222,26 @@ button.ag-soft-chip:enabled:hover {
   /* 卡面层次：顶部镜面光带 + 斜向光泽 + 极淡斜纹 + 奶玻璃底，
      底边同色压暗；描边左右队色、中间提亮相融；落影左右各带
      一团对应队色的光，卡片像浮在两队色光上，不再平涂。 */
+  /* 液态玻璃：半透明奶白底 + 背后模糊，顶缘一道折射高光、
+     左上/右上两点镜面亮斑，边缘柔和不生硬。 */
   --row-sheen:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 40%),
-    linear-gradient(105deg, transparent 28%, rgba(255, 255, 255, 0.16) 47%, transparent 64%),
-    repeating-linear-gradient(-55deg, rgba(140, 80, 80, 0.022) 0 1px, transparent 1px 8px);
-  --row-base: linear-gradient(180deg, rgba(255, 248, 240, 0.95) 0%, rgba(255, 242, 238, 0.90) 52%, rgba(255, 236, 234, 0.88) 100%);
+    radial-gradient(180px 70px at 8% -12%, rgba(255, 255, 255, 0.85), transparent 70%),
+    radial-gradient(180px 70px at 92% -12%, rgba(255, 255, 255, 0.7), transparent 70%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0) 42%),
+    linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.22) 48%, transparent 64%);
+  --row-base: linear-gradient(180deg, rgba(255, 253, 249, 0.78) 0%, rgba(255, 250, 243, 0.68) 55%, rgba(255, 247, 239, 0.62) 100%);
   --row-border: linear-gradient(
     100deg,
-    color-mix(in srgb, var(--team1) 62%, #ffffff) 0%,
-    color-mix(in srgb, var(--team1) 38%, #ffffff) 30%,
-    color-mix(in srgb, color-mix(in srgb, var(--team1) 50%, var(--team2)) 34%, #ffffff) 50%,
-    color-mix(in srgb, var(--team2) 38%, #ffffff) 70%,
-    color-mix(in srgb, var(--team2) 62%, #ffffff) 100%
+    color-mix(in srgb, var(--team1) 36%, #ffffff) 0%,
+    color-mix(in srgb, var(--team1) 22%, #ffffff) 30%,
+    color-mix(in srgb, color-mix(in srgb, var(--team1) 50%, var(--team2)) 20%, #ffffff) 50%,
+    color-mix(in srgb, var(--team2) 22%, #ffffff) 70%,
+    color-mix(in srgb, var(--team2) 36%, #ffffff) 100%
   );
-  border: 1.5px solid transparent;
-  border-radius: 18px;
+  border: 1px solid transparent;
+  border-radius: 20px;
+  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  backdrop-filter: blur(18px) saturate(1.5);
   background:
     var(--row-extra),
     var(--row-sheen),
@@ -1249,12 +1249,30 @@ button.ag-soft-chip:enabled:hover {
     var(--row-base) padding-box,
     var(--row-border) border-box;
   box-shadow:
-    inset 0 1px 0 rgba(255, 252, 244, 0.95),
-    inset 0 -1px 0 rgba(150, 80, 85, 0.14),
-    inset 0 -16px 24px -20px rgba(150, 80, 85, 0.45),
-    -14px 14px 28px -20px color-mix(in srgb, var(--team1) 55%, transparent),
-    14px 14px 28px -20px color-mix(in srgb, var(--team2) 55%, transparent),
-    0 14px 30px -18px rgba(150, 70, 80, 0.5);
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.45),
+    inset 1px 0 0 rgba(255, 255, 255, 0.35),
+    inset -1px 0 0 rgba(255, 255, 255, 0.35),
+    inset 0 12px 22px -16px rgba(255, 255, 255, 0.9),
+    inset 0 -14px 24px -18px color-mix(in srgb, color-mix(in srgb, var(--team1) 50%, var(--team2)) 26%, transparent),
+    0 10px 26px -14px rgba(150, 90, 85, 0.42),
+    0 2px 8px -4px rgba(150, 90, 85, 0.22);
+}
+/* 液态玻璃折射边：内圈一层极细的亮边，顶部最亮、向两边和
+   底部化开，像光在玻璃边缘折射；只压边缘，不遮字。 */
+.ag-league-row::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  padding: 1px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.18) 34%, rgba(255, 255, 255, 0.05) 62%, rgba(255, 255, 255, 0.38));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
 }
 /* 不给行加 hover filter：iPad 触摸滚动时 hover 在行间跳，
    整行（含两队图标）反复套滤镜重绘，就是鬼畜抖动。 */
@@ -1262,11 +1280,11 @@ button.ag-soft-chip:enabled:hover {
    普通行浓一小档、中央一团很淡的金色光晕、左边红金渐变竖条，
    还有一道慢慢扫过的光（跟下一场海报同一个节奏，但更轻）。 */
 .ag-league-row-ag {
-  --wash-edge: 40%;
-  --wash-shoulder: 25%;
-  --wash-center: 13%;
-  --glow: 34%;
-  --row-extra: radial-gradient(380px 160px at 50% 55%, rgba(245, 197, 24, 0.12), transparent 72%);
+  --wash-edge: 19%;
+  --wash-shoulder: 11%;
+  --wash-center: 5%;
+  --glow: 17%;
+  --row-extra: radial-gradient(380px 160px at 50% 55%, rgba(245, 197, 24, 0.07), transparent 72%);
 }
 .ag-league-row-ag::after {
   content: "";
@@ -1290,9 +1308,9 @@ button.ag-soft-chip:enabled:hover {
   box-shadow: 2px 0 12px rgba(230, 0, 35, 0.45);
 }
 .ag-league-row-live {
-  --wash-edge: 38%;
-  --wash-shoulder: 24%;
-  --wash-center: 12%;
+  --wash-edge: 18%;
+  --wash-shoulder: 11%;
+  --wash-center: 5%;
 }
 
 /* 时间牌：颜色与展开/收起、计数、左右箭头标签统一——浅粉底
@@ -1301,6 +1319,14 @@ button.ag-soft-chip:enabled:hover {
 .ag-time-chip {
   border-radius: 10px;
   padding: 6px 2px;
+}
+/* 行内时间牌跟新方案走：奶白底 + 细描边，红字保留。 */
+.ag-league-row .ag-time-chip {
+  background: linear-gradient(180deg, #fffdf9, #fff6ec);
+  box-shadow:
+    inset 0 0 0 1px rgba(230, 0, 35, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 4px 10px -8px rgba(150, 80, 80, 0.5);
 }
 @media (min-width: 640px) {
   .ag-time-chip {
@@ -1323,13 +1349,13 @@ button.ag-soft-chip:enabled:hover {
   color: color-mix(in srgb, var(--text) 62%, var(--dim));
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 46%),
-    radial-gradient(120% 170% at 0% 50%, color-mix(in srgb, var(--team1) 22%, transparent), transparent 64%),
-    radial-gradient(120% 170% at 100% 50%, color-mix(in srgb, var(--team2) 22%, transparent), transparent 64%),
+    radial-gradient(120% 170% at 0% 50%, color-mix(in srgb, var(--team1) 13%, transparent), transparent 64%),
+    radial-gradient(120% 170% at 100% 50%, color-mix(in srgb, var(--team2) 13%, transparent), transparent 64%),
     linear-gradient(
       100deg,
-      color-mix(in srgb, var(--team1) 12%, var(--cream-1)) 0%,
-      color-mix(in srgb, color-mix(in srgb, var(--team1) 50%, var(--team2)) 7%, var(--cream-3)) 50%,
-      color-mix(in srgb, var(--team2) 12%, var(--cream-2)) 100%
+      color-mix(in srgb, var(--team1) 7%, #fffaf2) 0%,
+      color-mix(in srgb, color-mix(in srgb, var(--team1) 50%, var(--team2)) 4%, #fffdf8) 50%,
+      color-mix(in srgb, var(--team2) 7%, #fffaf2) 100%
     );
   box-shadow:
     inset 0 0 0 1px color-mix(in srgb, color-mix(in srgb, var(--team1) 50%, var(--team2)) 18%, transparent),
@@ -1374,12 +1400,12 @@ button.ag-soft-chip:enabled:hover {
   color: color-mix(in srgb, var(--text) 55%, var(--dim));
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 46%),
-    radial-gradient(130% 170% at 0% 0%, color-mix(in srgb, var(--team1) 17%, transparent), transparent 60%),
-    radial-gradient(130% 170% at 100% 100%, color-mix(in srgb, var(--team2) 15%, transparent), transparent 62%),
+    radial-gradient(130% 170% at 0% 0%, color-mix(in srgb, var(--team1) 10%, transparent), transparent 60%),
+    radial-gradient(130% 170% at 100% 100%, color-mix(in srgb, var(--team2) 9%, transparent), transparent 62%),
     linear-gradient(
       112deg,
-      color-mix(in srgb, var(--team1) 8%, var(--cream-1)) 0%,
-      color-mix(in srgb, var(--team2) 8%, var(--cream-2)) 100%
+      color-mix(in srgb, var(--team1) 5%, #fffaf2) 0%,
+      color-mix(in srgb, var(--team2) 5%, #fffaf2) 100%
     );
   box-shadow:
     inset 0 0 0 1px color-mix(in srgb, var(--team2) 17%, transparent),
@@ -1428,36 +1454,42 @@ button.ag-soft-chip:enabled:hover {
   .ag-league-row {
     /* 深色下同一套左右过渡，logo 色晕得再浓一档才分得开；
        卡片底换深梅色，描边队色少掺白、更亮一档。 */
-    --wash-edge: 42%;
-    --wash-shoulder: 27%;
-    --wash-center: 14%;
-    --glow: 34%;
+    --wash-edge: 24%;
+    --wash-shoulder: 15%;
+    --wash-center: 7%;
+    --glow: 19%;
     --row-sheen:
       linear-gradient(180deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0) 40%),
       linear-gradient(105deg, transparent 28%, rgba(255, 255, 255, 0.06) 47%, transparent 64%),
       repeating-linear-gradient(-55deg, rgba(255, 220, 220, 0.025) 0 1px, transparent 1px 8px);
-    --row-base: linear-gradient(180deg, rgba(255, 240, 238, 0.14) 0%, rgba(255, 235, 235, 0.09) 52%, rgba(255, 232, 232, 0.07) 100%);
+    --row-base: linear-gradient(180deg, rgba(255, 240, 238, 0.16) 0%, rgba(255, 235, 235, 0.10) 52%, rgba(255, 232, 232, 0.08) 100%);
     --row-border: linear-gradient(
       100deg,
-      color-mix(in srgb, var(--team1) 72%, #ffffff) 0%,
-      color-mix(in srgb, color-mix(in srgb, var(--team1) 50%, var(--team2)) 60%, #ffffff) 50%,
-      color-mix(in srgb, var(--team2) 72%, #ffffff) 100%
+      color-mix(in srgb, var(--team1) 48%, #ffffff) 0%,
+      color-mix(in srgb, color-mix(in srgb, var(--team1) 50%, var(--team2)) 34%, #ffffff) 50%,
+      color-mix(in srgb, var(--team2) 48%, #ffffff) 100%
     );
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.10),
       0 14px 28px -16px rgba(0, 0, 0, 0.7);
   }
   .ag-league-row-ag {
-    --wash-edge: 48%;
-    --wash-shoulder: 31%;
-    --wash-center: 16%;
-    --glow: 38%;
+    --wash-edge: 28%;
+    --wash-shoulder: 18%;
+    --wash-center: 8%;
+    --glow: 22%;
     --row-extra: radial-gradient(380px 160px at 50% 55%, rgba(245, 197, 24, 0.10), transparent 72%);
   }
   .ag-league-row-live {
-    --wash-edge: 46%;
-    --wash-shoulder: 30%;
-    --wash-center: 15%;
+    --wash-edge: 27%;
+    --wash-shoulder: 17%;
+    --wash-center: 8%;
+  }
+  .ag-league-row .ag-time-chip {
+    background: linear-gradient(180deg, rgba(255, 240, 238, 0.16), rgba(255, 235, 235, 0.09));
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 150, 165, 0.32),
+      inset 0 1px 0 rgba(255, 255, 255, 0.12);
   }
   /* AG 状态牌红字提亮一档才读得清。 */
   .ag-status-ag {
