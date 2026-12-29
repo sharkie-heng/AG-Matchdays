@@ -29,19 +29,95 @@ bun scripts/build-static.mjs          # 产物在 dist-static/
 
 ## 上线（GitHub Pages + 自定义域名）
 
+### 方式一：gh-pages 分支（已准备好，选完即上线）
+
+整站已打成单个 `index.html`（图片/字体内嵌）推到 `gh-pages`
+分支，根目录带 `CNAME`。只需：
+
 1. 仓库 Settings → Pages → Build and deployment → Source 选
-   **GitHub Actions**。
-2. push 到 main（或在 Actions 页手动 Run workflow），等
-   "Deploy to GitHub Pages" 跑完，站点先在
-   `https://wh12334.github.io/AG-Matchdays/` 可达。
+   **Deploy from a branch**，Branch 选 **gh-pages** / **(root)**，Save。
+2. 等一两分钟，站点在 `https://wh12334.github.io/AG-Matchdays/`
+   可达（绑了 CNAME 后会跳转到 ag-matchday.cn，DNS 没配好前
+   打不开是正常的，配好下面第 3 步即可）。
 3. 域名 ag-matchday.cn 在 DNS 处添加记录（二选一，推荐 A 记录）：
    - A 记录 `@` → `185.199.108.153`、`185.199.109.153`、
      `185.199.110.153`、`185.199.111.153`（四条）
    - 或 CNAME 记录 `@`/`www` → `wh12334.github.io`
      （根域名 CNAME 需要 DNS 服务商支持 ALIAS/ANAME）
-4. DNS 生效后在 Settings → Pages 填 Custom domain
-   `ag-matchday.cn`（产物里已带 CNAME 文件），等证书签发后
-   勾选 Enforce HTTPS。
+4. DNS 生效后在 Settings → Pages 确认 Custom domain 是
+   `ag-matchday.cn`，等证书签发后勾选 Enforce HTTPS。
+
+以后改了源码重新发布：`AG_SINGLE_FILE=1 bun scripts/build-static.mjs`
+生成 `dist-single/`，把其中的 `index.html`、`CNAME`、`.nojekyll`
+更新到 gh-pages 分支即可（或让 Muse 推）。
+
+### 方式二：GitHub Actions 自动部署（push main 自动发版）
+
+Muse 的 GitHub App 没有写 workflow 文件的权限，所以
+`.github/workflows/deploy-pages.yml` 需要在 GitHub 网页上手动建
+一次：仓库页 Add file → Create new file，文件名填
+`.github/workflows/deploy-pages.yml`，内容粘贴下面这段，提交后
+把 Settings → Pages 的 Source 改选 **GitHub Actions**，之后每次
+push 到 main 自动构建部署（数据是浏览器实时直连的，不需要
+定时任务）。
+
+```yaml
+# 部署到 GitHub Pages（自定义域名 ag-matchday.cn，CNAME 由构建脚本写入产物）。
+#
+# 首次使用前需要在仓库 Settings → Pages 里把 Source 选为
+# "GitHub Actions"，之后每次 push 到 main 都会自动构建部署，
+# 也可以在 Actions 页手动 Run workflow。
+#
+# 数据是浏览器直连 KPL 官网接口实时拉的（见 client/src/kpl.ts），
+# 不需要定时任务刷新数据；这里只负责发版。
+
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.10
+      # 根 package.json 是 Muse 面板版（含本地 file: 依赖），
+      # 静态构建用 package.static.json 的依赖清单。
+      - name: Use static dependency manifest
+        run: cp package.static.json package.json
+      - name: Install dependencies
+        run: bun install
+      - name: Build static site
+        run: bun scripts/build-static.mjs
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist-static
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+```
 
 ## 二进制资源
 

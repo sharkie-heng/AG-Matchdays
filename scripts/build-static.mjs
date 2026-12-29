@@ -18,7 +18,11 @@ import tailwindPlugin from "bun-plugin-tailwind";
 import { decodeAssets } from "./assets.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const outdir = join(root, "dist-static");
+// AG_SINGLE_FILE=1：整站打成单个 index.html（图片内嵌 data URI），
+// 推到 gh-pages 分支即可上线，不依赖 Actions。默认多文件产物
+// dist-static/ 给 Actions 部署用。
+const SINGLE = process.env.AG_SINGLE_FILE === "1";
+const outdir = join(root, SINGLE ? "dist-single" : "dist-static");
 
 // 仓库里图片/字体是 base64 文本（assets-b64/），先还原缺失的。
 await decodeAssets();
@@ -35,6 +39,20 @@ const spaceSdkShim = {
   },
 };
 
+// 单文件模式：图片内嵌为 data URI（Bun 的 dataurl loader 对
+// png/webp 返回空串，实测不可用，故自己读文件拼）。
+const inlineImages = {
+  name: "inline-images",
+  setup(build) {
+    build.onLoad({ filter: /\.(webp|png)$/ }, async ({ path }) => {
+      const { readFile } = await import("node:fs/promises");
+      const mime = path.endsWith(".webp") ? "image/webp" : "image/png";
+      const b64 = (await readFile(path)).toString("base64");
+      return { contents: `export default "data:${mime};base64,${b64}";`, loader: "js" };
+    });
+  },
+};
+
 const result = await Bun.build({
   entrypoints: [join(root, "client/src/main.static.tsx")],
   outdir: join(outdir, "assets"),
@@ -43,7 +61,7 @@ const result = await Bun.build({
   naming: "[name]-[hash].[ext]",
   publicPath: "./assets/",
   define: { "process.env.NODE_ENV": '"production"' },
-  plugins: [tailwindPlugin, spaceSdkShim],
+  plugins: SINGLE ? [tailwindPlugin, spaceSdkShim, inlineImages] : [tailwindPlugin, spaceSdkShim],
 });
 if (!result.success) {
   for (const log of result.logs) console.error(log);
@@ -58,6 +76,12 @@ if (!js || !css) {
 }
 const base = (p) => p.split("/").pop();
 
+const { readFile } = await import("node:fs/promises");
+const inlineCss = SINGLE ? await readFile(css.path, "utf8") : null;
+const inlineJs = SINGLE ? await readFile(js.path, "utf8") : null;
+const faviconData = SINGLE
+  ? `data:image/png;base64,${(await readFile(join(root, "client/src/assets/logos/logo-ag.png"))).toString("base64")}`
+  : "./favicon.png";
 const html = `<!doctype html>
 <html lang="zh-CN">
   <head>
@@ -66,10 +90,10 @@ const html = `<!doctype html>
     <meta name="color-scheme" content="light dark" />
     <meta name="description" content="成都AG超玩会比赛日程：下一场比赛倒计时、相关比赛、每日赛果、全部赛程与积分榜，数据来自 KPL 官网接口实时更新。" />
     <meta name="theme-color" content="#0d0508" />
-    <link rel="icon" type="image/png" href="./favicon.png" />
+    <link rel="icon" type="image/png" href="${faviconData}" />
     <title>AG Matchday · 成都AG超玩会比赛日程</title>
-    <link rel="stylesheet" href="./assets/${base(css.path)}" />
-    <script type="module" src="./assets/${base(js.path)}"></script>
+    ${SINGLE ? `<style>${inlineCss}</style>` : `<link rel="stylesheet" href="./assets/${base(css.path)}" />`}
+    ${SINGLE ? `<script type="module">${inlineJs}</script>` : `<script type="module" src="./assets/${base(js.path)}"></script>`}
   </head>
   <body>
     <div data-generated-space-root=""></div>
@@ -77,11 +101,18 @@ const html = `<!doctype html>
 </html>
 `;
 await writeFile(join(outdir, "index.html"), html);
-await copyFile(
-  join(root, "client/src/assets/logos/logo-ag.png"),
-  join(outdir, "favicon.png"),
-);
+if (!SINGLE) {
+  await copyFile(
+    join(root, "client/src/assets/logos/logo-ag.png"),
+    join(outdir, "favicon.png"),
+  );
+}
 // 自定义域名：GitHub Pages 读产物根目录的 CNAME。
 await writeFile(join(outdir, "CNAME"), "ag-matchday.cn\n");
 await writeFile(join(outdir, ".nojekyll"), "");
-console.log(`静态站已生成到 dist-static/（${base(js.path)} + ${base(css.path)}）`);
+if (SINGLE) await rm(join(outdir, "assets"), { force: true, recursive: true });
+console.log(
+  SINGLE
+    ? "单文件静态站已生成到 dist-single/index.html"
+    : `静态站已生成到 dist-static/（${base(js.path)} + ${base(css.path)}）`,
+);
