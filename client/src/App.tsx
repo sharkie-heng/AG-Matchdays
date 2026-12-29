@@ -375,7 +375,7 @@ export function App() {
           <p className="text-[13px] font-bold leading-relaxed text-[var(--dim)]">
             感谢 <span className="text-[var(--accent)]">Sharkie Muse</span>
             <span className="mx-2 opacity-50" aria-hidden>·</span>
-            版权 © 2026 ag-matchday.cn
+            版权 © 2026 AG-Matchday
           </p>
           <p className="mt-1 text-xs font-semibold leading-relaxed text-[var(--dim)]">
             数据来源：KPL 官网

@@ -514,4 +514,4 @@ at 23:45. This supersedes the match-day standings gate above.
   同款展开/收起，默认展开；收起时三张整组收走只留入口条。
 - 按用户要求推送 main + gh-pages，ag-matchday.cn 同步。
 - 站尾（鲨银小屋下方，收起时也保留）：感谢 Sharkie Muse · 版权
-  © 2026 ag-matchday.cn / 数据来源：KPL 官网 · 非官方粉丝站。
+  © 2026 AG-Matchday / 数据来源：KPL 官网 · 非官方粉丝站。
