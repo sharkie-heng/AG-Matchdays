@@ -77,8 +77,15 @@ if (!js || !css) {
 const base = (p) => p.split("/").pop();
 
 const { readFile } = await import("node:fs/promises");
-const inlineCss = SINGLE ? await readFile(css.path, "utf8") : null;
-const inlineJs = SINGLE ? await readFile(js.path, "utf8") : null;
+// 内嵌进 <script>/<style> 时必须转义结束标签：打包后的 JS 里
+// 有 React DOM 的字面量 "<script></script>"，原样内嵌会让浏览器
+// 在那里提前结束脚本，剩下的压缩代码全变成页面正文显示。
+// "<\/script>" 在 JS 字符串/正则里与原样等价，HTML 解析器则
+// 不再把它当结束标签。CSS 同理转义 "</style"。
+const escapeInline = (code, tag) =>
+  code.replace(new RegExp(`</${tag}`, "gi"), `<\\/${tag}`);
+const inlineCss = SINGLE ? escapeInline(await readFile(css.path, "utf8"), "style") : null;
+const inlineJs = SINGLE ? escapeInline(await readFile(js.path, "utf8"), "script") : null;
 const faviconData = SINGLE
   ? `data:image/png;base64,${(await readFile(join(root, "client/src/assets/logos/logo-ag.png"))).toString("base64")}`
   : "./favicon.png";
@@ -100,6 +107,18 @@ const html = `<!doctype html>
   </body>
 </html>
 `;
+// 自检：单文件版里 </script> / </style> 只能各出现一次（真正的
+// 结束标签），多一次就说明内嵌代码没转义干净，宁可构建失败
+// 也不能把会显示成正文代码的 index.html 发出去。
+if (SINGLE) {
+  for (const tag of ["script", "style"]) {
+    const closes = html.match(new RegExp(`</${tag}`, "gi"))?.length ?? 0;
+    if (closes !== 1) {
+      console.error(`单文件 index.html 里 </${tag}> 出现 ${closes} 次，内嵌代码转义不干净`);
+      process.exit(1);
+    }
+  }
+}
 await writeFile(join(outdir, "index.html"), html);
 if (!SINGLE) {
   await copyFile(

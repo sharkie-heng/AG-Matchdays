@@ -414,3 +414,10 @@ at 23:45. This supersedes the match-day standings gate above.
   同时整站单文件版（AG_SINGLE_FILE=1，图片/字体内嵌，1.68MB）
   已推 gh-pages 分支（ce3ca23，含 CNAME），用户在 Settings→Pages
   选 Deploy from a branch / gh-pages 即可上线，不依赖 Actions。
+- 修复（2026-12-29）：域名上线后正文显示大段压缩 JS——单文件版
+  把打包 JS 原样内嵌进 `<script>`，而 JS 里有 React DOM 的字面量
+  `"<script></script>"`，浏览器在该处提前结束脚本，剩余代码变成
+  正文文本。`scripts/build-static.mjs` 现在内嵌前把 `</script` /
+  `</style` 转义为 `<\/script` / `<\/style`（JS/CSS 语义等价），
+  并自检单文件 index.html 里结束标签各只能出现一次，否则构建
+  失败。修复版重新推 gh-pages 分支部署，构建脚本同步推 main。
