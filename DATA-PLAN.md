@@ -527,3 +527,28 @@ at 23:45. This supersedes the match-day standings gate above.
   跳转均正常，页脚 AG-Matchday.cn 大小写与版权行无误。
 - 按用户要求推送：源码（App.tsx / theme.css / DATA-PLAN.md）推
   main，单文件静态站推 gh-pages，ag-matchday.cn 同步。
+
+### 压缩瘦身 + 多文件静态站（2026-12-29 晚 edit）
+- 用户：手机浏览器有时加载很久（单文件 2MB）；确认压缩后看到的
+  效果一样后要求瘦身并推送。
+- 图片（画面不变）：TES 海报同尺寸 2048×1152 重压 q86
+  380KB→170KB（裁切对比看不出区别，海报上还有暗色渐变层）；
+  18 个官方队标 PNG→WebP 无损 194KB→107KB（可见像素逐像素
+  一致，差异只在全透明像素的 RGB）；二维码中心阿银图显示
+  ≤68px，512→320px q88，50KB→20KB。横幅/JDG 海报/页脚场景
+  本已约 q86，未动。队标引用改 .webp，assets-b64 重新 encode
+  （旧 logo-*.png.b64 本地已删，快照推送不能删远程文件，main
+  上残留的旧 .b64 解码出未引用的 PNG，不影响构建）。
+- 静态站改多文件：以前单个 index.html 2.0MB（gzip 1.32MB，
+  连未显示的 JDG 海报、鲨银小屋图也内嵌首屏）；现在
+  dist-static/ 多文件并行加载，index.html 2KB，JS/CSS 带哈希
+  （gzip 87/49KB，浏览器缓存、改版只下变的文件），图片独立
+  文件按需拉（当前海报/横幅/队标先到，另一张海报与页脚图
+  用到才下），首屏约 0.52MB gzip。推送快照只支持 UTF-8，
+  故图片以 .b64.txt base64 文本发布（Pages gzip 后约等于
+  原图大小），index.html 内小加载器解码为 Blob URL 换上
+  <img src="asset:...">；字体子集 data URI 内嵌 CSS；
+  预连接 KPL 接口。构建脚本自检产物全 UTF-8 且无二进制残留
+  引用。单文件模式（AG_SINGLE_FILE）已移除。
+- 按用户要求推送：源码推 main，dist-static/ 整目录推
+  gh-pages，ag-matchday.cn 同步。

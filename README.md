@@ -29,10 +29,15 @@ bun scripts/build-static.mjs          # 产物在 dist-static/
 
 ## 上线（GitHub Pages + 自定义域名）
 
-### 方式一：gh-pages 分支（已准备好，选完即上线）
+### 方式一：gh-pages 分支（已上线，当前方式）
 
-整站已打成单个 `index.html`（图片/字体内嵌）推到 `gh-pages`
-分支，根目录带 `CNAME`。只需：
+多文件静态站推到 `gh-pages` 分支（`index.html` + `assets/`
+带哈希的 JS/CSS/图片，根目录带 `CNAME`）。2026-12-29 瘦身：
+以前是单个 2MB `index.html`（图片全内嵌），打开慢；现在
+首屏只下约 0.5MB（gzip 后），其余图片用到才拉、浏览器缓存，
+画面完全一样。图片在产物里是 `.b64.txt` base64 文本（推送
+快照只支持 UTF-8），页面内小加载器解码成 Blob URL 显示。
+首次上线只需：
 
 1. 仓库 Settings → Pages → Build and deployment → Source 选
    **Deploy from a branch**，Branch 选 **gh-pages** / **(root)**，Save。
@@ -47,9 +52,9 @@ bun scripts/build-static.mjs          # 产物在 dist-static/
 4. DNS 生效后在 Settings → Pages 确认 Custom domain 是
    `ag-matchday.cn`，等证书签发后勾选 Enforce HTTPS。
 
-以后改了源码重新发布：`AG_SINGLE_FILE=1 bun scripts/build-static.mjs`
-生成 `dist-single/`，把其中的 `index.html`、`CNAME`、`.nojekyll`
-更新到 gh-pages 分支即可（或让 Muse 推）。
+以后改了源码重新发布：`bun scripts/build-static.mjs` 生成
+`dist-static/`，把整目录更新到 gh-pages 分支即可（或让
+Muse 推）。
 
 ### 方式二：GitHub Actions 自动部署（push main 自动发版）
 

@@ -1,22 +1,22 @@
 import { useId, type CSSProperties } from "react";
-import logoAg from "./assets/logos/logo-ag.png";
-import logoTes from "./assets/logos/logo-tes.png";
-import logoJdg from "./assets/logos/logo-jdg.png";
-import logoTtg from "./assets/logos/logo-ttg.png";
-import logoEstar from "./assets/logos/logo-estar.png";
-import logoRng from "./assets/logos/logo-rng.png";
-import logoKsg from "./assets/logos/logo-ksg.png";
-import logoEdgm from "./assets/logos/logo-edgm.png";
-import logoDrg from "./assets/logos/logo-drg.png";
-import logoWb from "./assets/logos/logo-wb.png";
-import logoHero from "./assets/logos/logo-hero.png";
-import logoUug from "./assets/logos/logo-uug.png";
-import logoLgd from "./assets/logos/logo-lgd.png";
-import logoQingjiu from "./assets/logos/logo-qingjiu.png";
-import logoRw from "./assets/logos/logo-rw.png";
-import logoDyg from "./assets/logos/logo-dyg.png";
-import logoWe from "./assets/logos/logo-we.png";
-import logoWolves from "./assets/logos/logo-wolves.png";
+import logoAg from "./assets/logos/logo-ag.webp";
+import logoTes from "./assets/logos/logo-tes.webp";
+import logoJdg from "./assets/logos/logo-jdg.webp";
+import logoTtg from "./assets/logos/logo-ttg.webp";
+import logoEstar from "./assets/logos/logo-estar.webp";
+import logoRng from "./assets/logos/logo-rng.webp";
+import logoKsg from "./assets/logos/logo-ksg.webp";
+import logoEdgm from "./assets/logos/logo-edgm.webp";
+import logoDrg from "./assets/logos/logo-drg.webp";
+import logoWb from "./assets/logos/logo-wb.webp";
+import logoHero from "./assets/logos/logo-hero.webp";
+import logoUug from "./assets/logos/logo-uug.webp";
+import logoLgd from "./assets/logos/logo-lgd.webp";
+import logoQingjiu from "./assets/logos/logo-qingjiu.webp";
+import logoRw from "./assets/logos/logo-rw.webp";
+import logoDyg from "./assets/logos/logo-dyg.webp";
+import logoWe from "./assets/logos/logo-we.webp";
+import logoWolves from "./assets/logos/logo-wolves.webp";
 
 /**
  * Team identities for the 2027 KPL春季赛第一组, from public reporting on each

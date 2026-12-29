@@ -10,7 +10,7 @@ import agVsTesPoster from "./assets/ag-vs-tes-poster.webp";
 import agVsJdgPoster from "./assets/ag-vs-jdg-poster.webp";
 import aYinSharkieScene from "./assets/a-yin-sharkie-q-scene.webp";
 import aYinQrLogo from "./assets/a-yin-qr-logo.webp";
-import logoAg from "./assets/logos/logo-ag.png";
+import logoAg from "./assets/logos/logo-ag.webp";
 
 function useNow(intervalMs = 1000) {
   const [now, setNow] = useState(() => Date.now());
