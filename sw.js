@@ -1,9 +1,9 @@
-const CACHE = "ag-matchday-v1";
+const CACHE = "ag-matchday-v2";
 self.addEventListener("install", (e) => {
   e.waitUntil(
     caches
       .open(CACHE)
-      .then((c) => c.addAll(["./", "./manifest.webmanifest", "./icons/icon.svg", "./icons/icon-maskable.svg"]))
+      .then((c) => c.addAll(["./", "./manifest.webmanifest?v=2", "./icons/icon-192.png?v=2", "./icons/icon-512.png?v=2", "./icons/icon.svg"]))
       .then(() => self.skipWaiting()),
   );
 });
