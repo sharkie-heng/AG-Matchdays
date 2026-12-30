@@ -1,25 +1,28 @@
 {
   "name": "AG Matchday",
   "short_name": "AG Matchday",
+  "id": "/",
   "start_url": "/",
+  "scope": "/",
+  "lang": "zh-CN",
   "display": "standalone",
   "background_color": "#fff8f2",
   "theme_color": "#fff8f2",
   "icons": [
     {
-      "src": "https://ag-matchday.cn/icons/icon-192-v6.png",
+      "src": "https://ag-matchday.cn/icons/icon-192-v7.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "https://ag-matchday.cn/icons/icon-512-v6.png",
+      "src": "https://ag-matchday.cn/icons/icon-512-v7.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "https://ag-matchday.cn/icons/icon-512-v6.png",
+      "src": "https://ag-matchday.cn/icons/icon-512-v7.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"

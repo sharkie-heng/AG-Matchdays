@@ -1,9 +1,15 @@
-const CACHE = "ag-matchday-v6";
+const CACHE = "ag-matchday-v7";
 self.addEventListener("install", (e) => {
   e.waitUntil(
     caches
       .open(CACHE)
-      .then((c) => c.addAll(["./", "./manifest.webmanifest", "./icons/icon-192-v6.png", "./icons/icon-512-v6.png", "./icons/favicon-v6.ico", "./icons/apple-touch-icon-v6.png", "./favicon.ico", "./apple-touch-icon.png", "./apple-touch-icon-precomposed.png"]))
+      .then((c) =>
+        Promise.allSettled(
+          ["./", "./manifest.webmanifest", "./icons/icon-192-v7.png", "./icons/icon-512-v7.png", "./icons/favicon-v7.ico", "./icons/apple-touch-icon-v7.png", "./favicon.ico", "./apple-touch-icon.png", "./apple-touch-icon-precomposed.png"].map(
+            (path) => c.add(path),
+          ),
+        ),
+      )
       .then(() => self.skipWaiting()),
   );
 });
