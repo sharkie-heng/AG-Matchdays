@@ -1,54 +1,27 @@
 {
-  "name": "AG Matchday · 成都AG超玩会比赛日程",
+  "name": "AG Matchday",
   "short_name": "AG Matchday",
-  "description": "成都AG超玩会比赛日程：下一场比赛倒计时、相关比赛、每日赛果、全部赛程与积分榜，数据来自 KPL 官网接口实时更新。",
-  "lang": "zh-CN",
-  "dir": "ltr",
-  "id": "/",
   "start_url": "/",
-  "scope": "/",
   "display": "standalone",
-  "orientation": "any",
   "background_color": "#fff8f2",
   "theme_color": "#fff8f2",
-  "categories": [
-    "sports"
-  ],
   "icons": [
     {
-      "src": "https://ag-matchday.cn/icons/icon-192-v5.png",
+      "src": "https://ag-matchday.cn/icons/icon-192-v6.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "https://ag-matchday.cn/icons/icon-512-v5.png",
+      "src": "https://ag-matchday.cn/icons/icon-512-v6.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "https://ag-matchday.cn/icons/icon-512-v5.png",
+      "src": "https://ag-matchday.cn/icons/icon-512-v6.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "maskable"
-    },
-    {
-      "src": "https://ag-matchday.cn/icons/apple-touch-icon-v5.png",
-      "sizes": "180x180",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "https://ag-matchday.cn/icons/icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    },
-    {
-      "src": "https://ag-matchday.cn/icons/icon-maskable.svg",
-      "sizes": "512x512",
-      "type": "image/svg+xml",
       "purpose": "maskable"
     }
   ]
