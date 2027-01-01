@@ -32,8 +32,8 @@
     <title>AG Matchday · 成都AG超玩会比赛日程</title>
     <style>img[src^="asset:"]{visibility:hidden}</style>
     <script>(()=>{const c=new Map();const load=n=>{if(!c.has(n))c.set(n,(async()=>{let t;if(n.endsWith(".parts")){const base=n.slice(0,-6);t="";for(let i=0;;i++){const r=await fetch("./assets/"+base+".part"+i+".txt");if(!r.ok)break;t+=await r.text()}}else{t=await(await fetch("./assets/"+n)).text()}const ps=[];const tt=t.trim();const S=262144;for(let k=0;k<tt.length;k+=S){const b=atob(tt.slice(k,k+S));const u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);ps.push(u);if(k+S<tt.length)await new Promise(r=>setTimeout(r,0))}return URL.createObjectURL(new Blob(ps,{type:n.includes(".mp4.")?"video/mp4":n.includes(".webp.")?"image/webp":"image/png"}))})());return c.get(n)};window.__agAssetLoad=load;const fix=el=>{const a=el.tagName==="LINK"?"href":"src";const v=el.getAttribute(a);if(v&&v.startsWith("asset:")){const n=v.slice(6);load(n).then(u=>{if(el.getAttribute(a)==="asset:"+n)el.setAttribute(a,u)}).catch(()=>{})}if(el.tagName==="VIDEO"){const p=el.getAttribute("poster");if(p&&p.startsWith("asset:")){const n=p.slice(6);load(n).then(u=>{if(el.getAttribute("poster")==="asset:"+n)el.setAttribute("poster",u)}).catch(()=>{})}}};const Q='img[src^="asset:"],link[href^="asset:"],video[src^="asset:"],video[poster^="asset:"]';const scan=r=>{if(r.nodeType!==1)return;if(r.matches&&r.matches(Q))fix(r);if(r.querySelectorAll)r.querySelectorAll(Q).forEach(fix)};new MutationObserver(ms=>{for(const m of ms){if(m.type==="attributes")fix(m.target);else m.addedNodes.forEach(scan)}}).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:["src","href","poster"]});scan(document.documentElement)})();</script>
-    <link rel="stylesheet" href="./assets/main-aydp22t8.css" />
-    <script type="module" src="./assets/main-v4tq0ndn.js"></script>
+    <link rel="stylesheet" href="./assets/main-dj7zkm83.css" />
+    <script type="module" src="./assets/main-7zrjqqm9.js"></script>
   </head>
   <body>
     <div data-generated-space-root=""></div>
