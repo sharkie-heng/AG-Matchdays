@@ -1077,7 +1077,10 @@ function WelcomeDialog({ onClose }: { onClose: () => void }) {
       if (v) {
         // 关键：play 与全屏必须在同一次点击手势内同步发出。
         // 视频已在弹窗打开时预加载并挂载，这里不 await、
-        // 不等事件，同步连发两步，手势窗口不会过期。
+        // 不等事件，同步连发两步，手势窗口不会过期。视频
+        // 元素在点击前只被封面盖住、绝不 visibility:hidden
+        // 或 display:none——WebKit（iPhone/iPad）会拒绝让
+        // 不可见的视频进全屏，Chromium 容忍但不能赌。
         fsRequestedRef.current = true;
         try {
           const p = v.play();
@@ -1253,7 +1256,6 @@ function WelcomeDialog({ onClose }: { onClose: () => void }) {
                     preload="auto"
                     poster={aYinSharkieScene}
                     aria-hidden={!playing}
-                    style={playing ? undefined : { visibility: "hidden" }}
                     onError={(e) => {
                       const s = e.currentTarget.getAttribute("src") ?? "";
                       if (s.startsWith("asset:")) return;
