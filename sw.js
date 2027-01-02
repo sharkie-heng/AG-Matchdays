@@ -1,4 +1,4 @@
-const CACHE = "ag-matchday-x4pwkhqy";
+const CACHE = "ag-matchday-dntpn9a0";
 self.addEventListener("install", (e) => {
   e.waitUntil(
     caches
